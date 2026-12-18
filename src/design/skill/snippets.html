@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!--
+  SNIPPETS: reusable section blocks for DTC emails. This file is a renderable catalogue:
+      node render.mjs snippets.html --tag sn --out qa-snippets
+  Each block starts with a marker comment of the form SNIPPET: name, and is one or more <tr> rows meant to be pasted
+  into the .email table of starter-template.html. They share the starter's :root tokens, so recolouring the tokens recolours everything.
+
+  RULES THAT APPLY TO EVERY SNIPPET (see SKILL.md): one button style (.btn), pop colour on buttons and accents only,
+  every section ends in a CTA, centred section headings, real prices/names/quotes only, one real photo per image slot,
+  images PRE-CROPPED to the slot ratio (object-fit is not reliable in Outlook), inline SVG/data: images here are placeholders only.
+  Not every block belongs in one email: pick the 3-5 that serve THIS email's job, and rotate styles across a flow.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snippet catalogue</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;700&display=swap');
+:root{
+  --ink:#1F2A22;      /* text + outlines: the brand's strongest dark */
+  --paper:#FFF9F0;    /* main background */
+  --sand:#F1EADF;     /* warm neutral: alternate sections, product tile ground */
+  --wash:#E3EFE4;     /* the brand's light tint (reviews band) */
+  --band:#DCE8D8;     /* hero band: SAMPLE from the hero photo (node render.mjs --sample hero.jpg --ink "#1F2A22") */
+  --pop:#F6C945;      /* ONE high-contrast button colour */
+  --on-pop:#1F2A22;   /* text on buttons (>= 4.5:1 on --pop; check with render.mjs --contrast) */
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",Arial,Helvetica,sans-serif;
+}
+body{margin:0;padding:0;background:#E9E4DC;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0}
+td{padding:0}
+img{display:block;border:0;outline:none;text-decoration:none;max-width:100%;-ms-interpolation-mode:bicubic}
+a{color:inherit;text-decoration:none}
+.email{width:600px;max-width:600px;table-layout:fixed;margin:0 auto;background:var(--paper);color:var(--ink);overflow-wrap:break-word;word-break:break-word}
+.email table{table-layout:fixed}
+.serif{font-family:var(--serif)} .sans{font-family:var(--sans)}
+.caps{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.16em}
+.kicker{font-size:12px;line-height:1.3}
+.h1{font-family:var(--serif);font-weight:500;font-size:50px;line-height:1.02;margin:0;text-wrap:balance}
+.h2{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.06;margin:0;text-wrap:balance}
+.body{font-family:var(--sans);font-size:16px;line-height:1.55;text-wrap:pretty}
+.small{font-family:var(--sans);font-size:14px;line-height:1.5}
+em{font-style:italic;font-weight:400}
+/* ONE button style everywhere (spec: pill, 14px caps, 15/32 padding, pop fill, ink outline) */
+.btn{display:inline-block;background:var(--pop);color:var(--on-pop);border:1.5px solid var(--ink);border-radius:999px;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:15px 32px;line-height:1;white-space:nowrap}
+.chip{display:inline-block;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.14em;border:1.5px dashed var(--ink);border-radius:999px;padding:8px 18px;background:rgba(255,249,240,.55)}
+.tile{border-radius:18px;overflow:hidden;background:var(--sand)}
+.rv{background:var(--paper);border-radius:18px}
+
+@media only screen and (max-width:599px){
+  .email{width:100% !important;max-width:100% !important}
+  .px{padding-left:20px !important;padding-right:20px !important}
+  table[width="600"],table[width="544"],table[width="540"],table[width="532"],table[width="520"],table[width="440"],table[width="360"]{width:100% !important}
+  .stack{display:block !important;width:100% !important;box-sizing:border-box}
+  .stack-gap{padding-top:16px !important}
+  .fluid{width:100% !important;height:auto !important}
+  .h1{font-size:40px !important}
+  .h2{font-size:30px !important}
+  .btn{white-space:normal}
+}
+.pill{display:inline-block;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.bubble{font-family:var(--sans);font-size:15px;line-height:1.45;padding:12px 16px;border-radius:18px}
+.badge{display:inline-block;font-family:var(--sans);font-weight:800;font-size:13px;background:var(--pop);color:var(--on-pop);border-radius:999px;padding:6px 12px}
+</style>
+</head>
+<body>
+<table role="presentation" class="email" width="600" cellpadding="0" cellspacing="0" align="center">
+
+  <!-- ============ SNIPPET: offer-callout-bar (first row of welcome/promo sends) ============ -->
+  <tr><td align="center" class="caps" style="background:var(--ink);color:var(--paper);font-size:12px;padding:11px 24px;">Use code HELLO20 &middot; 20% off your first order</td></tr>
+  <!-- ============ SNIPPET: offer-callout-deadline (cutoff/sale sends; real deadlines only) ============ -->
+  <tr><td align="center" class="caps" style="background:var(--pop);color:var(--on-pop);font-size:12px;padding:11px 24px;">Ends Sunday midnight &middot; use code SAVE30</td></tr>
+  <!-- ============ SNIPPET: hero-A band + copy, photo below (default; photo top edge = band colour, bottom fades to paper) ============ -->
+  <tr><td align="center" class="px" style="background:var(--band);padding:24px 48px 0;background-image:radial-gradient(ellipse 260px 170px at 50% 42%,rgba(255,249,240,.45),rgba(255,249,240,0));">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='130'%20height='34'%3E%3Crect%20width='130'%20height='34'%20fill='%23DCE8D8'/%3E%3Ctext%20x='65.0'%20y='24'%20font-family='Arial'%20font-size='11'%20text-anchor='middle'%20fill='%25231F2A22'%20fill-opacity='.55'%3ELOGO%3C/text%3E%3C/svg%3E" width="130" alt="Brand" style="margin:0 auto 16px;">
+    <div class="serif" style="font-size:22px;font-style:italic;margin-bottom:6px;">Welcome to Brand</div>
+    <h1 class="h1">Here&rsquo;s 20% off<br><em>your first order.</em></h1>
+    <p class="body" style="max-width:420px;margin:14px auto 18px;">One plain sentence that says what the brand sells and why it is different.</p>
+    <div style="margin:0 0 18px;"><span class="caps" style="font-size:12px;margin-right:10px;">Use code</span><span class="chip">HELLO20</span></div>
+    <a class="btn" data-align="center" href="https://example-shop.test/">Shop 20% off</a>
+  </td></tr>
+  <tr><td style="background:var(--band);padding-top:14px;"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='320'%3E%3Crect%20width='600'%20height='320'%20fill='%23CFE0CB'/%3E%3Crect%20x='228.0'%20y='57.599999999999994'%20width='144.0'%20height='204.8'%20rx='10'%20fill='%23A9BFA3'/%3E%3Ctext%20x='300.0'%20y='310'%20font-family='Arial'%20font-size='11'%20text-anchor='middle'%20fill='%25231F2A22'%20fill-opacity='.55'%3EHERO%20A%201200x640%20%28baked%20blend%29%3C/text%3E%3C/svg%3E" width="600" height="320" alt="Hero photo"></td></tr>
+  <!-- ============ SNIPPET: hero-B full-bleed photo, light cream scrim (never a heavy dark gradient); Outlook falls back to bgcolor ============ -->
+  <tr><td align="center" bgcolor="#C9D9C4" background="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='520'%3E%3Crect%20width='600'%20height='520'%20fill='%23C9D9C4'/%3E%3Crect%20x='90.0'%20y='156.0'%20width='420.0'%20height='208.0'%20rx='12'%20fill='%23A9BFA3'/%3E%3Ctext%20x='300.0'%20y='510'%20font-family='Arial'%20font-size='11'%20text-anchor='middle'%20fill='%25231F2A22'%20fill-opacity='.55'%3EHERO%20B%20photo%201200x1040%3C/text%3E%3C/svg%3E" class="px" style="background:#C9D9C4 url('data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='520'%3E%3Crect%20width='600'%20height='520'%20fill='%23C9D9C4'/%3E%3Crect%20x='90.0'%20y='156.0'%20width='420.0'%20height='208.0'%20rx='12'%20fill='%23A9BFA3'/%3E%3Ctext%20x='300.0'%20y='510'%20font-family='Arial'%20font-size='11'%20text-anchor='middle'%20fill='%25231F2A22'%20fill-opacity='.55'%3EHERO%20B%20photo%201200x1040%3C/text%3E%3C/svg%3E') center bottom/cover no-repeat;padding:0;height:520px;" valign="top">
+    <table role="presentation" width="100%"><tr><td align="center" style="padding:34px 40px 0;background:linear-gradient(180deg,rgba(255,249,240,.78) 0,rgba(255,249,240,.55) 55%,rgba(255,249,240,0) 100%);height:230px;" valign="top">
+      <div class="caps kicker" style="margin-bottom:10px;">New this season</div>
+      <h1 class="h1" style="font-size:46px;">Name the feeling,<br><em>not the feature.</em></h1>
+      <p class="body" style="max-width:400px;margin:12px auto 18px;">Subhead stays on the cream scrim at the top; the product sits low in the photo and is never covered.</p>
+      <a class="btn" data-align="center" href="https://example-shop.test/">Shop the drop</a>
+    </td></tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: hero-C product cut-out on the sampled band (use when lifestyle photos are weak). Soft brand-colour shape, no glow, no shadow ============ -->
+  <tr><td align="center" class="px" style="background:var(--band);padding:30px 48px 0;">
+    <div class="caps kicker" style="margin-bottom:10px;">The bestseller</div>
+    <h1 class="h1">Meet the one<br><em>everyone reorders.</em></h1>
+    <p class="body" style="max-width:400px;margin:14px auto 22px;">Short line grounded in a real product fact.</p>
+    <a class="btn" data-align="center" href="https://example-shop.test/">Shop bestseller</a>
+  </td></tr>
+  <tr><td align="center" style="background:var(--band);padding:26px 0 0;">
+    <table role="presentation" width="360" align="center"><tr><td align="center" style="background:#C7DAC1;border-radius:180px 180px 0 0;padding:34px 0 0;"><img class="" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='300'%3E%3Crect%20width='220'%20height='300'%20fill='%23C7DAC1'/%3E%3Crect%20x='83.6'%20y='54.0'%20width='52.8'%20height='192.0'%20rx='10'%20fill='%23A9BFA3'/%3E%3Ctext%20x='110.0'%20y='290'%20font-family='Arial'%20font-size='11'%20text-anchor='middle'%20fill='%25231F2A22'%20fill-opacity='.55'%3Etransparent%20cut-out%20PNG%3C/text%3E%3C/svg%3E" width="220" height="300" alt="Product cut-out"></td></tr></table>
+  </td></tr>
+  <tr><td style="background:var(--band);line-height:0;font-size:0;"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='40'%3E%3Crect%20width='600'%20height='40'%20fill='%23DCE8D8'/%3E%3C/svg%3E" width="600" height="40" alt=""></td></tr>
+  <!-- ============ SNIPPET: hero-D founder split (photo one side, letter opener the other) for founder emails ============ -->
+  <tr><td class="px" style="background:var(--sand);padding:0;">
+    <table role="presentation" width="600"><tr>
+      <td class="stack" width="280" valign="bottom" style="background:var(--sand);"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='280'%20height='340'%3E%3Crect%20width='280'%20height='340'%20fill='%23E3D8C6'/%3E%3Crect%20x='106.4'%20y='61.199999999999996'%20width='67.2'%20height='217.6'%20rx='10'%20fill='%23A9BFA3'/%3E%3Ctext%20x='140.0'%20y='330'%20font-family='Arial'%20font-size='11'%20text-anchor='middle'%20fill='%25231F2A22'%20fill-opacity='.55'%3EREAL%20founder%20photo%20560x680%3C/text%3E%3C/svg%3E" width="280" height="340" alt="Founder name holding the product"></td>
+      <td class="stack" width="256" valign="middle" style="padding:30px 32px;"><!-- td width + padding = 320; table cells are content-box -->
+        <div class="caps kicker" style="margin-bottom:10px;">A note from the founder</div>
+        <h1 class="h1" style="font-size:38px;text-align:left;">Hi, I&rsquo;m Alex.<br><em>Here&rsquo;s why I started this.</em></h1>
+      </td>
+    </tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: hero-E type-only offer hero (sale / cutoff). Big number is the picture ============ -->
+  <tr><td align="center" class="px" style="background:var(--ink);color:var(--paper);padding:44px 40px 40px;">
+    <div class="caps kicker" style="margin-bottom:6px;">Weekend sale</div>
+    <div class="serif" style="font-size:120px;line-height:.95;font-weight:500;">30<span style="font-size:56px;vertical-align:top;line-height:1.5;">%</span></div>
+    <div class="serif" style="font-size:30px;font-style:italic;margin:2px 0 14px;">off the bestsellers</div>
+    <p class="body" style="max-width:380px;margin:0 auto 22px;">Through Sunday. Use code <strong>SAVE30</strong> at checkout.</p>
+    <a class="btn" data-align="center" href="https://example-shop.test/">Shop the sale</a>
+  </td></tr>
+  <!-- ============ SNIPPET: bridge-pill-row (occasion pills; centred; each pill is a real use case from the brand/owner) ============ -->
+  <tr><td align="center" class="px" style="padding:30px 40px 6px;">
+    <div style="text-align:center;font-size:0;line-height:0;"><span class="pill" style="margin:0 4px 8px;">After exams</span><span class="pill" style="margin:0 4px 8px;">After work</span><span class="pill" style="margin:0 4px 8px;">Drop-ins</span></div>
+  </td></tr>
+  <tr><td align="center" class="px" style="padding:22px 52px 40px;">
+    <p class="serif" style="font-size:30px;line-height:1.18;margin:0 auto 14px;max-width:470px;">The plan is your place.<br><em style="color:var(--pop-text,#B3261E);">The food is around the corner.</em></p>
+    <div style="width:48px;height:3px;background:var(--pop);margin:0 auto 16px;border-radius:2px;"></div>
+    <p class="body" style="max-width:460px;margin:0 auto 22px;">Two short sentences in the brand&rsquo;s own voice, specific to the audience.</p>
+    <a class="btn" data-align="center" href="https://example-shop.test/">Find your nearest</a>
+  </td></tr>
+  <!-- ============ SNIPPET: products-2up-grid (buttons pinned: copy cell has a fixed height = the tallest card copy, then the button) ============ -->
+  <tr><td align="center" class="px" style="background:var(--sand);padding:44px 20px 40px;">
+    <div class="caps kicker" style="margin-bottom:8px;">Tonight&rsquo;s spread</div><h2 class="h2" style="margin-bottom:22px;">Help-yourself food, <em>sorted in one stop.</em></h2>
+    <table role="presentation" width="520" align="center"><tr>
+      <td class="stack" width="254" valign="top"><table role="presentation" width="254" style="background:#FFFFFF;border-radius:18px;overflow:hidden;border:1px solid rgba(31,42,34,.12);"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='254'%20height='254'%3E%3Crect%20width='254'%20height='254'%20fill='%23F1EADF'/%3E%3Crect%20x='38.1'%20y='76.2'%20width='177.79999999999998'%20height='101.60000000000001'%20rx='12'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="254" height="254" alt="Two Wraps"></td></tr>
+        <tr><td style="padding:16px 18px 0;" valign="top" height="112"><div class="caps" style="font-size:12px;margin-bottom:6px;">Weekly special</div><div class="serif" style="font-size:22px;line-height:1.1;font-weight:500;margin-bottom:6px;">Two Wraps</div><div class="small"><strong>$5.99</strong> &middot; Hot, wrapped, ready to roll.</div></td></tr>
+        <tr><td style="padding:12px 18px 18px;" valign="bottom"><a class="btn" data-align="left" href="https://example-shop.test/">Shop now</a></td></tr></table></td>
+      <td class="stack" width="12" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="254" valign="top"><table role="presentation" width="254" style="background:#FFFFFF;border-radius:18px;overflow:hidden;border:1px solid rgba(31,42,34,.12);"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='254'%20height='254'%3E%3Crect%20width='254'%20height='254'%20fill='%23F1EADF'/%3E%3Ccircle%20cx='127.0'%20cy='127.0'%20r='60.96'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="254" height="254" alt="Meal Deal + 1 Side"></td></tr>
+        <tr><td style="padding:16px 18px 0;" valign="top" height="112"><div class="caps" style="font-size:12px;margin-bottom:6px;">Meal deal</div><div class="serif" style="font-size:22px;line-height:1.1;font-weight:500;margin-bottom:6px;">Meal Deal + 1 Side</div><div class="small"><strong>$12.99</strong> &middot; A main plus a side, done.</div></td></tr>
+        <tr><td style="padding:12px 18px 18px;" valign="bottom"><a class="btn" data-align="left" href="https://example-shop.test/">Shop now</a></td></tr></table></td>
+    </tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: product-featured-card (single SKU, or the "hero product" in a flow). Never duplicate it in the same section ============ -->
+  <tr><td align="center" class="px" style="padding:44px 40px;">
+    <table role="presentation" width="440" align="center" style="background:var(--sand);border-radius:24px;overflow:hidden;"><tr><td align="center">
+      <img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='440'%20height='440'%3E%3Crect%20width='440'%20height='440'%20fill='%23F1EADF'/%3E%3Crect%20x='167.2'%20y='79.2'%20width='105.6'%20height='281.6'%20rx='10'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="440" height="440" alt="Featured product">
+      <div style="padding:22px 28px 30px;">
+        <div class="caps" style="font-size:12px;margin-bottom:8px;">The set &middot; $42.00</div>
+        <div class="serif" style="font-size:32px;line-height:1.05;margin-bottom:10px;">Drizzle &amp; <em>Sizzle</em></div>
+        <p class="body" style="margin:0 auto 18px;max-width:340px;">One sentence from the product&rsquo;s own description.</p>
+        <a class="btn" data-align="center" href="https://example-shop.test/">Shop the set</a>
+      </div>
+    </td></tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: products-horizontal-strip (3 small items, label + price; one CTA under the strip) ============ -->
+  <tr><td align="center" class="px" style="padding:36px 24px 40px;background:var(--paper);">
+    <div class="caps kicker" style="margin-bottom:8px;">Quick picks</div><h2 class="h2" style="margin-bottom:22px;">Under $10, <em>all of them.</em></h2>
+    <table role="presentation" width="540" align="center"><tr>
+      <td class="stack" width="170" valign="top" align="center"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='170'%20height='170'%3E%3Crect%20width='170'%20height='170'%20fill='%23F1EADF'/%3E%3Ccircle%20cx='85.0'%20cy='85.0'%20r='40.8'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="170" height="170" alt="Item one"><div class="serif" style="font-size:18px;margin:10px 0 2px;">Item one</div><div class="small"><strong>$4.99</strong></div></td>
+      <td class="stack" width="15">&nbsp;</td>
+      <td class="stack" width="170" valign="top" align="center"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='170'%20height='170'%3E%3Crect%20width='170'%20height='170'%20fill='%23F1EADF'/%3E%3Crect%20x='64.6'%20y='30.599999999999998'%20width='40.8'%20height='108.8'%20rx='10'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="170" height="170" alt="Item two"><div class="serif" style="font-size:18px;margin:10px 0 2px;">Item two</div><div class="small"><strong>$6.49</strong></div></td>
+      <td class="stack" width="15">&nbsp;</td>
+      <td class="stack" width="170" valign="top" align="center"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='170'%20height='170'%3E%3Crect%20width='170'%20height='170'%20fill='%23F1EADF'/%3E%3Crect%20x='25.5'%20y='51.0'%20width='118.99999999999999'%20height='68.0'%20rx='12'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="170" height="170" alt="Item three"><div class="serif" style="font-size:18px;margin:10px 0 2px;">Item three</div><div class="small"><strong>$8.00</strong></div></td>
+    </tr></table>
+    <div style="height:24px;line-height:24px;font-size:0;">&nbsp;</div><a class="btn" data-align="center" href="https://example-shop.test/">Shop all under $10</a>
+  </td></tr>
+  <!-- ============ SNIPPET: products-numbered-list (steps / routine / 1-2-3 plan; each step paired with its product) ============ -->
+  <tr><td class="px" style="background:var(--ink);color:var(--paper);padding:44px 40px;">
+    <div class="caps kicker" style="text-align:center;margin-bottom:8px;">The routine</div>
+    <h2 class="h2" style="text-align:center;margin-bottom:26px;">Three steps, <em>zero guesswork.</em></h2>
+    <table role="presentation" width="520"><tr><td width="56" valign="top" class="serif" style="font-size:40px;line-height:1;color:var(--pop);">1</td><td valign="top" style="padding-bottom:22px;"><div class="serif" style="font-size:22px;margin-bottom:4px;">Sizzle in the pan</div><div class="small" style="opacity:.85;">Real usage fact from the brand&rsquo;s own copy, one sentence.</div></td><td width="86" valign="top" align="right"><img class="" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='80'%20height='80'%3E%3Crect%20width='80'%20height='80'%20fill='%232B3A2F'/%3E%3Crect%20x='30.4'%20y='14.399999999999999'%20width='19.2'%20height='51.2'%20rx='10'%20fill='%236F8A74'/%3E%3C/svg%3E" width="80" height="80" alt="Step one product"></td></tr>
+    <tr><td valign="top" class="serif" style="font-size:40px;line-height:1;color:var(--pop);">2</td><td valign="top" style="padding-bottom:22px;"><div class="serif" style="font-size:22px;margin-bottom:4px;">Cook</div><div class="small" style="opacity:.85;">Second step, specific verbs, under 20 words.</div></td><td align="right" valign="top"><img class="" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='80'%20height='80'%3E%3Crect%20width='80'%20height='80'%20fill='%232B3A2F'/%3E%3Ccircle%20cx='40.0'%20cy='40.0'%20r='19.2'%20fill='%236F8A74'/%3E%3C/svg%3E" width="80" height="80" alt="Step two product"></td></tr>
+    <tr><td valign="top" class="serif" style="font-size:40px;line-height:1;color:var(--pop);">3</td><td valign="top" style="padding-bottom:8px;"><div class="serif" style="font-size:22px;margin-bottom:4px;">Drizzle to finish</div><div class="small" style="opacity:.85;">Third step.</div></td><td align="right" valign="top"><img class="" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='80'%20height='80'%3E%3Crect%20width='80'%20height='80'%20fill='%232B3A2F'/%3E%3Crect%20x='30.4'%20y='14.399999999999999'%20width='19.2'%20height='51.2'%20rx='10'%20fill='%236F8A74'/%3E%3C/svg%3E" width="80" height="80" alt="Step three product"></td></tr></table>
+    <div style="text-align:center;padding-top:20px;"><a class="btn" data-align="center" href="https://example-shop.test/">Shop the routine</a></div>
+  </td></tr>
+  <!-- ============ SNIPPET: recipe-card (recipe/how-to campaigns look like a recipe: title, time/serves meta, ingredients with shop links, numbered method) ============ -->
+  <tr><td align="center" class="px" style="background:var(--paper);padding:40px 28px;">
+    <table role="presentation" width="540" style="background:#FFFFFF;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='540'%20height='260'%3E%3Crect%20width='540'%20height='260'%20fill='%23E9DDC8'/%3E%3Ccircle%20cx='270.0'%20cy='130.0'%20r='62.4'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="540" height="260" alt="Finished dish">
+      <div style="padding:24px 28px 8px;"><div class="caps" style="font-size:12px;margin-bottom:6px;">Dinner &middot; 20 min &middot; serves 2</div><div class="serif" style="font-size:30px;line-height:1.08;margin-bottom:12px;">Sheet-pan <em>something good</em></div></div>
+      <table role="presentation" width="100%"><tr>
+        <td class="stack" width="46%" valign="top" style="padding:8px 14px 8px 28px;"><div class="caps" style="font-size:12px;margin-bottom:8px;">You&rsquo;ll need</div><div class="small" style="line-height:1.9;">&bull; Ingredient one<br>&bull; Ingredient two<br>&bull; <u>Brand product</u><br>&bull; Salt</div></td>
+        <td class="stack" valign="top" style="padding:8px 28px 8px 14px;"><div class="caps" style="font-size:12px;margin-bottom:8px;">Method</div><div class="small" style="line-height:1.6;"><strong>1.</strong> First action.<br><strong>2.</strong> Second action.<br><strong>3.</strong> Finish with the product.</div></td>
+      </tr></table>
+      <div style="padding:14px 28px 28px;text-align:center;"><a class="btn" data-align="center" href="https://example-shop.test/">Shop the ingredients</a></div>
+    </td></tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: gift-guide-tiles (picker by recipient: 2x2 labelled tiles, each links to its own filtered collection) ============ -->
+  <tr><td align="center" class="px" style="background:var(--wash);padding:44px 28px;">
+    <div class="caps kicker" style="margin-bottom:8px;">The gift guide</div><h2 class="h2" style="margin-bottom:22px;">Who are you <em>shopping for?</em></h2>
+    <table role="presentation" width="540" align="center"><tr>
+      <td class="stack" width="264" valign="top" style="padding-bottom:12px;"><a href="https://example-shop.test/for-the-host"><table role="presentation" width="264" style="background:#fff;border-radius:16px;overflow:hidden;"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='264'%20height='180'%3E%3Crect%20width='264'%20height='180'%20fill='%23F1EADF'/%3E%3Crect%20x='100.32000000000001'%20y='32.4'%20width='63.36'%20height='115.2'%20rx='10'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="264" height="180" alt="For the host"></td></tr><tr><td align="center" class="serif" style="font-size:22px;padding:12px 8px 4px;">For the host</td></tr><tr><td align="center" class="small" style="padding:0 8px 14px;">From $18</td></tr></table></a></td>
+      <td class="stack" width="12">&nbsp;</td>
+      <td class="stack" width="264" valign="top" style="padding-bottom:12px;"><a href="https://example-shop.test/for-the-cook"><table role="presentation" width="264" style="background:#fff;border-radius:16px;overflow:hidden;"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='264'%20height='180'%3E%3Crect%20width='264'%20height='180'%20fill='%23F1EADF'/%3E%3Ccircle%20cx='132.0'%20cy='90.0'%20r='43.199999999999996'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="264" height="180" alt="For the cook"></td></tr><tr><td align="center" class="serif" style="font-size:22px;padding:12px 8px 4px;">For the cook</td></tr><tr><td align="center" class="small" style="padding:0 8px 14px;">From $24</td></tr></table></a></td>
+    </tr></table>
+    <div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div><a class="btn" data-align="center" href="https://example-shop.test/">Shop the full guide</a>
+  </td></tr>
+  <!-- ============ SNIPPET: deal-cards (price-led; for grab-and-go / convenience / QSR style brands. Badge uses the pop colour) ============ -->
+  <tr><td align="center" class="px" style="background:var(--sand);padding:40px 28px;">
+    <div class="caps kicker" style="margin-bottom:8px;">This week</div><h2 class="h2" style="margin-bottom:22px;">Two deals, <em>zero effort.</em></h2>
+    <table role="presentation" width="540" align="center"><tr>
+      <td class="stack" width="264" valign="top"><table role="presentation" width="264" style="background:#fff;border-radius:18px;overflow:hidden;"><tr><td style="position:relative;"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='264'%20height='200'%3E%3Crect%20width='264'%20height='200'%20fill='%23F1EADF'/%3E%3Crect%20x='39.6'%20y='60.0'%20width='184.79999999999998'%20height='80.0'%20rx='12'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="264" height="200" alt="Deal one"></td></tr><tr><td style="padding:14px 18px 6px;"><span class="badge">2 for $5.99</span></td></tr><tr><td class="serif" style="padding:2px 18px 14px;font-size:22px;">Two Wraps</td></tr><tr><td style="padding:0 18px 18px;"><a class="btn" data-align="left" href="https://example-shop.test/">Shop now</a></td></tr></table></td>
+      <td class="stack" width="12">&nbsp;</td>
+      <td class="stack" width="264" valign="top"><table role="presentation" width="264" style="background:#fff;border-radius:18px;overflow:hidden;"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='264'%20height='200'%3E%3Crect%20width='264'%20height='200'%20fill='%23F1EADF'/%3E%3Ccircle%20cx='132.0'%20cy='100.0'%20r='48.0'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="264" height="200" alt="Deal two"></td></tr><tr><td style="padding:14px 18px 6px;"><span class="badge">$12.99</span></td></tr><tr><td class="serif" style="padding:2px 18px 14px;font-size:22px;">Meal Deal</td></tr><tr><td style="padding:0 18px 18px;"><a class="btn" data-align="left" href="https://example-shop.test/">Shop now</a></td></tr></table></td>
+    </tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: reviews-featured (one big verbatim quote + customer photo only if real + the product reviewed) ============ -->
+  <tr><td align="center" class="px" style="background:var(--wash);padding:44px 40px;">
+    <div class="caps kicker" style="margin-bottom:8px;">Here&rsquo;s the word</div>
+    <table role="presentation" width="520" class="rv"><tr><td align="center" style="padding:30px 32px 26px;">
+      <div style="font-size:18px;letter-spacing:3px;margin-bottom:12px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="serif" style="font-size:22px;font-style:italic;line-height:1.38;margin-bottom:14px;">&ldquo;Verbatim customer sentence, trimmed only at a sentence boundary, never reworded.&rdquo;</div>
+      <div class="caps" style="font-size:12px;margin-bottom:6px;">Jordan &middot; Verified buyer</div>
+      <div class="small" style="opacity:.8;">Reviewed: <u>Everyday Bottle</u></div>
+    </td></tr></table>
+    <div style="height:22px;line-height:22px;font-size:0;">&nbsp;</div><a class="btn" data-align="center" href="https://example-shop.test/">Shop the favourite</a>
+  </td></tr>
+  <!-- ============ SNIPPET: reviews-photo-pair (two customer photos that are real, uncropped faces/products; each paired with a DIFFERENT product) ============ -->
+  <tr><td align="center" class="px" style="background:var(--paper);padding:44px 24px;">
+    <div class="caps kicker" style="margin-bottom:8px;">Real kitchens</div><h2 class="h2" style="margin-bottom:22px;">Dressed, topped, <em>finished.</em></h2>
+    <table role="presentation" width="540" align="center"><tr>
+      <td class="stack" width="264" valign="top"><table role="presentation" width="264" class="rv" style="background:#fff;border:1px solid rgba(31,42,34,.12);overflow:hidden;"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='264'%20height='330'%3E%3Crect%20width='264'%20height='330'%20fill='%23E6D9C4'/%3E%3Ccircle%20cx='132.0'%20cy='165.0'%20r='63.36'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="264" height="330" alt="Customer photo"></td></tr><tr><td style="padding:14px 16px 4px;"><span style="letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td></tr><tr><td class="small" style="padding:0 16px 10px;height:92px;" valign="top">&ldquo;Short verbatim quote, a complete sentence.&rdquo; <strong>Sam</strong></td></tr><tr><td style="padding:0 16px 16px;"><a class="btn" data-align="left" href="https://example-shop.test/">Shop this one</a></td></tr></table></td>
+      <td class="stack" width="12">&nbsp;</td>
+      <td class="stack" width="264" valign="top"><table role="presentation" width="264" class="rv" style="background:#fff;border:1px solid rgba(31,42,34,.12);overflow:hidden;"><tr><td><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='264'%20height='330'%3E%3Crect%20width='264'%20height='330'%20fill='%23E6D9C4'/%3E%3Crect%20x='100.32000000000001'%20y='59.4'%20width='63.36'%20height='211.20000000000002'%20rx='10'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="264" height="330" alt="Customer photo"></td></tr><tr><td style="padding:14px 16px 4px;"><span style="letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td></tr><tr><td class="small" style="padding:0 16px 10px;height:92px;" valign="top">&ldquo;Another complete verbatim sentence.&rdquo; <strong>Riley</strong></td></tr><tr><td style="padding:0 16px 16px;"><a class="btn" data-align="left" href="https://example-shop.test/">Shop this one</a></td></tr></table></td>
+    </tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: reviews-rating-stats (ONLY if the site shows the aggregate; copy it exactly) ============ -->
+  <tr><td align="center" class="px" style="background:var(--ink);color:var(--paper);padding:36px 40px;">
+    <table role="presentation" align="center"><tr>
+      <td align="center" style="padding:0 22px;"><div class="serif" style="font-size:44px;line-height:1;">4.8</div><div class="caps" style="font-size:12px;margin-top:6px;">Average rating</div></td>
+      <td align="center" style="padding:0 22px;border-left:1px solid rgba(255,249,240,.3);"><div class="serif" style="font-size:44px;line-height:1;">2,000+</div><div class="caps" style="font-size:12px;margin-top:6px;">Reviews</div></td>
+    </tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: founder-letter (W2 / W8 / founder-pick). Warm, first person, short paragraphs, real signature block. Never a pasted About page ============ -->
+  <tr><td class="px" style="background:var(--paper);padding:34px 48px 10px;">
+    <p class="body" style="margin:0 0 14px;">Hey there,</p>
+    <p class="body" style="margin:0 0 14px;">Paragraph one: welcome and the reason you started (synthesised from the real story, in the founder&rsquo;s voice).</p>
+    <p class="body" style="margin:0 0 14px;">Paragraph two: what the brand does differently, one concrete fact.</p>
+    <p class="serif" style="font-size:24px;font-style:italic;line-height:1.3;margin:20px 0;padding:6px 0 6px 18px;border-left:3px solid var(--pop);">One pull-quote line that carries the letter&rsquo;s point.</p>
+    <p class="body" style="margin:0 0 20px;">Closing: thanks, and a soft nudge to the favourites below.</p>
+    <table role="presentation"><tr><td valign="middle" style="padding-right:12px;"><img class="" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='48'%20height='48'%3E%3Crect%20width='48'%20height='48'%20fill='%23E3D8C6'/%3E%3Ccircle%20cx='24.0'%20cy='24.0'%20r='11.52'%20fill='%23A9BFA3'/%3E%3C/svg%3E" width="48" height="48" alt="Founder"></td><td valign="middle"><div class="serif" style="font-size:20px;">Alex Founder</div><div class="caps" style="font-size:12px;opacity:.75;">Founder, Brand</div></td></tr></table>
+  </td></tr>
+  <tr><td align="center" class="px" style="background:var(--paper);padding:26px 40px 40px;"><a class="btn" data-align="center" href="https://example-shop.test/">Shop my favourites</a></td></tr>
+  <!-- ============ SNIPPET: faq-sms-thread (ONLY in the FAQ email: 4 turns, answers grounded in real FAQs; CTA directly under) ============ -->
+  <tr><td class="px" style="background:var(--ink);color:var(--paper);padding:40px 28px;">
+    <div class="caps kicker" style="text-align:center;margin-bottom:8px;">A few texts, answered</div>
+    <h2 class="h2" style="text-align:center;margin-bottom:22px;">Quick questions, <em>straight answers.</em></h2>
+    <table role="presentation" width="520" align="center">
+      <tr><td align="left" style="padding-bottom:10px;"><table role="presentation"><tr><td class="bubble" style="background:#F1EADF;color:var(--ink);border-bottom-left-radius:4px;max-width:360px;">Real customer question #1, short?</td></tr></table></td></tr>
+      <tr><td align="right" style="padding-bottom:16px;"><table role="presentation" align="right"><tr><td class="bubble" style="background:var(--pop);color:var(--on-pop);border-bottom-right-radius:4px;max-width:380px;">Answer taken from the site&rsquo;s FAQ, one or two sentences.</td></tr></table></td></tr>
+      <tr><td align="left" style="padding-bottom:10px;"><table role="presentation"><tr><td class="bubble" style="background:#F1EADF;color:var(--ink);border-bottom-left-radius:4px;max-width:360px;">Question #2?</td></tr></table></td></tr>
+      <tr><td align="right" style="padding-bottom:22px;"><table role="presentation" align="right"><tr><td class="bubble" style="background:var(--pop);color:var(--on-pop);border-bottom-right-radius:4px;max-width:380px;">Answer #2.</td></tr></table></td></tr>
+    </table>
+    <div style="text-align:center;"><a class="btn" data-align="center" href="https://example-shop.test/">Start shopping</a></div>
+  </td></tr>
+  <!-- ============ SNIPPET: versus-card (W3: them vs us. comparisons use facts from the scrape) ============ -->
+  <tr><td align="center" class="px" style="background:var(--sand);padding:44px 28px;">
+    <div class="caps kicker" style="margin-bottom:8px;">The difference</div><h2 class="h2" style="margin-bottom:22px;">Not the <em>grocery-store bottle.</em></h2>
+    <table role="presentation" width="540" align="center"><tr>
+      <td class="stack" width="210" valign="top" style="background:#E7E0D2;border-radius:18px;padding:22px 20px;"><div class="caps" style="font-size:12px;margin-bottom:12px;">Typical</div><div class="small" style="line-height:2;">&#10005; Blended, vague origin<br>&#10005; Clear glass, goes stale<br>&#10005; Awkward pour</div></td>
+      <td class="stack" width="40" align="center" valign="middle"><span class="badge" style="background:var(--ink);color:var(--paper);">vs</span></td>
+      <td class="stack" width="206" valign="top" style="background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:22px 20px;"><div class="caps" style="font-size:12px;margin-bottom:12px;">Brand</div><div class="small" style="line-height:2;"><span style="color:var(--ink);font-weight:700;">&#10003;</span> Single-origin<br><span style="font-weight:700;">&#10003;</span> Dark, sealed bottle<br><span style="font-weight:700;">&#10003;</span> Squeeze control</div></td>
+    </tr></table>
+    <div style="height:24px;line-height:24px;font-size:0;">&nbsp;</div><a class="btn" data-align="center" href="https://example-shop.test/">See why</a>
+  </td></tr>
+  <!-- ============ SNIPPET: transition-colour-step (the simplest: change the next row's background; add 36px padding top and bottom) ============ -->
+  <tr><td align="center" class="px" style="background:var(--wash);padding:36px 40px;"><div class="caps kicker" style="margin-bottom:8px;">Colour-step band</div><div class="serif" style="font-size:26px;">paper &rarr; sand &rarr; wash &rarr; ink</div></td></tr>
+  <!-- ============ SNIPPET: transition-wave (export PNG: node render.mjs --wave "#E3EFE4" "#FFF9F0" --style wave; top colour = section above, bottom colour = section below) ============ -->
+  <tr><td style="background:#E3EFE4;line-height:0;font-size:0;"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='60'%3E%3Crect%20width='600'%20height='60'%20fill='%23E3EFE4'/%3E%3Cpath%20d='M0%2033.0%20C%20102.00000000000001%203.0%2C%20198.0%203.0%2C%20300.0%2030.0%20S%20498.0%2057.0%2C%20600%2027.0%20V%2060%20H0%20Z'%20fill='%23FFF9F0'/%3E%3C/svg%3E" width="600" height="60" alt=""></td></tr>
+  <tr><td align="center" class="px" style="background:#FFF9F0;color:#1F2A22;padding:14px 40px 26px;"><div class="caps kicker">Section after the wave</div></td></tr>
+  <!-- ============ SNIPPET: transition-scallop (export PNG: node render.mjs --wave "#FFF9F0" "#1F2A22" --style scallop; top colour = section above, bottom colour = section below) ============ -->
+  <tr><td style="background:#FFF9F0;line-height:0;font-size:0;"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='60'%3E%3Crect%20width='600'%20height='60'%20fill='%23FFF9F0'/%3E%3Cpath%20d='M0%2060%20V%2027%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20a%2030%2030%200%200%201%2060%200%20V%2060%20Z'%20fill='%231F2A22'/%3E%3C/svg%3E" width="600" height="60" alt=""></td></tr>
+  <tr><td align="center" class="px" style="background:#1F2A22;color:#FFF9F0;padding:14px 40px 26px;"><div class="caps kicker">Section after the scallop</div></td></tr>
+  <!-- ============ SNIPPET: transition-slant (export PNG: node render.mjs --wave "#1F2A22" "#F1EADF" --style slant; top colour = section above, bottom colour = section below) ============ -->
+  <tr><td style="background:#1F2A22;line-height:0;font-size:0;"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='60'%3E%3Crect%20width='600'%20height='60'%20fill='%231F2A22'/%3E%3Cpath%20d='M0%2045.0%20L%20600%209.0%20V%2060%20H0%20Z'%20fill='%23F1EADF'/%3E%3C/svg%3E" width="600" height="60" alt=""></td></tr>
+  <tr><td align="center" class="px" style="background:#F1EADF;color:#1F2A22;padding:14px 40px 26px;"><div class="caps kicker">Section after the slant</div></td></tr>
+  <!-- ============ SNIPPET: transition-arch (export PNG: node render.mjs --wave "#F1EADF" "#FFF9F0" --style arch; top colour = section above, bottom colour = section below) ============ -->
+  <tr><td style="background:#F1EADF;line-height:0;font-size:0;"><img class="fluid" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='600'%20height='60'%3E%3Crect%20width='600'%20height='60'%20fill='%23F1EADF'/%3E%3Cpath%20d='M0%2042.0%20Q%20300.0%20-18.0%20600%2042.0%20V%2060%20H0%20Z'%20fill='%23FFF9F0'/%3E%3C/svg%3E" width="600" height="60" alt=""></td></tr>
+  <tr><td align="center" class="px" style="background:#FFF9F0;color:#1F2A22;padding:14px 40px 26px;"><div class="caps kicker">Section after the arch</div></td></tr>
+  <!-- ============ SNIPPET: transition-overlapping-card (a card that straddles two section colours: split-colour wrapper, card on top; used for the code reminder) ============ -->
+  <tr><td class="px" style="padding:36px 34px;background:linear-gradient(180deg,var(--sand) 0,var(--sand) 50%,var(--ink) 50%);background-color:var(--sand);">
+    <table role="presentation" width="532" style="background:#FFFDF8;border:1.5px solid var(--ink);border-radius:22px;"><tr><td align="center" style="padding:26px 28px;"><div class="serif" style="font-size:26px;">A card sits across two bands</div></td></tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: transition-ticker-band (short repeating brand words on a thin ink band; replaces a divider line; real brand attributes only) ============ -->
+  <tr><td align="center" class="caps" style="background:var(--ink);color:var(--paper);font-size:12px;padding:12px 10px;letter-spacing:.22em;">Open 24/7 &nbsp;&bull;&nbsp; No lineups &nbsp;&bull;&nbsp; Canadian owned &nbsp;&bull;&nbsp; Since 1967</td></tr>
+  <!-- ============ SNIPPET: code-reminder-card (welcome/promo sends; sits over a paper/ink split like the starter) ============ -->
+  <tr><td class="px" style="padding:40px 34px;background:linear-gradient(180deg,var(--paper) 0,var(--paper) 55%,var(--ink) 55%);">
+    <table role="presentation" width="532" style="background:#FFFDF8;border:1.5px solid var(--ink);border-radius:22px;"><tr><td align="center" style="padding:32px 30px;">
+      <div class="serif" style="font-size:34px;font-weight:500;line-height:1.05;margin-bottom:8px;">Your <em>20% off</em> is waiting.</div>
+      <p class="body" style="margin:0 0 16px;">Use it on your first order, any size.</p>
+      <div style="margin:0 0 18px;"><span class="caps" style="font-size:12px;margin-right:10px;">Use code</span><span class="chip">HELLO20</span></div>
+      <a class="btn" data-align="center" href="https://example-shop.test/">Shop 20% off</a>
+    </td></tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: soft-cta-card (NON-promo campaigns: no code anywhere, brand-voice line + one CTA) ============ -->
+  <tr><td class="px" style="padding:40px 34px;background:linear-gradient(180deg,var(--paper) 0,var(--paper) 55%,var(--ink) 55%);">
+    <table role="presentation" width="532" style="background:#FFFDF8;border:1.5px solid var(--ink);border-radius:22px;"><tr><td align="center" style="padding:32px 30px;">
+      <div class="serif" style="font-size:30px;font-weight:500;line-height:1.08;margin-bottom:8px;">Ready when <em>you are.</em></div>
+      <p class="body" style="margin:0 0 18px;">A line in the brand&rsquo;s voice that matches this email&rsquo;s theme.</p>
+      <a class="btn" data-align="center" href="https://example-shop.test/">Shop the collection</a>
+    </td></tr></table>
+  </td></tr>
+  <!-- ============ SNIPPET: footer-dark (identical in every email of the flow; icons are hosted 48px PNGs shown at 24px; only networks the brand really has) ============ -->
+  <tr><td align="center" class="px" style="background:var(--ink);color:var(--paper);padding:30px 24px 36px;">
+    <div class="serif" style="font-size:26px;margin-bottom:14px;">Brand</div>
+    <div class="caps" style="font-size:12px;margin-bottom:16px;"><a href="https://example-shop.test/shop">Shop</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/about">About</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/contact">Contact</a></div>
+    <table role="presentation" align="center" style="margin:0 auto 14px;"><tr>
+      <td style="padding:0 9px;"><a href="https://instagram.com/brand"><img src="icons/instagram-white.png" width="24" height="24" alt="Instagram"></a></td>
+      <td style="padding:0 9px;"><a href="https://tiktok.com/@brand"><img src="icons/tiktok-white.png" width="24" height="24" alt="TikTok"></a></td>
+      <td style="padding:0 9px;"><a href="https://pinterest.com/brand"><img src="icons/pinterest-white.png" width="24" height="24" alt="Pinterest"></a></td>
+    </tr></table>
+    <div class="serif" style="font-size:17px;font-style:italic;margin-bottom:10px;">Tagline copied from the site.</div>
+    <div class="sans" style="font-size:12px;line-height:1.7;opacity:.8;">&copy; 2026 Brand. All rights reserved.<br>123 Example St, City, ST<br><a href="https://example-shop.test/u" style="text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/privacy" style="text-decoration:underline;">Privacy Policy</a></div>
+  </td></tr>
+  <!-- ============ SNIPPET: footer-light (for brands whose identity is light; use the -dark icon files) ============ -->
+  <tr><td align="center" class="px" style="background:var(--sand);color:var(--ink);padding:30px 24px 36px;">
+    <div class="serif" style="font-size:26px;margin-bottom:14px;">Brand</div>
+    <div class="caps" style="font-size:12px;margin-bottom:16px;"><a href="https://example-shop.test/shop">Shop</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/about">About</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/contact">Contact</a></div>
+    <table role="presentation" align="center" style="margin:0 auto 14px;"><tr>
+      <td style="padding:0 9px;"><a href="https://instagram.com/brand"><img src="icons/instagram-dark.png" width="24" height="24" alt="Instagram"></a></td>
+      <td style="padding:0 9px;"><a href="https://tiktok.com/@brand"><img src="icons/tiktok-dark.png" width="24" height="24" alt="TikTok"></a></td>
+      <td style="padding:0 9px;"><a href="https://pinterest.com/brand"><img src="icons/pinterest-dark.png" width="24" height="24" alt="Pinterest"></a></td>
+    </tr></table>
+    <div class="serif" style="font-size:17px;font-style:italic;margin-bottom:10px;">Tagline copied from the site.</div>
+    <div class="sans" style="font-size:12px;line-height:1.7;opacity:.8;">&copy; 2026 Brand. All rights reserved.<br>123 Example St, City, ST<br><a href="https://example-shop.test/u" style="text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="https://example-shop.test/privacy" style="text-decoration:underline;">Privacy Policy</a></div>
+  </td></tr>
+</table>
+</body>
+</html>

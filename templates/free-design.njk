@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ brand }} × YOUR_AGENCY_NAME</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="The kind of work we want to do for {{ brand }}.">
+<meta property="og:title" content="{{ brand }} × YOUR_AGENCY_NAME">
+<meta property="og:description" content="Making {{ brand }} more money with our email marketing system.">
+<meta name="theme-color" content="{{ c.primary }}">
+<link rel="icon" href="{{ favicon }}">
+<link rel="apple-touch-icon" href="{{ favicon }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ fonts_href }}" rel="stylesheet">
+<script>try{if(/[?&]demo\b/.test(location.search)||window.self!==window.top)document.documentElement.classList.add("is-demo")}catch(e){document.documentElement.classList.add("is-demo")}</script>
+<style>
+:root{--bg:{{ c.background }};--surface:{{ c.surface }};--text:{{ c.text }};--primary:{{ c.primary }};--on-primary:{{ c.on_primary }};--accent:{{ c.accent }};--on-accent:{{ c.on_accent }};
+--font-h:'{{ f.heading }}',{{ f.heading_fallback }};--font-b:'{{ f.body }}',system-ui,sans-serif;--h-weight:{{ f.heading_weight }};--h-track:{{ f.heading_track }};--radius:{{ radius }};--muted:{{ muted }};--primary-ink:{{ primary_ink }};--panel-r:{{ panel_r }};{{ pop_vars }}color-scheme:{{ scheme }};accent-color:{{ c.primary }}}
+{{ css }}
+{{ band_css }}
+{{ fd_css }}
+</style>
+</head>
+{% macro design(src, alt, cls="", lazy=false) %}{% if src %}<img class="{{ cls }}" src="{{ src }}" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %}>{% else %}<div class="ph-design {{ cls }}" role="img" aria-label="{{ alt }} (design coming)"><span class="ph-logo">{{ brand }}</span><span class="ph-bar"></span><span class="ph-bar s"></span><span class="ph-img"></span><span class="ph-btn"></span></div>{% endif %}{% endmacro %}
+{% macro icon(n) %}<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{% if n == 'gift' %}<rect x="5" y="13" width="22" height="14" rx="2"/><path d="M3.5 9.5h25v4h-25z"/><path d="M16 9.5V27"/><path d="M16 9.5c-2.5-4.5-8-5-8-1.5 0 2 3 1.5 8 1.5zM16 9.5c2.5-4.5 8-5 8-1.5 0 2-3 1.5-8 1.5z"/>{% elif n == 'cycle' %}<path d="M25.5 13A10 10 0 0 0 8 9"/><path d="M8 4v5h5"/><path d="M6.5 19A10 10 0 0 0 24 23"/><path d="M24 28v-5h-5"/><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/>{% elif n == 'money' %}<path d="M12.2 5.2h7.6l-2 4.3h-3.6z"/><path d="M13.6 9.5C8.4 12.6 5.5 17.4 5.5 21.3c0 3.7 2.9 5.7 10.5 5.7s10.5-2 10.5-5.7c0-3.9-2.9-8.7-8.1-11.8"/><path d="M18.4 15.6c-.6-.9-1.5-1.3-2.5-1.3-1.4 0-2.4.7-2.4 1.8 0 2.6 5.2 1.4 5.2 4.1 0 1.1-1.1 1.9-2.7 1.9-1.1 0-2.1-.5-2.7-1.4M16 13v1.3M16 21.9v1.3"/>{% else %}<rect x="3.5" y="6" width="11" height="20" rx="2"/><rect x="17.5" y="6" width="11" height="20" rx="2"/><path d="M6.8 12.5l4.4 4.4M11.2 12.5l-4.4 4.4"/><path d="M20.5 15l2.3 2.3 3.7-4.6"/>{% endif %}</svg>{% endmacro %}
+{% macro art(n) %}<svg class="art" viewBox="0 0 160 92" aria-hidden="true">{% if n == 'ignored' %}<rect x="6" y="6" width="148" height="80" rx="8" class="a-paper"/><path d="M6 20h148" class="a-line"/><circle cx="16" cy="13" r="2.2" class="a-dot"/><circle cx="24" cy="13" r="2.2" class="a-dot"/><circle cx="32" cy="13" r="2.2" class="a-dot"/><rect x="44" y="30" width="72" height="46" rx="6" class="a-card"/><path d="M54 44h40M54 52h30" class="a-line"/><rect x="54" y="60" width="34" height="9" rx="4.5" class="a-soft"/><circle cx="114" cy="31" r="9" class="a-bad"/><path d="M110.5 27.5l7 7M117.5 27.5l-7 7" class="a-badx"/><path d="M132 62l6 16 3-6 6-2z" class="a-cursor"/>{% elif n == 'question' %}<rect x="14" y="8" width="96" height="44" rx="12" class="a-card"/><path d="M38 52l-6 12 16-12" class="a-card"/><text x="26" y="36" class="a-q">?</text><path d="M48 24h48M48 34h34" class="a-line"/><rect x="50" y="58" width="44" height="13" rx="6.5" class="a-soft"/><rect x="100" y="58" width="44" height="13" rx="6.5" class="a-pick"/><rect x="50" y="75" width="44" height="13" rx="6.5" class="a-soft"/><path d="M114 64.5l4 4 8-8" class="a-tick"/>{% else %}<rect x="8" y="16" width="92" height="62" rx="8" class="a-card"/><path d="M8 24l46 30 46-30" class="a-line2"/><rect x="34" y="58" width="40" height="13" rx="3" class="a-pick"/><text x="54" y="67.5" class="a-code">CODE</text><rect x="110" y="8" width="42" height="78" rx="9" class="a-paper"/><rect x="116" y="26" width="30" height="14" rx="6" class="a-soft"/><rect x="116" y="46" width="24" height="12" rx="6" class="a-pick"/><path d="M124 16h14" class="a-line"/>{% endif %}</svg>{% endmacro %}
+<body data-page="{{ page_id }}" data-scheme="{{ scheme }}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".18"/></filter>
+<symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-dash" viewBox="0 0 20 20"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.5 9.5v9l7-4.5z" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+{% if preview %}<div class="preview-bar"><b>Preview, only you see this bar.</b> Free-design page for {{ brand }}.</div>{% endif %}
+
+<header class="strip{{ band_class }}">
+  <div class="lockup{% if lockup_class %} {{ lockup_class }}{% endif %}"{% if lockup_bg %} style="background:{{ lockup_bg }}"{% endif %} data-lockup="{{ lockup_mode or 'as-stored' }}"{% if logo_ink %} data-logo-ink="{{ logo_ink }}"{% endif %} aria-label="{{ brand }} and YOUR_AGENCY_NAME">{% if logo %}<img class="lg{% if lockup_plate %} has-plate{% endif %}"{% if plate_bg %} style="background:{{ plate_bg }}"{% endif %} src="{{ logo }}" alt="{{ brand }}">{% else %}<span class="lg-text">{{ brand }}</span>{% endif %}<span class="x" aria-hidden="true">×</span><img class="lg agency-logo" src="/static/agency-lockup.webp" alt="YOUR_AGENCY_NAME" width="340" height="89"></div>
+</header>
+
+<main class="fd">
+<!-- HERO: headline + sub on the left, the Loom (same video on every page) on the right; stacked on phones -->
+<section class="hero fd-hero{{ band_class }}" id="top">
+  <div class="wrap hero-grid">
+    <div class="fd-copy">
+      <h1>{{ fd.headline_h }}</h1>
+      <p class="for">{{ fd.sub }}</p>
+    </div>
+    <div class="fd-vid">
+      <div class="video">{% if fd.loom %}<iframe src="{{ fd.loom }}" title="A short video from {{ sender.first_name }}" allow="fullscreen" allowfullscreen loading="lazy"></iframe>{% endif %}</div>
+      <div class="dontskip" role="note"><p class="ds-h"><span class="ds-e" aria-hidden="true">⚠️</span> Don't skip the video above <span class="ds-e" aria-hidden="true">⚠️</span></p><p class="ds-s">It breaks down what we made for {{ brand }} and how it works.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTE (no photo) -->
+<div class="note-zone fd-note">
+  <div class="wrap">
+    <div class="note-wrap" data-seed="{{ page_id }}">
+      <span class="tape l"></span><span class="tape r"></span>
+      <div class="paper" id="paper">
+        <span class="hole" style="top:22%"></span><span class="hole" style="top:72%"></span>
+        <div class="hand" id="hand">
+{{ fd.note_html|safe }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THE DELIVERABLE: Welcome Email 1 -->
+<section id="welcome" class="fd-welcome fd-tint">
+  <div class="wrap">
+    <h2 class="measure">Here's what we made you</h2>
+    <p class="lede lede-stack"><span class="starts">Email 1 of an 8 email welcome series</span><span class="lede-line">It goes out the moment someone joins your list.</span></p>
+  </div>
+  <div class="wrap" style="margin-top:var(--s5)">
+    <article class="email" id="email-1">
+      <div class="copy">
+        <span class="day">Email 1 of 8 · Right after sign up</span>
+        <h3>The welcome email</h3>
+        <p class="role">This is the first email a new subscriber gets from {{ bn }}. It does three jobs:</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span>Delivers the offer they signed up for, 10% off with code WELCOME10</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Introduces {{ brand }} and what makes it different</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Turns new subscribers into first orders</span></li>
+        </ul>
+        <span class="remind">Gives them <code>WELCOME10</code> · 10% off</span>
+      </div>
+      <div class="stage">
+        <p class="email-tag"><span class="email-tag-num">Email 01</span><span class="email-tag-meta">Right after sign up · Welcome</span></p>
+        <div class="design capped">{{ design(fd.welcome_img, "Welcome email 1 design for " + brand, "", false) }}<button class="btn ghost open" type="button" aria-expanded="false" style="background:var(--bg)">See more</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FUNNEL WALKTHROUGH (the owner's flowchart, t522u): fixed for every brand, only the name, logo and colours change. No model call. -->
+<section id="funnel" class="fd-funnel fd-deep" aria-label="The system we'd build for {{ brand }}">
+  <div class="wrap">
+    <p class="fd-kicker">Completely done for you</p>
+    <h2 class="measure">Here's the email retention system we'll build for {{ brand }}</h2>
+    <p class="lede">Here's the whole funnel and how it fits together, one step at a time.</p>
+    <ol class="fd-ch">
+      <li class="fd-chap" id="ch-capture">
+        <span class="fd-big" aria-hidden="true">1</span>
+        <div class="fd-body">
+          <span class="fd-tag">Capture</span>
+          <h3>Get their email</h3>
+          <p>Visitors from ads, social and search join your list through 3 opt-ins.</p>
+          <div class="fd-vis fd-flow">
+            <ul class="fd-chips fd-src">{% for t in fd.f.traffic %}<li>{{ t }}</li>{% endfor %}</ul>
+            <span class="fd-arw" aria-hidden="true">↓</span>
+            <ul class="fd-optins">{% for o in fd.f.optins %}<li><b class="fd-n">{{ loop.index }}</b>{{ o }}</li>{% endfor %}</ul>
+            <span class="fd-arw" aria-hidden="true">↓</span>
+            <span class="fd-pill fd-pop">Email list</span>
+            <p class="fd-mini">The pop up also asks one quick question, so we learn what each person wants.</p>
+          </div>
+        </div>
+      </li>
+      <li class="fd-chap" id="ch-split">
+        <span class="fd-big" aria-hidden="true">2</span>
+        <div class="fd-body">
+          <span class="fd-tag">The split</span>
+          <h3>Did they buy yet?</h3>
+          <p>Every subscriber gets the right emails, based on one simple question.</p>
+          <div class="fd-vis fd-fork">
+            <span class="fd-q">Bought yet?</span>
+            <div class="fd-branches">
+              <div class="fd-br"><span class="fd-yn">No</span><span class="fd-arw" aria-hidden="true">↓</span><span class="fd-pill">Before they buy</span></div>
+              <div class="fd-br"><span class="fd-yn">Yes</span><span class="fd-arw" aria-hidden="true">↓</span><span class="fd-pill">After they buy</span></div>
+            </div>
+            <p class="fd-stat"><b>{{ fd.f.flows }}</b> automated flows <span class="fd-plus">+</span> <b>{{ fd.f.emails }}</b> custom emails</p>
+          </div>
+        </div>
+      </li>
+      <li class="fd-chap" id="ch-pre">
+        <span class="fd-big" aria-hidden="true">3</span>
+        <div class="fd-body">
+          <span class="fd-tag">Before they buy</span>
+          <h3>{{ fd.f.preFlows }} flows, {{ fd.f.preEmails }} emails</h3>
+          <p>They turn new subscribers into first orders.</p>
+          <ul class="fd-vis fd-counts">{% for x in fd.f.pre %}<li><span>{{ x.name }}</span><b>{{ x.emails }}</b></li>{% endfor %}</ul>
+          <p class="fd-note-in">The welcome email you saw above is email 1 of these 8.</p>
+        </div>
+      </li>
+      <li class="fd-chap" id="ch-post">
+        <span class="fd-big" aria-hidden="true">4</span>
+        <div class="fd-body">
+          <span class="fd-tag">After they buy</span>
+          <h3>{{ fd.f.postFlows }} flows, {{ fd.f.postEmails }} emails</h3>
+          <p>They bring buyers back again and again.</p>
+          <ul class="fd-vis fd-counts">{% for x in fd.f.post %}<li><span>{{ x.name }}</span><b>{{ x.emails }}{{ '+' if x.plus }}</b></li>{% endfor %}</ul>
+          <div class="fd-upsell">
+            <div class="fd-up-txt"><span class="fd-tag">Add-on</span><h4>One-click upsells</h4><p>Right after checkout they see one more offer. What comes next depends on their answer.</p></div>
+            <div class="fd-up-mock" aria-hidden="true">
+              <div class="fd-up-card"><span class="fd-up-k">Order confirmed</span><b>Wait, one more thing</b><span class="fd-up-line"></span><span class="fd-up-line s"></span><span class="fd-up-btns"><span class="fd-up-yes">Yes, add it</span><span class="fd-up-no">No thanks</span></span></div>
+              <div class="fd-up-next"><span><i>Yes</i> → next offer</span><span><i>No</i> → a different offer</span></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="fd-chap" id="ch-camp">
+        <span class="fd-big" aria-hidden="true">5</span>
+        <div class="fd-body">
+          <span class="fd-tag">Campaigns</span>
+          <h3>12+ campaigns a month</h3>
+          <p>Fresh emails all month long, on a steady calendar.</p>
+          <ul class="fd-vis fd-grid3">{% for t in fd.f.campaignTypes %}<li>{{ t }}</li>{% endfor %}</ul>
+          <ul class="fd-stats">{% for t in fd.f.campaignStats %}<li>{{ t }}</li>{% endfor %}</ul>
+          <p class="fd-mini">Sent to the right people:</p>
+          <ul class="fd-chips fd-muted">{% for t in fd.f.segments %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+      </li>
+      <li class="fd-chap" id="ch-result">
+        <span class="fd-big" aria-hidden="true">6</span>
+        <div class="fd-body">
+          <span class="fd-tag">The result</span>
+          <h3>More money for {{ brand }}</h3>
+          <p>Every piece works together, all month long.</p>
+          <div class="fd-vis fd-chain">{% for c in fd.f.chain %}<span class="fd-cs">{{ c }}</span><span class="fd-sep" aria-hidden="true"><i class="v">↓</i><i class="h">→</i></span>{% endfor %}<span class="fd-cs fd-end">{{ fd.f.chainEnd }}</span></div>
+          <ul class="fd-benefits">{% for b in fd.f.benefits %}<li><span class="fd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{% if b.icon == 'roas' %}<path d="M3 6l6 6 4-4 8 8"/><path d="M15 16h6v-6"/>{% elif b.icon == 'cpa' %}<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>{% elif b.icon == 'ltv' %}<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>{% elif b.icon == 'cash' %}<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>{% elif b.icon == 'profit' %}<path d="M3 18l6-6 4 4 8-8"/><path d="M15 8h6v6"/>{% else %}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>{% endif %}</svg></span>{{ b.text }}</li>{% endfor %}</ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CALCULATOR (same as D100, src/roi.js) -->
+{{ roi_html }}
+
+<!-- ABOUT -->
+<section class="about fd-tint" id="about">
+  <div class="wrap about-grid">
+    <div class="portrait">{% if sender.photo %}<img src="{{ sender.photo }}" alt="{{ sender.name }}">{% else %}<span>Photo of {{ sender.first_name }}</span>{% endif %}</div>
+    <div>
+      <h2>Hi, I'm {{ sender.first_name }}</h2>
+      <div class="offer"><b>I'd love to partner with you guys.<br><mark class="hl">Confident we'll get you the results you're looking for.</mark></b>
+        <p>We'll run your email and SMS retention engine to turn the traffic and customers you already paid for into more purchases, without spending more on ads.</p></div>
+      <div class="copy">
+        <h3>What I do</h3>
+        <p>I build email and SMS retention systems for ecommerce brands like <strong>{{ brand }}</strong>. You're already spending money to get customers. My job is to make you more money from every customer who has already bought from you, cut churn, and keep people coming back to your brand.</p>
+        <p>Honestly, my goal is pretty simple: make <strong>{{ brand }}</strong> something people talk about at the dinner table, in the car, and on the phone with friends.</p>
+        <h3>Why my approach is different</h3>
+        <p>I focus on what really matters, which is knowing your customers better than anyone. I want to show up in their inbox so differently that they wonder if you've been reading their mind.</p>
+        <p>Every email I design and write is custom to you and your customers. Nothing is pulled from a generic template.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE: inline Calendly (one config constant, FD_BOOK_URL in src/free-design/core.js) -->
+<section class="close fd-close" id="claim">
+  <div class="wrap">
+    <h2 class="measure">{% if fd.first %}{{ fd.first }}, want this built out for {{ bn }}?{% else %}Let's make {{ bn }} <mark class="hl">more money</mark>{% endif %}</h2>
+    <p class="sub">Pick a time that works for you and I'll walk you through how we'd build this out for {{ bn }}.</p>
+    <div class="fd-cal"><div class="calendly-inline-widget" data-url="{{ fd.book_url }}?hide_gdpr_banner=1&primary_color={{ fd.cal_color }}" style="min-width:320px;height:700px"></div><script src="https://assets.calendly.com/assets/external/widget.js" async></script></div>
+    <p class="fd-or">Or just reply to my email.</p>
+    <a class="fd-open" href="{{ fd.book_url }}" target="_blank" rel="noopener" data-track="cta_calendly_open">Open the calendar in a new tab</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><p class="thanks">Thanks for checking this out.</p><p>Made by {{ sender.name }} at YOUR_AGENCY_NAME for {{ bn }}. This page is private to you.</p></div></footer>
+
+<div class="bar" id="bar" role="complementary"><span class="bar-txt"><span class="bar-q">Want this built out for {{ bn }}?</span></span><a class="btn" href="#claim" data-track="cta_bar">Book a call</a></div>
+
+<div class="viewer-wrap" id="viewer" role="dialog" aria-modal="true" hidden><div class="viewer-panel"><header><div><b id="v-title"></b><span id="v-date"></span></div><button class="x" type="button" aria-label="Close" id="v-close"><svg><use href="#i-x"/></svg></button></header><div class="v-body" id="v-body"></div></div></div>
+
+<script>window.D100={page:"{{ page_id }}",brand:"{{ brand }}",track:"",preview:true};</script>
+<script>{{ js }}</script>
+<script>{{ fd_js }}</script>
+</body>
+</html>

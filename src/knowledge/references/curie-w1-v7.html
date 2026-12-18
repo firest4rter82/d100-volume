@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Curie — Welcome #1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Hanken+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+:root{
+  --paper:#FFF9F0;
+  --tint:#E3F3FF;
+  --tint2:#C9E6FE;
+  --deep:#0B3A66;
+  --deep2:#082C4E;
+  --primary:#55ACFA;
+  --accent:#FFDD6E;
+  --ink:#082C4E;
+  --on-dark:#FFF9F0;
+  --on-accent:#0B3A66;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:600px;margin:0;padding:0;background:var(--paper);}
+body{font-synthesis:none;-webkit-font-smoothing:antialiased;color:var(--ink);}
+img{display:block;max-width:100%;border:0;}
+a{text-decoration:none;color:inherit;}
+
+.email{width:600px;margin:0 auto;background:var(--paper);color:var(--ink);overflow:hidden;}
+
+/* ===== HERO — official cream studio wall + real cutouts, light cream veil, navy type ===== */
+.hero{position:relative;width:600px;height:740px;overflow:hidden;background:var(--paper);}
+.hero-photo{position:absolute;left:0;top:0;width:600px;height:740px;object-fit:cover;object-position:50% 0%;}
+.hero-stage{position:absolute;left:0;right:0;bottom:0;height:430px;z-index:1;pointer-events:none;}
+.stick{
+  position:absolute;
+  height:400px;width:auto;
+  filter:drop-shadow(0 18px 14px rgba(11,58,102,0.16)) drop-shadow(0 3px 3px rgba(11,58,102,0.10));
+}
+.stick.left{left:22px;bottom:2px;height:378px;z-index:2;}
+.stick.right{right:22px;bottom:2px;height:378px;z-index:2;}
+.stick.mid{left:50%;margin-left:-104px;bottom:-6px;height:410px;z-index:3;}
+.hero-veil{
+  position:absolute;left:0;right:0;top:0;height:44%;z-index:2;
+  background:linear-gradient(180deg,
+    rgba(255,249,240,0.88) 0%,
+    rgba(255,249,240,0.62) 48%,
+    rgba(255,249,240,0.18) 78%,
+    rgba(255,249,240,0) 100%);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:3;text-align:center;padding:14px 36px 0;color:var(--deep2);
+  background:radial-gradient(ellipse 80% 55% at 50% 12%, rgba(255,249,240,0.55) 0%, rgba(255,249,240,0) 72%);
+}
+.announcement{
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:0.16em;text-transform:uppercase;color:var(--deep2);margin-bottom:10px;
+  text-shadow:0 1px 0 rgba(255,249,240,0.9),0 0 16px rgba(255,249,240,0.7);
+}
+.hero-content .logo{width:120px;height:auto;margin:0 auto 8px;display:block;}
+.kicker{
+  font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:20px;
+  line-height:1;color:var(--deep2);margin-bottom:2px;
+  text-shadow:0 1px 0 rgba(255,249,240,0.9),0 0 16px rgba(255,249,240,0.7);
+}
+.display{
+  font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:44px;
+  line-height:0.94;letter-spacing:-0.02em;color:var(--deep2);margin:0 0 4px;
+  text-shadow:0 1px 0 rgba(255,249,240,0.95),0 0 18px rgba(255,249,240,0.75);
+}
+.display em{font-style:italic;font-weight:600;color:var(--deep2);}
+.underline{display:block;width:168px;height:10px;margin:-2px auto 8px;}
+.sub{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:400;font-size:14px;line-height:1.35;
+  color:var(--deep2);max-width:400px;margin:0 auto 8px;
+  text-shadow:0 1px 0 rgba(255,249,240,0.9),0 0 14px rgba(255,249,240,0.7);
+}
+.code-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;}
+.code-label{font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--deep2);}
+.code-pill{
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:13px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--deep2);border:1.5px dashed var(--deep2);
+  border-radius:100px;padding:7px 14px 6px;background:rgba(255,249,240,0.35);
+}
+.cta{
+  display:inline-block;background:var(--accent);color:var(--on-accent);
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:15px;
+  letter-spacing:0.12em;text-transform:uppercase;text-align:center;
+  padding:14px 32px 13px;border-radius:100px;line-height:1;
+  box-shadow:0 4px 14px rgba(11,58,102,0.12);
+}
+
+.seal-wrap{position:relative;z-index:3;height:0;text-align:center;}
+.seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:114px;height:114px;margin-top:-57px;background:var(--paper);
+  border-radius:50%;box-shadow:0 8px 24px rgba(11,58,102,0.16);
+  border:1.5px solid rgba(11,58,102,0.28);position:relative;
+}
+.seal::after{content:"";position:absolute;inset:6px;border:1px solid rgba(11,58,102,0.18);border-radius:50%;pointer-events:none;}
+.seal-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;z-index:1;}
+.seal-top,.seal-bot{font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--deep);}
+.seal-brand{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:26px;line-height:1;color:var(--deep);}
+
+.body{background:var(--paper);padding:90px 40px 8px;}
+.intro{text-align:center;margin-bottom:20px;}
+.intro h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:40px;line-height:0.96;margin-bottom:14px;color:var(--deep2);}
+.intro p{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:300;font-size:15px;line-height:1.5;max-width:420px;margin:0 auto;color:var(--deep);}
+
+.values{
+  text-align:center;margin:28px auto 40px;max-width:480px;padding:18px 0;
+  border-top:1px solid rgba(11,58,102,0.22);border-bottom:1px solid rgba(11,58,102,0.22);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:300;font-size:13px;
+  letter-spacing:0.06em;line-height:1.6;color:var(--deep);
+}
+.values strong{font-weight:500;}
+
+.products{padding:0 0 8px;}
+.row{display:flex;align-items:center;gap:28px;margin-bottom:28px;}
+.row.reverse{flex-direction:row-reverse;}
+.shot{flex:0 0 240px;width:240px;height:300px;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(11,58,102,0.12);}
+.shot img{width:240px;height:300px;object-fit:cover;object-position:50% 50%;}
+.shot-spray img{object-position:50% 62%;}
+.copy{flex:1;text-align:left;}
+.eyebrow{font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;color:var(--deep);}
+.copy h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:34px;line-height:1;margin-bottom:6px;color:var(--deep2);}
+.price{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;font-size:14px;margin-bottom:10px;color:var(--deep);}
+.blurb{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:300;font-size:14px;line-height:1.45;margin-bottom:16px;color:var(--deep);}
+.cta-outline{
+  display:inline-block;border:1.5px solid var(--deep);color:var(--deep);
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;padding:11px 20px 10px;border-radius:100px;line-height:1;
+}
+
+.duo{text-align:center;padding:8px 0 40px;}
+.duo-shot{width:360px;height:420px;margin:0 auto 20px;border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(11,58,102,0.12);}
+.duo-shot img{width:360px;height:420px;object-fit:cover;object-position:50% 58%;}
+.duo h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:36px;line-height:1;margin-bottom:8px;color:var(--deep2);}
+.duo .blurb{max-width:380px;margin:0 auto 16px;}
+
+.rev{margin:8px -40px 0;padding:48px 40px 52px;background:var(--tint);
+  background-image:radial-gradient(rgba(11,58,102,0.13) 1.2px,transparent 1.4px);background-size:15px 15px;}
+.rev .h{text-align:center;margin-bottom:28px;}
+.rev .h .eyebrow{color:var(--deep);}
+.rev .h h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:40px;line-height:0.96;margin-top:8px;color:var(--deep2);}
+.review{text-align:center;padding:8px 8px 28px;}
+.stars{color:var(--deep);letter-spacing:3px;font-size:16px;margin-bottom:10px;font-family:"Hanken Grotesk",sans-serif;}
+.review blockquote{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:22px;line-height:1.35;color:#111;}
+.review .who{margin-top:14px;font-family:"Hanken Grotesk",sans-serif;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--deep);}
+.review .meta{font-family:"IBM Plex Mono",monospace;font-size:13px;margin-top:2px;color:rgba(11,58,102,0.7);}
+
+.close-wrap{position:relative;z-index:2;padding:24px 28px 0;margin-bottom:-56px;}
+.offer{
+  background:var(--paper);border-radius:24px;padding:36px 32px 32px;text-align:center;
+  box-shadow:0 18px 40px rgba(11,58,102,0.22);border:1px solid rgba(11,58,102,0.08);
+}
+.offer h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:38px;line-height:0.96;margin-bottom:16px;color:var(--deep2);}
+.offer h2 em{font-style:italic;}
+.offer .code-row{margin-bottom:18px;}
+.offer .code-label,.offer .code-pill{color:var(--deep);text-shadow:none;}
+.offer .code-pill{border-color:var(--deep);background:var(--paper);}
+
+.footer{background:var(--deep);color:var(--on-dark);border-radius:40px 40px 0 0;padding:88px 36px 36px;text-align:center;}
+.footer .logo{width:140px;height:auto;margin:0 auto 22px;}
+.nav{font-family:"Hanken Grotesk",sans-serif;font-weight:700;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:22px;color:var(--on-dark);}
+.nav a{color:var(--on-dark);}
+.nav span{opacity:0.4;margin:0 9px;}
+.socials{display:flex;justify-content:center;gap:14px;margin-bottom:20px;}
+.socials a{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--on-dark);}
+.tagline{font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:12px;margin-bottom:14px;color:var(--on-dark);}
+.legal{font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:11px;line-height:1.55;color:rgba(255,249,240,0.65);}
+.legal a{color:rgba(255,249,240,0.65);text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="email">
+
+  <div class="hero">
+    <img class="hero-photo" src="ASSET/hero-cream-wall.jpg" alt="">
+    <div class="hero-stage">
+      <img class="stick left" src="ASSET/coconut.png" alt="">
+      <img class="stick right" src="ASSET/ocean.png" alt="">
+      <img class="stick mid" src="ASSET/cherry.png" alt="Cherry Woods, Coconut Nectar, and Ocean Air Clean Deodorant Sticks">
+    </div>
+    <div class="hero-veil"></div>
+    <div class="hero-content">
+      <div class="announcement">Use Code CURIE30 · 30% Off Your First Order</div>
+      <img class="logo" src="ASSET/logo-navy.svg" alt="Curie">
+      <div class="kicker">Welcome To Curie</div>
+      <h1 class="display">Here’s <em>30% Off</em><br>Your First Order</h1>
+      <svg class="underline" viewBox="0 0 168 10" aria-hidden="true"><path d="M4 7 C 36 2, 80 11, 164 4" fill="none" stroke="#FFDD6E" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <p class="sub">Clean deodorant for people who move.</p>
+      <div class="code-row"><span class="code-label">Use Code</span><span class="code-pill">CURIE30</span></div>
+      <a class="cta" href="https://curiebod.com/">Shop 30% Off</a>
+    </div>
+  </div>
+
+  <div class="seal-wrap">
+    <div class="seal" aria-hidden="true">
+      <div class="seal-inner">
+        <div class="seal-top">30% Off</div>
+        <div class="seal-brand">Curie</div>
+        <div class="seal-bot">Code CURIE30</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="intro">
+      <h2>Meet the lineup.</h2>
+      <p>Clean deodorant for people who move. Start with a stick, add a spray, or build a set.</p>
+    </div>
+    <div class="values">
+      <strong>Aluminum-Free</strong> &nbsp;·&nbsp; Sweat-Tested &nbsp;·&nbsp; <strong>Zero Residue</strong>
+    </div>
+
+    <div class="products">
+      <div class="row">
+        <div class="shot"><img src="ASSET/cherry.jpg" alt="Cherry Woods Clean Deodorant Stick"></div>
+        <div class="copy">
+          <div class="eyebrow">The Everyday Stick</div>
+          <h3>“Cherry Woods”</h3>
+          <div class="price">$14</div>
+          <p class="blurb">Sweat-tested by athletes. Protection that keeps pace with your active life, without the stuff your body doesn’t need.</p>
+          <a class="cta-outline" href="https://curiebod.com/products/curie-deodorant">Shop the Stick</a>
+        </div>
+      </div>
+      <div class="row reverse">
+        <div class="shot shot-spray"><img src="ASSET/spray.jpg" alt="Coconut Nectar Whole Body Deodorant"></div>
+        <div class="copy">
+          <div class="eyebrow">Whole Body</div>
+          <h3>“Coconut Nectar”</h3>
+          <div class="price">$16</div>
+          <p class="blurb">Hit every hot zone. All-over odor protection for every inch of your active life — no aluminum, no baking soda.</p>
+          <a class="cta-outline" href="https://curiebod.com/products/whole-body-deodorant-spray">Shop the Spray</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="duo">
+      <div class="duo-shot"><img src="ASSET/trio.jpg" alt="Warm Vanilla, Coconut Nectar, and White Tea Clean Deodorant Sticks"></div>
+      <div class="eyebrow">The Set</div>
+      <h2>Build Your Set</h2>
+      <p class="blurb">Pick the scents that move with you — Warm Vanilla, Coconut Nectar, and White Tea.</p>
+      <a class="cta-outline" href="https://curiebod.com/products/custom-deodorant-set">Shop the Set</a>
+    </div>
+
+    <div class="rev">
+      <div class="h">
+        <div class="eyebrow">From Customers</div>
+        <h2>What People Are Saying</h2>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <blockquote>“After years of trying to find a deodorant that actually works to prevent smell and sweat, without causing a rash… Curie is the only deodorant I have found to work.”</blockquote>
+        <div class="who">Kayjay</div>
+        <div class="meta">Verified buyer</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <blockquote>“As a busy mom with sensitive skin, I can honestly say it doesn’t burn or cause any rash and it is EFFECTIVE. I’m so glad I decided to try this product.”</blockquote>
+        <div class="who">Shay</div>
+        <div class="meta">Verified buyer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="close-wrap">
+    <div class="offer">
+      <h2>Your <em>30% Off</em> Is Waiting.</h2>
+      <div class="code-row"><span class="code-label">Use Code</span><span class="code-pill">CURIE30</span></div>
+      <a class="cta" href="https://curiebod.com/">Shop 30% Off</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <img class="logo" src="ASSET/logo-white.svg" alt="Curie">
+    <div class="nav">
+      <a href="https://curiebod.com/collections/collection-list">Shop All</a><span>·</span>
+      <a href="https://curiebod.com/collections/bestsellers">Bestsellers</a><span>·</span>
+      <a href="https://curiebod.com/products/custom-deodorant-set">Build Your Bundle</a>
+    </div>
+    <div class="socials">
+      <a href="https://instagram.com/curiebod" aria-label="Instagram">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="1" width="12" height="12" rx="3" stroke="#FFF9F0" stroke-width="1.2"/>
+          <circle cx="7" cy="7" r="2.7" stroke="#FFF9F0" stroke-width="1.2"/>
+          <circle cx="10.4" cy="3.6" r="0.7" fill="#FFF9F0"/>
+        </svg>
+      </a>
+      <a href="https://www.tiktok.com/@curiebod" aria-label="TikTok">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M8.2 2v6.05a2.35 2.35 0 1 1-2-2.32" stroke="#FFF9F0" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M8.2 4.2c.7.9 1.8 1.55 3.1 1.7V7.4c-1.35-.1-2.5-.6-3.1-1.25" stroke="#FFF9F0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="https://curiebod.com/" aria-label="Website">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="5.1" stroke="#FFF9F0" stroke-width="1.2"/>
+          <path d="M3 7h8M7 2c1.5 1.8 2.2 3.5 2.2 5S8.5 10.2 7 12C5.5 10.2 4.8 8.5 4.8 7S5.5 3.8 7 2Z" stroke="#FFF9F0" stroke-width="1.2"/>
+        </svg>
+      </a>
+    </div>
+    <div class="tagline">Best Natural Deodorant for people who move.</div>
+    <div class="legal">
+      © 2026 Curie. All rights reserved.<br>
+      Sent because you signed up at curiebod.com. Offer: 30% off, code CURIE30.<br>
+      <a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

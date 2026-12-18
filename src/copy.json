@@ -1,0 +1,190 @@
+{
+ "_note": "Fixed sales copy from the owner's Gamma doc, in its order. Variables: {brand}, {first}, {month}, {code}, {p1}.",
+ "steps": [
+  {
+   "who": "Both",
+   "title": "Hop on a call",
+   "body": "We hop on a call, go through planning and strategy, and adjust everything to your liking. If you want anything redone, we'll redo it completely."
+  },
+  {
+   "who": "You",
+   "title": "Send your assets",
+   "body": "Send any product details and imagery we can use. Everything on this page is built from your public site."
+  },
+  {
+   "who": "Us",
+   "title": "Update the designs",
+   "body": "We update all the designs and custom tailor everything to what you tell us on the call."
+  },
+  {
+   "who": "Us",
+   "title": "Build the pop up",
+   "body": "We build the **4 step pop up** designed to capture **12 to 15%** of {brand} site visitors."
+  },
+  {
+   "who": "Us",
+   "title": "Build the welcome series",
+   "body": "We set up the **8 email welcome flow** with the right flow filters and the first A/B tests to see what wins."
+  },
+  {
+   "who": "Us",
+   "title": "Build and schedule the campaigns",
+   "body": "We build your next **15 campaigns** for {month}, set up the core segments for each and schedule them."
+  },
+  {
+   "who": "Us",
+   "title": "Test and optimize",
+   "body": "For the next **30 days** we watch performance and run your A/B tests so {brand} gets the best results."
+  }
+ ],
+ "pillars": [
+  {
+   "name": "The Pop Up",
+   "what": "Captures **12 to 15%** of the visitors you already pay for, with a question first and the offer second.",
+   "headline": "Capture intent while it's hot"
+  },
+  {
+   "name": "The Nurture Series",
+   "what": "An **8 part welcome series** that starts right after sign up and walks new subscribers to their first order with {brand}'s story and products.",
+   "headline": "Convert before they forget you"
+  },
+  {
+   "name": "The Campaign Strategy",
+   "what": "**15 email and SMS campaigns** a month that bring one time buyers back again, without leaning on discounts.",
+   "headline": "Turn first orders into repeat orders"
+  }
+ ],
+ "versus": [
+  {
+   "them": "A generic pop up that asks for a newsletter signup, with nothing engaging",
+   "us": "An optimized pop up that asks first and sells second, so customers feel heard, not sold to. A quiz or a quick game first, then the email"
+  },
+  {
+   "them": "A welcome email that's minimal, with no real story or reason to buy",
+   "us": "An **8 part welcome series** with a real story and a real reason to buy from {brand}"
+  },
+  {
+   "them": "Inconsistent campaigns on generic templates that look like everyone else",
+   "us": "**15 email and SMS campaigns** built around your customer"
+  }
+ ],
+ "popup": [
+  {
+   "title": "Ask one question",
+   "body": "**Engagement first.** A single question or a quick game gets them invested before we ask for anything."
+  },
+  {
+   "title": "Unlock the offer",
+   "body": "Only then do we ask for an email, with {offer_phrase} as the reason to sign up."
+  },
+  {
+   "title": "Add SMS",
+   "body": "An optional text sign up, so {brand} can reach them first for **early access and restocks**."
+  },
+  {
+   "title": "Deliver the code",
+   "body": "The code for {offer_phrase} goes **to their inbox, not the screen**, so the first email gets opened."
+  }
+ ],
+ "changes": [
+  {
+   "title": "Deeper brand education, not just a discount",
+   "body": "Instead of the standard 'welcome to the brand' email with outdated best sellers, the series teaches new subscribers about {brand}: product education, why you're better than the alternatives, and answers to their questions.",
+   "goal": "build trust and nurture them to a first purchase."
+  },
+  {
+   "title": "Designs that are easy to take in",
+   "body": "Every email is rebuilt with scannable layouts, made for how people actually read email. Realistically, everyone skims.",
+   "goal": "make everything easy to process at a glance."
+  },
+  {
+   "title": "A personal, founder-style touch",
+   "body": "Throughout the series there are moments in your own voice, telling your story. Not a generic CEO template.",
+   "goal": "make your audience feel they're hearing from a person, not a company."
+  }
+ ],
+ "welcome": [
+  {
+   "when": "Right after sign-up",
+   "name": "Welcome and your offer",
+   "role": "Delivers {offer_phrase} with the code {code} the moment they sign up, and shows the products to start with.",
+   "why": [
+    "Lands while their intent is highest",
+    "The code is impossible to miss",
+    "Points them to a first product, not the whole catalogue"
+   ],
+   "remind": false
+  },
+  {
+   "when": "Day 1",
+   "name": "The founder's story",
+   "role": "A short, text-led note from the founder about why {brand} exists.",
+   "why": [
+    "Feels like a person wrote it, because one did",
+    "Plain text lands in the primary inbox more often",
+    "Gives them a reason to care before a reason to buy"
+   ],
+   "remind": true
+  },
+  {
+   "when": "Day 2",
+   "name": "Why choose us",
+   "role": "What makes {brand} different, in three easy-to-scan points.",
+   "why": [
+    "Answers 'why this over the alternatives?' before they ask",
+    "Three points, not ten paragraphs"
+   ],
+   "remind": true
+  },
+  {
+   "when": "Day 3",
+   "name": "How it's made",
+   "role": "The process behind the product, from idea to the bottle in their hand.",
+   "why": [
+    "Builds trust in quality without a hard sell",
+    "Gives them details worth repeating to a friend"
+   ],
+   "remind": true
+  },
+  {
+   "when": "Day 4",
+   "name": "Product education",
+   "role": "How to get the most out of {p1}: what it does, when to use it, what to pair it with.",
+   "why": [
+    "Removes the 'is this right for me?' doubt",
+    "Sets up a bigger first order with natural pairings"
+   ],
+   "remind": true
+  },
+  {
+   "when": "Day 5",
+   "name": "Social proof",
+   "role": "Real customer reviews carry the whole email.",
+   "why": [
+    "Other customers are more convincing than any brand claim",
+    "Speaks to the people still on the fence"
+   ],
+   "remind": true
+  },
+  {
+   "when": "Day 6",
+   "name": "FAQs",
+   "role": "The questions people ask most before a first order, answered.",
+   "why": [
+    "Clears the last practical objections: shipping, returns, fit",
+    "Short answers they can scan in seconds"
+   ],
+   "remind": true
+  },
+  {
+   "when": "Day 7",
+   "name": "Last chance, from the founder",
+   "role": "A personal note that the welcome offer is about to end.",
+   "why": [
+    "Real urgency, from a real person",
+    "Catches the people who meant to buy and didn't"
+   ],
+   "remind": true
+  }
+ ]
+}

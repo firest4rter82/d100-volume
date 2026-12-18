@@ -1,0 +1,140 @@
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+  /*__D100_TRACKER__*/
+  $$('[data-track]').forEach(a=>a.addEventListener('click',()=>{track(a.dataset.track)}));
+  let deep=0;addEventListener('scroll',()=>{const p=Math.round((scrollY+innerHeight)/document.body.scrollHeight*4)*25;if(p>deep){deep=p;if(p>=50)track('scroll_'+p)}},{passive:true});
+
+  /* ---- handwritten note: per-word pen variation (seeded so it never changes between loads) + torn edge ---- */
+  const wrap=$('.note-wrap');
+  if(wrap){
+    let h=0;for(const c of wrap.dataset.seed)h=(h*31+c.charCodeAt(0))>>>0; h=h||7;
+    const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>17;h^=h<<5;h>>>=0;return (h%10000)/10000}, r=(a,b)=>a+(b-a)*rnd();
+    const hand=$('#hand');
+    const tw=document.createTreeWalker(hand,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,.mark,.sign')?2:1});
+    const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    nodes.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{
+      if(!t)return; if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}
+      const s=document.createElement('span');s.className='w';s.textContent=t;
+      s.style.transform=`translateY(${r(-1.3,1.2).toFixed(2)}px) rotate(${r(-1.8,1.5).toFixed(2)}deg)`;
+      s.style.letterSpacing=`${r(-.3,.5).toFixed(2)}px`;if(rnd()<.3)s.style.fontSize=`${r(.96,1.04).toFixed(3)}em`;
+      if(rnd()<.22)s.style.color='#1b3299';f.appendChild(s)});n.replaceWith(f)});
+  }
+
+  /* ---- email designs (t57 v228, the owner t457u): phones AND desktop show a capped preview with "See more"; the same button collapses it ("See less") ---- */
+  // short designs don't need the cap
+  function uncap(){$$('.design.capped').forEach(d=>{if(d.querySelector('.ph-design')){d.classList.remove('capped');return}const i=d.querySelector('img');const cap=parseFloat(getComputedStyle(d).maxHeight)||560;if(i&&i.complete&&i.naturalWidth&&d.clientWidth*i.naturalHeight/i.naturalWidth<=cap+60)d.classList.remove('capped')})}
+  $$('.design img').forEach(i=>i.addEventListener('load',uncap));uncap();
+  $$('.design .open').forEach(b=>b.addEventListener('click',()=>{const d=b.parentElement,on=!d.classList.contains('expanded');d.classList.toggle('expanded',on);b.textContent=on?'See less':'See more';b.setAttribute('aria-expanded',on?'true':'false');if(!on){const r=d.getBoundingClientRect();if(r.top<0)d.scrollIntoView({block:'start',behavior:'smooth'})}track(on?'email_expand':'email_collapse')}));
+
+  /* ---- t57 v225: collab pill SVG logos are trimmed to their artwork so the brand mark sits at YOUR_AGENCY_NAME's size ---- */
+  $$('.lockup img.lg:not(.agency-logo)').forEach(async im=>{try{const u=im.getAttribute('src');if(!u||u.startsWith('data:'))return;const r=await fetch(u);if(!/svg/.test(r.headers.get('content-type')||'')&&!/\.svg(\?|$)/i.test(u))return;const t=await r.text();const box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;top:0;width:800px;visibility:hidden';box.innerHTML=t;document.body.appendChild(box);const sv=box.querySelector('svg');if(sv){const b=sv.getBBox();if(b&&b.width>2&&b.height>2){const p=Math.max(b.width,b.height)*.01;sv.setAttribute('viewBox',[b.x-p,b.y-p,b.width+2*p,b.height+2*p].map(v=>+v.toFixed(2)).join(' '));sv.setAttribute('height','100');sv.setAttribute('width',String(Math.round(100*(b.width+2*p)/(b.height+2*p))));sv.removeAttribute('style');sv.setAttribute('xmlns','http://www.w3.org/2000/svg');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv.outerHTML);im.dataset.trimmed='1'}}box.remove()}catch(e){}});
+
+  /* ---- campaign viewer ---- */
+  // t57 v227 (the owner t456u, iPhone): a plain position:fixed overlay (no native <dialog> top layer, which drifts touch hit-testing on iOS when the URL bar moves).
+  // X closes on the FIRST tap (touchend that did not move, plus click), backdrop tap and Escape close too, page scroll is locked without moving it.
+  const dlg=$('#viewer'), vBody=$('#v-body'), vx=$('#v-close'), root=document.documentElement;
+  const vLock=on=>root.classList.toggle('v-lock',!!on);
+  let vShut=0,vT=null;
+  const vIsOpen=()=>!dlg.hidden;
+  let vAt=null;
+  const vClose=e=>{if(e){e.preventDefault();e.stopPropagation()}const p=e&&((e.changedTouches&&e.changedTouches[0])||e);vAt=p&&p.clientX!=null?{x:p.clientX,y:p.clientY}:null;if(vIsOpen()){dlg.hidden=true;vShut=Date.now();dlg.dispatchEvent(new Event('close'))}vLock(0)};
+  $$('.camp').forEach(b=>b.addEventListener('click',e=>{let im=$('#v-img');if(im)im.remove();if(b.dataset.img){im=document.createElement('img');im.src=b.dataset.img;im.alt=b.dataset.title+' design'}else{im=b.querySelector('.ph-design').cloneNode(true)}im.id='v-img';vBody.appendChild(im);$('#v-title').textContent=b.dataset.title;$('#v-date').textContent=b.dataset.date;dlg.hidden=false;vLock(1);vBody.scrollTop=0;if(e.detail===0)vx.focus({preventScroll:true});track('campaign_open',{theme:b.dataset.title})}));
+  const vStart=e=>{const t=e.touches&&e.touches[0];vT=t?{x:t.clientX,y:t.clientY}:null};
+  const vEnd=(e,hit)=>{const t=e.changedTouches&&e.changedTouches[0],s=vT;vT=null;if(t&&s&&Math.abs(t.clientX-s.x)<12&&Math.abs(t.clientY-s.y)<12&&hit(e))vClose(e)};
+  vx.addEventListener('touchstart',vStart,{passive:true});vx.addEventListener('touchend',e=>vEnd(e,()=>true));vx.addEventListener('touchcancel',()=>{vT=null});
+  vx.addEventListener('click',vClose);
+  // v264 (the owner pt683u: clicking outside the open email must close it instantly): any tap / click that is not on the email itself
+  // closes. Before, only the dark backdrop closed (e.target===dlg), so a click in the panel gutter beside the email or on the header did nothing.
+  const vOut=e=>{const im=$('#v-img');return !(im&&im.contains(e.target))&&!vx.contains(e.target)};
+  dlg.addEventListener('touchstart',vStart,{passive:true});dlg.addEventListener('touchend',e=>vEnd(e,vOut));dlg.addEventListener('touchcancel',()=>{vT=null});
+  dlg.addEventListener('click',e=>{if(vOut(e))vClose(e)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vIsOpen())vClose(e)});
+  dlg.addEventListener('close',()=>vLock(0));
+  // v264: the ghost-click guard swallowed EVERY campaign click for 450 ms after a close, so tapping the next email right away did nothing.
+  // It now only swallows a click at the spot the closing tap landed (the synthetic click a touch close can leave behind).
+  document.addEventListener('click',e=>{if(Date.now()-vShut<450&&vAt&&Math.abs(e.clientX-vAt.x)<16&&Math.abs(e.clientY-vAt.y)<16&&e.target.closest&&e.target.closest('.camp')){e.preventDefault();e.stopPropagation()}},true);
+
+  /* ---- calculator ---- */
+  const v=id=>{const el=$('#'+id);return el?Math.max(0,parseFloat(el.value)||0):0};
+  const put=(id,t)=>{const el=$('#'+id);if(el)el.textContent=t};
+  const money=n=>'$'+Math.round(n).toLocaleString('en-US'), num=n=>Math.round(n).toLocaleString('en-US');
+  function calc(){
+    const subs=v('c-visits')*v('c-cap')/100, orders=subs*v('c-conv')/100, wrev=orders*v('c-aov');
+    const crev=$('#c-rpr')?(v('c-list')+subs)*15*v('c-rpr'):0;
+    put('c-subs',num(subs));put('c-orders',num(orders));put('c-wrev',money(wrev));put('c-crev',money(crev));
+    put('c-total',money(wrev+crev)); // t57 v231: 30 days = 1 month (was x2 for 60 days)
+  }
+  $$('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
+
+  /* ---- sticky call bar after the hero, hidden at the close ---- */
+  const bar=$('#bar'),hero=$('#top'),claim=$('#claim');
+  const io=new IntersectionObserver(()=>{const past=hero.getBoundingClientRect().bottom<0,atEnd=claim.getBoundingClientRect().top<innerHeight;bar.classList.toggle('on',past&&!atEnd)});
+  io.observe(hero);io.observe(claim);addEventListener('scroll',()=>{const past=hero.getBoundingClientRect().bottom<0,atEnd=claim.getBoundingClientRect().top<innerHeight;bar.classList.toggle('on',past&&!atEnd)},{passive:true});
+})();
+
+/* v264 (the owner pt683u: every collab logo the same size as YOUR_AGENCY_NAME's, taglines used, not shrunk): ONE lockup script (it replaces the v252
+   equal-area script in page.njk and the t444 ink-height script here, which both sized the same <img> and whichever ran last won, so the
+   size depended on load order; t444 set only the height, so a wide logo met the CSS max-width and was letterboxed inside its box).
+   Code measures each mark's MAIN band from the artwork's row profile (the widest block of ink, so a crest beside a wordmark is skipped;
+   a tagline band below the name is ignored) and scales the brand image so that band equals YOUR_AGENCY_NAME's own measured letter band. Width and
+   height are set together from the natural aspect, so nothing letterboxes. A tagline adds height below the name instead of shrinking it.
+   A small mark (badge / icon) grows toward YOUR_AGENCY_NAME's width; the width is capped by the room the pill has on this screen (never
+   below the old 150 / 190 / 210 px, never above 260 px). Re-fits on every load and resize. */
+(function(){const L=document.querySelector('.lockup');if(!L)return;
+  const H=()=>parseFloat(getComputedStyle(L).getPropertyValue('--lg-h'))||26;
+  const maxW=()=>innerWidth<520?150:innerWidth<900?190:210;
+  const band=img=>{try{const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return null;const S=Math.min(1,400/Math.max(w,h)),cw=Math.max(8,Math.round(w*S)),ch=Math.max(8,Math.round(h*S));
+    const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,cw,ch);const d=x.getImageData(0,0,cw,ch).data;
+    const at=(i,j)=>(j*cw+i)*4,g=[d[0],d[1],d[2],d[3]],opaque=g[3]>200;
+    const ink=(i,j)=>{const q=at(i,j);if(d[q+3]<60)return 0;if(!opaque)return 1;return Math.abs(d[q]-g[0])+Math.abs(d[q+1]-g[1])+Math.abs(d[q+2]-g[2])>60?1:0};
+    const col=new Array(cw).fill(0);for(let i=0;i<cw;i++)for(let j=0;j<ch;j++)col[i]+=ink(i,j);
+    const runs=(arr,gap,thr)=>{const out=[];let s=-1,last=-1;arr.forEach((v,k)=>{if(v>thr){if(s<0)s=k;else if(k-last>gap){out.push([s,last]);s=k}last=k}});if(s>=0)out.push([s,last]);return out};
+    const cols=runs(col,Math.max(2,Math.round(cw*.03)),0);if(!cols.length)return null;const blk=cols.reduce((a,b)=>(b[1]-b[0])>(a[1]-a[0])?b:a);
+    const row=new Array(ch).fill(0);for(let j=0;j<ch;j++)for(let i=blk[0];i<=blk[1];i++)row[j]+=ink(i,j);
+    const rows=runs(row,Math.max(1,Math.round(ch*.04)),0);if(!rows.length)return null;const main=rows.reduce((a,b)=>(b[1]-b[0])>(a[1]-a[0])?b:a);
+    const all=[rows[0][0],rows[rows.length-1][1]];return{main:(main[1]-main[0]+1)/ch,top:main[0]/ch,ink:(all[1]-all[0]+1)/ch,w:(blk[1]-blk[0]+1)/cw,bands:rows.length}}catch(e){return null}};
+  let hb=null;
+  const fitYOUR_AGENCY_NAME=img=>{const Hh=H()*1.3;img.style.height=Hh.toFixed(1)+'px';img.style.width=(Hh*img.naturalWidth/img.naturalHeight).toFixed(1)+'px';img.style.marginLeft=(-Hh*.2175).toFixed(1)+'px';img.style.marginRight=(-Hh*.2325).toFixed(1)+'px';img.style.maxWidth='none';if(!hb)hb=band(img)};
+  const fitBrand=img=>{const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;const a=w/h,Hh=H()*1.3,he=L.querySelector('img.agency-logo');
+    const target=Hh*((hb&&hb.main)||.67),hW=he&&he.naturalWidth?Hh*he.naturalWidth/he.naturalHeight*(1-.2175-.2325):Hh*3.82*.55;
+    const b=band(img)||{main:1,top:0,ink:1,w:1,bands:1};let ht=target/Math.max(.2,b.main);
+    if(ht*a<hW*.7&&b.bands===1)ht=Math.min(Hh*1.9,hW*.7/a);
+    const room=(()=>{const P=L.parentElement;if(!P)return maxW();const cs=getComputedStyle(P),inner=P.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);return inner-(L.getBoundingClientRect().width-img.getBoundingClientRect().width)-4})();
+    const cap=Math.max(maxW(),Math.min(260,room));let wd=ht*a;if(wd>cap){wd=cap;ht=wd/a}
+    img.style.height=ht.toFixed(1)+'px';img.style.width=wd.toFixed(1)+'px';img.style.maxWidth='none';img.style.objectFit='fill';
+    img.dataset.fit=JSON.stringify({band:+b.main.toFixed(3),letters:+(ht*b.main).toFixed(1),target:+target.toFixed(1),w:+wd.toFixed(1),h:+ht.toFixed(1),bands:b.bands})};
+  const word=el=>{const Ti=H()*1.3*((hb&&hb.main)||.67);let fs=Ti*1.39;el.style.fontSize=fs.toFixed(1)+'px';el.style.lineHeight='1';const w=el.getBoundingClientRect().width;if(w>maxW()){fs=Math.max(Ti*.8,fs*maxW()/w);el.style.fontSize=fs.toFixed(1)+'px'}};
+  const go=()=>{const he=L.querySelector('img.agency-logo');if(he&&he.complete&&he.naturalWidth)fitYOUR_AGENCY_NAME(he);L.querySelectorAll('img.lg:not(.agency-logo)').forEach(i=>{if(i.complete&&i.naturalWidth)fitBrand(i)});L.querySelectorAll('.lg-text').forEach(word)};
+  L.querySelectorAll('img.lg').forEach(i=>i.addEventListener('load',go));
+  go();addEventListener('resize',go,{passive:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go)})();
+
+/* t394u / v256: gift header logo contrast. Render already applies the measured treatment when we have logo_meta; this is the safety net
+   (missing meta, SVG, a late-loaded asset). It runs the SAME picker as the server (src/logo-rules.js, injected as window.__pickLogo):
+   original -> lightened -> darkened -> a solid plate only as the last resort (flagged). The pill is never recoloured. Always opaque. */
+/*__LOGO_PICK__*/
+(function(){const L=document.querySelector('.lockup');if(!L||!window.__pickLogo)return;
+  const brand=L.querySelector('img.lg:not(.agency-logo)');if(!brand)return;
+  const hex=c=>'#'+c.map(v=>(v=Math.max(0,Math.min(255,Math.round(v))),(v<16?'0':'')+v.toString(16))).join('');
+  const bgOf=el=>{let n=el;while(n){const cs=getComputedStyle(n).backgroundColor||'';const m=cs.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s\/]+([\d.]+))?/);if(m&&(m[4]===undefined||+m[4]>0.5))return [+m[1],+m[2],+m[3]];n=n.parentElement}return [255,255,255]};
+  const inkOf=img=>{try{const W=160,H=Math.max(8,Math.round(160*(img.naturalHeight||1)/Math.max(1,img.naturalWidth)));const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data;let sr=0,sg=0,sb=0,sw=0,vis=0;for(let i=0;i<d.length;i+=4){const a=d[i+3]/255;if(a<0.08)continue;vis++;sr+=d[i]*a;sg+=d[i+1]*a;sb+=d[i+2]*a;sw+=a}return sw?{ink:[sr/sw,sg/sw,sb/sw],coverage:vis/(W*H)}:null}catch(e){return null}};
+  const apply=t=>{brand.classList.remove('has-plate');brand.style.background='';brand.style.filter='';
+    if(t.mode==='lightened')brand.style.filter='brightness(0) invert(1)';else if(t.mode==='darkened')brand.style.filter='brightness(0)';else if(t.mode==='plate'){brand.classList.add('has-plate');brand.style.background=t.plateBg}
+    L.dataset.lockup=t.mode==='original'?'as-stored':t.mode};
+  const fit=()=>{if(!brand.naturalWidth)return;const m=inkOf(brand);if(!m)return;const bg=bgOf(L);
+    const t=window.__pickLogo({ink:m.ink,coverage:m.coverage,kind:brand.dataset.kind||'',bgs:[bg]});apply(t);
+    const rec={contrast:t.contrast,bg:hex(bg),ink:hex(m.ink),mode:t.mode,flagged:t.flagged,decision:t.note,view:innerWidth<=600?'mobile':'desktop'};
+    L.dataset.logoContrast=String(t.contrast);window.__giftLogoQa=rec};
+  if(brand.complete)fit();else brand.addEventListener('load',fit,{once:true});addEventListener('resize',()=>{if(brand.complete)fit()},{passive:true})})();
+
+
+/* t355u: the note photo must never cover the note text. Measure the photo box against every rendered text line; while they
+   intersect, lift the photo (and reserve the room above the note). Marks the result on the wrap for QA (data-snap-clear). */
+(function(){const snap=document.querySelector('.note-wrap .snap'),hand=document.getElementById('hand');if(!snap||!hand)return;
+  const wrap=snap.closest('.note-wrap');
+  const hit=()=>{const a=snap.getBoundingClientRect();const r=document.createRange();r.selectNodeContents(hand);
+    for(const b of r.getClientRects()){if(b.width<2||b.height<2)continue;if(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1)return true}return false};
+  const fix=()=>{snap.style.top='';snap.style.bottom='';wrap.style.marginTop='';const base=parseFloat(getComputedStyle(wrap).marginTop)||0;let n=0;
+    while(hit()&&n<12){n++;const ps=snap.offsetTop-14;snap.style.bottom='auto';snap.style.top=ps+'px';if(-ps+8>base)wrap.style.marginTop=(-ps+8)+'px'}
+    wrap.dataset.snapClear=hit()?'0':'1';wrap.dataset.snapLift=String(n)};
+  addEventListener('load',fix);addEventListener('resize',fix,{passive:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);fix()})();

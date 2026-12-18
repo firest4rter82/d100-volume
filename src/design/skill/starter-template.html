@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!--
+  DTC email starter v2: welcome-style email (offer callout -> hero -> bridge -> products -> transition -> reviews -> code reminder -> footer).
+  600px, table-based, mobile-aware (stacks under 600px), buttons are plain <a class="btn"> here and become bulletproof
+  table buttons when you run prepare-for-esp.mjs.
+
+  HOW TO USE
+  1. Replace every {{PLACEHOLDER}}. render.mjs reports any left over (and "#" / empty links).
+  2. Set the :root tokens: --ink --paper --sand --wash --band --pop --on-pop and the two fonts.
+  3. Delete blocks the email's job does not need; add the theme block from snippets.html (letter, versus, steps, FAQ thread...).
+  4. Swap the placeholder SVG images for real, pre-cropped JPG/PNG files (exact slot ratio; Outlook ignores object-fit).
+     For a live send, upload images and use https URLs: data: URIs and inline SVG are blocked by Gmail.
+  5. Render: node render.mjs email.html --tag i1 --mobile ; fix; repeat. Then: node prepare-for-esp.mjs email.html
+
+  EVERY visible section has its own CTA. ONE button style. Pop colour on buttons/ticks/tiny accents only.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>{{SUBJECT}}</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;700&display=swap');
+:root{
+  --ink:#1F2A22;      /* text + outlines: the brand's strongest dark */
+  --paper:#FFF9F0;    /* main background */
+  --sand:#F1EADF;     /* warm neutral: alternate sections, product tile ground */
+  --wash:#E3EFE4;     /* the brand's light tint (reviews band) */
+  --band:#DCE8D8;     /* hero band: SAMPLE from the hero photo (node render.mjs --sample hero.jpg --ink "#1F2A22") */
+  --pop:#F6C945;      /* ONE high-contrast button colour */
+  --on-pop:#1F2A22;   /* text on buttons (>= 4.5:1 on --pop; check with render.mjs --contrast) */
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",Arial,Helvetica,sans-serif;
+}
+body{margin:0;padding:0;background:#E9E4DC;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0}
+td{padding:0}
+img{display:block;border:0;outline:none;text-decoration:none;max-width:100%;-ms-interpolation-mode:bicubic}
+a{color:inherit;text-decoration:none}
+.email{width:600px;max-width:600px;table-layout:fixed;margin:0 auto;background:var(--paper);color:var(--ink);overflow-wrap:break-word;word-break:break-word}
+.email table{table-layout:fixed}
+.serif{font-family:var(--serif)} .sans{font-family:var(--sans)}
+.caps{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.16em}
+.kicker{font-size:12px;line-height:1.3}
+.h1{font-family:var(--serif);font-weight:500;font-size:50px;line-height:1.02;margin:0;text-wrap:balance}
+.h2{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.06;margin:0;text-wrap:balance}
+.body{font-family:var(--sans);font-size:16px;line-height:1.55;text-wrap:pretty}
+.small{font-family:var(--sans);font-size:14px;line-height:1.5}
+em{font-style:italic;font-weight:400}
+/* ONE button style everywhere (spec: pill, 14px caps, 15/32 padding, pop fill, ink outline) */
+.btn{display:inline-block;background:var(--pop);color:var(--on-pop);border:1.5px solid var(--ink);border-radius:999px;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:15px 32px;line-height:1;white-space:nowrap}
+.chip{display:inline-block;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.14em;border:1.5px dashed var(--ink);border-radius:999px;padding:8px 18px;background:rgba(255,249,240,.55)}
+.tile{border-radius:18px;overflow:hidden;background:var(--sand)}
+.rv{background:var(--paper);border-radius:18px}
+
+@media only screen and (max-width:599px){
+  .email{width:100% !important;max-width:100% !important}
+  .px{padding-left:20px !important;padding-right:20px !important}
+  table[width="600"],table[width="544"],table[width="540"],table[width="532"],table[width="520"],table[width="440"],table[width="360"]{width:100% !important}
+  .stack{display:block !important;width:100% !important;box-sizing:border-box}
+  .stack-gap{padding-top:16px !important}
+  .fluid{width:100% !important;height:auto !important}
+  .h1{font-size:40px !important}
+  .h2{font-size:30px !important}
+  .btn{white-space:normal}
+}
+</style>
+</head>
+<body>
+<!-- preheader: 40-90 characters, continues the subject, never repeats it -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#FFF9F0;">{{PREHEADER}}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
+
+<table role="presentation" class="email" width="600" cellpadding="0" cellspacing="0" align="center">
+
+  <!-- 1. OFFER CALLOUT: first thing in welcome / promo / sale / cutoff sends. Delete entirely on non-promo campaigns. -->
+  <tr><td align="center" class="caps" style="background:var(--band);font-size:12px;padding:12px 24px 0;">
+    Use code {{CODE}} &middot; {{OFFER}} off your first order
+  </td></tr>
+
+  <!-- 2. HERO: band sampled from the photo, short cream scrim behind the copy only, copy never over the product, ONE CTA -->
+  <tr><td align="center" class="px" style="background:var(--band);padding:22px 48px 0;
+      background-image:radial-gradient(ellipse 260px 170px at 50% 42%,rgba(255,249,240,.45),rgba(255,249,240,0));">
+    <a href="{{SHOP_URL}}"><img src="{{LOGO_URL}}" width="130" alt="{{BRAND}}" style="margin:0 auto 18px;"></a>
+    <div class="serif" style="font-size:22px;font-style:italic;margin-bottom:6px;">{{HERO_KICKER}}</div>
+    <h1 class="h1">{{HERO_HEADLINE_LINE_1}}<br><em>{{HERO_HEADLINE_EM}}</em></h1>
+    <p class="body" style="max-width:420px;margin:14px auto 18px;">{{HERO_SUBHEAD_ONE_SENTENCE}}</p>
+    <div style="margin:0 0 18px;"><span class="caps" style="font-size:12px;margin-right:10px;">Use code</span><span class="chip">{{CODE}}</span></div>
+    <a class="btn" data-align="center" href="{{SHOP_URL}}">{{HERO_CTA}}</a>
+  </td></tr>
+  <tr><td style="background:var(--band);padding-top:14px;">
+    <!-- Real photo, 1200px wide, baked blend: top edge = band colour, bottom fades into --paper
+         (node render.mjs --bake hero.jpg --band "#DCE8D8" --paper "#FFF9F0"). No people unless real or approved, no baked text, no collage. -->
+    <img class="fluid" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='340'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23DCE8D8'/%3E%3Cstop offset='.85' stop-color='%23C9D9C4'/%3E%3Cstop offset='1' stop-color='%23FFF9F0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='340' fill='url(%23g)'/%3E%3Crect x='250' y='60' width='100' height='220' rx='14' fill='%23A9BFA3'/%3E%3Ctext x='300' y='175' font-family='Arial' font-size='12' text-anchor='middle' fill='%231F2A22'%3EHERO PHOTO 1200x680%3C/text%3E%3C/svg%3E" width="600" height="340" alt="{{HERO_ALT}}">
+  </td></tr>
+
+  <!-- 3. BRIDGE / THEME SECTION: the email's job goes here (differentiators, steps, letter, FAQ thread...). W1 = short bridge only. -->
+  <tr><td align="center" class="px" style="padding:40px 56px 44px;">
+    <div class="caps kicker" style="margin-bottom:10px;">{{BRIDGE_KICKER}}</div>
+    <h2 class="h2">{{BRIDGE_HEADLINE}} <em>{{BRIDGE_EM}}</em></h2>
+    <p class="body" style="max-width:440px;margin:14px auto 22px;">{{BRIDGE_BODY_TWO_SENTENCES}}</p>
+    <!-- pill-free ruled facts row: 3 short facts from the real site -->
+    <table role="presentation" align="center" style="border-top:1px solid rgba(31,42,34,.25);border-bottom:1px solid rgba(31,42,34,.25);margin:0 auto 26px;"><tr>
+      <td class="small" style="padding:12px 14px;">{{PILLAR_1}}</td>
+      <td class="small" style="padding:12px 14px;border-left:1px solid rgba(31,42,34,.25);">{{PILLAR_2}}</td>
+      <td class="small" style="padding:12px 14px;border-left:1px solid rgba(31,42,34,.25);">{{PILLAR_3}}</td>
+    </tr></table>
+    <a class="btn" data-align="center" href="{{COLLECTION_URL}}">{{BRIDGE_CTA}}</a>
+  </td></tr>
+
+  <!-- 4. PRODUCTS: alternating rows. Images PRE-CROPPED to 250x250 (or 4:5) files. Fixed copy height so the button sits at the same bottom line. -->
+  <tr><td align="center" class="px" style="padding:0 40px 8px;">
+    <div class="caps kicker" style="margin-bottom:8px;">{{PRODUCTS_KICKER}}</div>
+    <h2 class="h2" style="margin-bottom:30px;">{{PRODUCTS_HEADLINE}} <em>{{PRODUCTS_EM}}</em></h2>
+  </td></tr>
+  <!-- row A: image left -->
+  <tr><td class="px" style="padding:0 40px 34px;">
+    <table role="presentation" width="520"><tr>
+      <td class="stack" width="250" valign="top"><div class="tile"><a href="{{PRODUCT_1_URL}}"><img class="fluid" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Crect width='250' height='250' fill='%23F1EADF'/%3E%3Crect x='95' y='45' width='60' height='160' rx='10' fill='%23A9BFA3'/%3E%3C/svg%3E" width="250" height="250" alt="{{PRODUCT_1_NAME}}"></a></div></td>
+      <td class="stack" width="24" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack stack-gap" valign="top">
+        <table role="presentation" width="100%"><tr><td valign="top" height="190" style="height:190px;padding-top:12px;">
+          <div class="caps" style="font-size:12px;margin-bottom:8px;">{{PRODUCT_1_TAG}}</div>
+          <div class="serif" style="font-size:27px;line-height:1.05;font-weight:500;margin-bottom:8px;">{{PRODUCT_1_NAME}}</div>
+          <div class="sans" style="font-size:16px;font-weight:700;margin-bottom:10px;">{{PRODUCT_1_PRICE}}</div>
+          <div class="small">{{PRODUCT_1_ONE_LINE}}</div>
+        </td></tr><tr><td valign="bottom" style="padding-top:14px;"><a class="btn" data-align="left" href="{{PRODUCT_1_URL}}">Shop now</a></td></tr></table>
+      </td>
+    </tr></table>
+  </td></tr>
+  <!-- row B: image right (on mobile the image stacks first; keep the order text-first in HTML only if you do not stack) -->
+  <tr><td class="px" style="padding:0 40px 40px;">
+    <table role="presentation" width="520"><tr>
+      <td class="stack stack-gap" valign="top">
+        <table role="presentation" width="100%"><tr><td valign="top" height="190" style="height:190px;padding-top:12px;">
+          <div class="caps" style="font-size:12px;margin-bottom:8px;">{{PRODUCT_2_TAG}}</div>
+          <div class="serif" style="font-size:27px;line-height:1.05;font-weight:500;margin-bottom:8px;">{{PRODUCT_2_NAME}}</div>
+          <div class="sans" style="font-size:16px;font-weight:700;margin-bottom:10px;">{{PRODUCT_2_PRICE}}</div>
+          <div class="small">{{PRODUCT_2_ONE_LINE}}</div>
+        </td></tr><tr><td valign="bottom" style="padding-top:14px;"><a class="btn" data-align="left" href="{{PRODUCT_2_URL}}">Shop now</a></td></tr></table>
+      </td>
+      <td class="stack" width="24" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="250" valign="top"><div class="tile"><a href="{{PRODUCT_2_URL}}"><img class="fluid" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Crect width='250' height='250' fill='%23F1EADF'/%3E%3Ccircle cx='125' cy='130' r='60' fill='%23A9BFA3'/%3E%3C/svg%3E" width="250" height="250" alt="{{PRODUCT_2_NAME}}"></a></div></td>
+    </tr></table>
+  </td></tr>
+
+  <!-- 4b. TRANSITION: paper -> wash. Hosted PNG from `node render.mjs --wave "#FFF9F0" "#E3EFE4"`. Colour-step band is the plain alternative: just change the next row's background. -->
+  <tr><td style="background:var(--paper);line-height:0;font-size:0;"><img class="fluid" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60'%3E%3Crect width='600' height='60' fill='%23FFF9F0'/%3E%3Cpath d='M0 33C100 3 200 3 300 30S500 57 600 27V60H0Z' fill='%23E3EFE4'/%3E%3C/svg%3E" width="600" height="60" alt=""></td></tr>
+
+  <!-- 5. REVIEWS: verbatim from the scrape, named, paired with a different product, not repeated from the last email -->
+  <tr><td align="center" class="px" style="background:var(--wash);padding:30px 40px 46px;">
+    <div class="caps kicker" style="margin-bottom:8px;">Real reviews</div>
+    <h2 class="h2" style="margin-bottom:24px;">{{REVIEWS_HEADLINE}} <em>{{REVIEWS_EM}}</em></h2>
+    <table role="presentation" width="520" class="rv" style="margin-bottom:14px;"><tr><td align="center" style="padding:24px 30px 22px;">
+      <div style="font-size:16px;letter-spacing:3px;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="serif" style="font-size:19px;font-style:italic;line-height:1.4;margin-bottom:12px;">&ldquo;{{REVIEW_1_VERBATIM}}&rdquo;</div>
+      <div class="caps" style="font-size:12px;">{{REVIEW_1_NAME}} &middot; {{REVIEW_1_PRODUCT}}</div>
+    </td></tr></table>
+    <table role="presentation" width="520" class="rv" style="margin-bottom:22px;"><tr><td align="center" style="padding:24px 30px 22px;">
+      <div style="font-size:16px;letter-spacing:3px;margin-bottom:10px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="serif" style="font-size:19px;font-style:italic;line-height:1.4;margin-bottom:12px;">&ldquo;{{REVIEW_2_VERBATIM}}&rdquo;</div>
+      <div class="caps" style="font-size:12px;">{{REVIEW_2_NAME}} &middot; {{REVIEW_2_PRODUCT}}</div>
+    </td></tr></table>
+    <a class="btn" data-align="center" href="{{BESTSELLERS_URL}}">{{REVIEWS_CTA}}</a>
+  </td></tr>
+
+  <!-- 6. CODE REMINDER (welcome + promo sends; non-promo campaigns use a soft brand CTA card with no code) -->
+  <tr><td class="px" style="padding:44px 34px;background:linear-gradient(180deg,var(--paper) 0,var(--paper) 55%,var(--ink) 55%);">
+    <table role="presentation" width="532" style="background:#FFFDF8;border:1.5px solid var(--ink);border-radius:22px;"><tr><td align="center" style="padding:34px 30px 32px;">
+      <div class="serif" style="font-size:34px;font-weight:500;line-height:1.05;margin-bottom:8px;">Your <em>{{OFFER}} off</em> is waiting.</div>
+      <p class="body" style="margin:0 0 18px;">{{CODE_CARD_LINE}}</p>
+      <div style="margin:0 0 18px;"><span class="caps" style="font-size:12px;margin-right:10px;">Use code</span><span class="chip">{{CODE}}</span></div>
+      <a class="btn" data-align="center" href="{{SHOP_URL}}">{{CODE_CTA}}</a>
+    </td></tr></table>
+  </td></tr>
+
+  <!-- 7. FOOTER: IDENTICAL in every email of a flow. Wordmark, real nav, social PNG icons (only networks the brand has), tagline, legal.
+       Icons: hosted 48px PNGs displayed at 24px (see icons/). Use -white on dark footers, -dark on light ones. -->
+  <tr><td align="center" class="px" style="background:var(--ink);color:var(--paper);padding:8px 24px 36px;">
+    <div class="serif" style="font-size:26px;margin-bottom:16px;">{{BRAND}}</div>
+    <div class="caps" style="font-size:12px;margin-bottom:18px;"><a href="{{NAV_1_URL}}">{{NAV_1}}</a> &nbsp;&middot;&nbsp; <a href="{{NAV_2_URL}}">{{NAV_2}}</a> &nbsp;&middot;&nbsp; <a href="{{NAV_3_URL}}">{{NAV_3}}</a> &nbsp;&middot;&nbsp; <a href="{{NAV_4_URL}}">{{NAV_4}}</a></div>
+    <table role="presentation" align="center" style="margin:0 auto 16px;"><tr>
+      <td style="padding:0 9px;"><a href="{{INSTAGRAM_URL}}"><img src="icons/instagram-white.png" width="24" height="24" alt="Instagram"></a></td>
+      <td style="padding:0 9px;"><a href="{{TIKTOK_URL}}"><img src="icons/tiktok-white.png" width="24" height="24" alt="TikTok"></a></td>
+      <td style="padding:0 9px;"><a href="{{PINTEREST_URL}}"><img src="icons/pinterest-white.png" width="24" height="24" alt="Pinterest"></a></td>
+    </tr></table>
+    <div class="serif" style="font-size:17px;font-style:italic;margin-bottom:12px;">{{TAGLINE}}</div>
+    <div class="sans" style="font-size:12px;line-height:1.7;opacity:.8;">&copy; {{YEAR}} {{BRAND}}. All rights reserved.<br>{{POSTAL_ADDRESS}}<br><a href="{{UNSUBSCRIBE_URL}}" style="text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="{{PRIVACY_URL}}" style="text-decoration:underline;">Privacy Policy</a></div>
+  </td></tr>
+
+</table>
+</body>
+</html>

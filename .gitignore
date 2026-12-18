@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.secrets/
+.wrangler/
+.dev.vars
+shots/
+.baseline-hashes
+scripts/mcp/deploy.gen.js
+wrangler.local.json
+scripts/mcp/migrate-pipeline.gen.js
+qa/crops/
+scripts/mcp/upload-refs.gen.js
+brands/
+node_modules

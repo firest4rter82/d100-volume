@@ -1,0 +1,33 @@
+// YOUR_AGENCY_NAME Gifts: one Worker for the dashboard and every gift page.
+// IDs below are the ones created in the owner's account (Nov 2026). For a fresh account, create your own
+// D1 database + KV namespace (see README) and replace them.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "d100-gifts",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "node scripts/build.mjs" },
+  "no_bundle": true,
+  "workers_dev": true,
+  // every minute: keeps a Generate run moving if the dashboard tab was closed
+  "triggers": { "crons": ["* * * * *"] },
+  // t448u: a full-package run does heavy CPU work (HTML render, image fits); raise the per-invocation CPU limit to the 5 minute maximum
+  "limits": { "cpu_ms": 300000 },
+  "routes": [
+    { "pattern": "app.yourdomain.com", "custom_domain": true },
+    { "pattern": "*.yourdomain.com/*", "zone_name": "yourdomain.com" }
+  ],
+  "d1_databases": [{ "binding": "DB", "database_name": "d100-gifts", "database_id": "YOUR_D1_DATABASE_ID" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "YOUR_KV_NAMESPACE_ID" }],
+  "ai": { "binding": "AI" },
+  "browser": { "binding": "BROWSER" },
+  "vars": {
+    "GIFT_DOMAIN": "yourdomain.com",
+    "APP_HOST": "app.yourdomain.com",
+    "COOKIE_DOMAIN": ".yourdomain.com",
+    // Close "Sales" pipeline → "Dream 100" opportunity stage (right before Positive Reply). Not a secret.
+    "CLOSE_DREAM100_STATUS_ID": "YOUR_CLOSE_DREAM100_STATUS_ID"
+  }
+  // Secrets (set with `wrangler secret put`): ADMIN_PASSWORD, SESSION_SECRET, optional SLACK_WEBHOOK_URL, CLOSE_API_KEY, CLOSE_WEBHOOK_SECRET
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>__TITLE__ · Preview</title>
+<link rel="icon" href="__FAVICON__">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#e9e7e3;font:500 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d1d1f;overflow:hidden}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.desk .phone iframe{position:fixed;inset:0;width:100%;height:100%;border:0;border-radius:0;background:#fff}
+.phone{position:relative;width:414px;height:min(868px,calc(100vh - 96px));padding:12px;border-radius:54px;background:#1b1b1d;box-shadow:0 0 0 1px #3a3a3d inset,0 30px 60px rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.18)}
+.phone iframe{display:block;width:390px;height:100%;border:0;border-radius:42px;background:#fff}
+.phone::before{content:"";position:absolute;z-index:2;top:22px;left:50%;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#000}
+.mob{padding-bottom:64px}
+.desk .phone{display:contents}.desk .phone::before{display:none}
+.switch{position:fixed;z-index:10;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(28,28,30,.88);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.switch button{appearance:none;border:0;cursor:pointer;padding:9px 16px;border-radius:999px;background:transparent;color:#cfcfd4;font:inherit;display:flex;align-items:center;gap:7px}
+.switch button[aria-pressed=true]{background:#fff;color:#111}
+.switch svg{width:15px;height:15px}
+.switch kbd{font:inherit;opacity:.45;font-size:11px}
+</style>
+</head>
+<body>
+<div class="stage mob" id="stage">
+  <div class="phone"><iframe id="view" src="/?demo=1" title="Page preview"></iframe></div>
+</div>
+<div class="switch" role="group" aria-label="Viewport">
+  <button id="bm" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/></svg>Mobile <kbd>M</kbd></button>
+  <button id="bd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop <kbd>D</kbd></button>
+</div>
+<script>
+(function(){
+  var st=document.getElementById('stage'),bm=document.getElementById('bm'),bd=document.getElementById('bd');
+  function set(m){st.className='stage '+(m==='desktop'?'desk':'mob');bm.setAttribute('aria-pressed',m!=='desktop');bd.setAttribute('aria-pressed',m==='desktop');history.replaceState(null,'','#'+m)}
+  bm.onclick=function(){set('mobile')};bd.onclick=function(){set('desktop')};
+  addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey)return;var k=e.key.toLowerCase();if(k==='m')set('mobile');if(k==='d')set('desktop')});
+  set(location.hash==='#desktop'?'desktop':'mobile');
+})();
+</script>
+</body>
+</html>
