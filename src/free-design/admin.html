@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Free designs · YOUR_AGENCY_NAME</title>
+<style>
+body{font:15px/1.5 system-ui,-apple-system,sans-serif;margin:0;background:#f6f5f2;color:#1b1b1b}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid #e6e3dc}
+.top a{color:#1b1b1b;text-decoration:none;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:24px}
+h1{font-weight:500;font-size:26px;margin:0 0 4px}h2{font-weight:500;font-size:19px;margin:0 0 12px}
+.card{background:#fff;border:1px solid #e6e3dc;border-radius:12px;padding:20px;margin:18px 0}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #d6d2c9;border-radius:8px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{font:600 14px/1 system-ui;padding:11px 16px;border-radius:8px;border:0;background:#1b1b1b;color:#fff;cursor:pointer}button.ghost{background:#fff;color:#1b1b1b;border:1px solid #d6d2c9}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-top:1px solid #eee;vertical-align:top}
+.st{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#eee}.st.ready{background:#d8f3dc}.st.failed{background:#fde2e1}.st.running,.st.queued{background:#fff3c4}
+.muted{color:#777;font-size:13px}code{background:#f1efe9;padding:2px 5px;border-radius:5px;word-break:break-all}
+#msg{margin-top:10px}
+</style></head><body>
+<header class="top"><a href="/">← YOUR_AGENCY_NAME Gifts dashboard</a><span class="muted">Free-design reply pages</span></header>
+<main>
+<h1>Free designs</h1>
+<p class="muted">One personal page per brand: Welcome Email 1 with an AI hero, the funnel walkthrough, ROI, about and book a call. If the website is blank it comes from the email domain (free-mail addresses are skipped).</p>
+<div class="card"><h2>Make a test page</h2>
+<form id="f"><div class="grid">
+<div><label for="website">Website</label><input id="website" name="website" placeholder="https://brand.com"></div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="founder@brand.com"></div>
+<div><label for="first_name">First name</label><input id="first_name" name="first_name"></div>
+<div><label for="brand_name">Brand name</label><input id="brand_name" name="brand_name"></div>
+</div><p style="margin:14px 0 0"><button type="submit">Create page</button></p><div id="msg" class="muted"></div></form></div>
+<div class="card"><h2>Recent pages</h2><table><thead><tr><th>Brand</th><th>Status</th><th>Page</th><th>Time · cost</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+<div class="card"><h2>API keys</h2>
+<p class="muted">For the reply platform: <code>POST __APP__/api/free-design</code> with <code>Authorization: Bearer lm_…</code>. Keys are shown once; only a hash is stored.</p>
+<form id="kf" style="display:flex;gap:10px;align-items:end"><div style="flex:1"><label for="label">Label</label><input id="label" placeholder="Reply platform"></div><button type="submit">Create key</button></form>
+<div id="newkey" style="margin-top:10px"></div>
+<table style="margin-top:12px"><thead><tr><th>Label</th><th>Prefix</th><th>Created</th><th></th></tr></thead><tbody id="keys"></tbody></table></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const et=s=>s?new Date(s).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'';
+async function load(){const r=await fetch('/api/free-design');const j=await r.json();$('#rows').innerHTML=(j.items||[]).map(x=>'<tr><td><b>'+esc(x.brand_name||'')+'</b><div class="muted">'+esc(x.website||x.email||'')+'</div></td><td><span class="st '+x.status+'">'+x.status+'</span>'+(x.reason?'<div class="muted">'+esc(x.reason)+'</div>':'')+(x.step?'<div class="muted">'+esc(x.step)+'</div>':'')+'</td><td>'+(x.status==='ready'?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open page</a>':'<span class="muted">'+esc(x.id)+'</span>')+'</td><td class="muted">'+(x.seconds?Math.round(x.seconds/60*10)/10+' min · ':'')+'$'+(x.cost_usd||0).toFixed(3)+'<div>'+et(x.created_at)+'</div></td></tr>').join('')||'<tr><td colspan="4" class="muted">No pages yet.</td></tr>'}
+async function keys(){const r=await fetch('/api/free-design/keys');const j=await r.json();$('#keys').innerHTML=(j.keys||[]).map(k=>'<tr><td>'+esc(k.label)+'</td><td><code>'+esc(k.prefix)+'…</code></td><td class="muted">'+et(k.created_at)+(k.revoked_at?' · revoked':'')+'</td><td>'+(k.revoked_at?'':'<button class="ghost" data-revoke="'+k.id+'">Revoke</button>')+'</td></tr>').join('')||'<tr><td colspan="4" class="muted">No keys yet.</td></tr>'}
+$('#f').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));$('#msg').textContent='Creating…';const r=await fetch('/api/free-design',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();$('#msg').innerHTML=j.error?esc(j.error):'Status: <b>'+esc(j.status)+'</b>'+(j.reason?' · '+esc(j.reason):'')+' · <a href="'+esc(j.url)+'" target="_blank" rel="noopener">'+esc(j.url)+'</a>';load()});
+$('#kf').addEventListener('submit',async e=>{e.preventDefault();const r=await fetch('/api/free-design/keys',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({label:$('#label').value})});const j=await r.json();$('#newkey').innerHTML='New key (copy it now, it will not be shown again): <code>'+esc(j.key)+'</code>';keys()});
+$('#keys').addEventListener('click',async e=>{const id=e.target.dataset&&e.target.dataset.revoke;if(!id||!confirm('Revoke this key?'))return;await fetch('/api/free-design/keys/'+id,{method:'DELETE'});keys()});
+load();keys();setInterval(load,15000);
+</script></body></html>

@@ -1,0 +1,558 @@
+(function(){
+'use strict';
+const DOMAIN='__GIFT_DOMAIN__';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fontShown(f){ if(!f) return ''; const file=f.match==='file'||(Array.isArray(f.faces)&&f.faces.some(x=>x&&x.url)); return file?(f.source_family||f.detected||f.family||''): (f.family||f.source_family||''); }
+function fontNote(f){ if(!f) return ''; if(f.match==='exact') return 'Google Fonts'; if(f.match==='file'||(Array.isArray(f.faces)&&f.faces.some(x=>x&&x.url))) return 'Loaded from their site'; const src=f.source_family||f.detected; return src?('Stand-in; site uses '+src):''; }
+const view=$('#view');
+let state={list:[],filter:'all',q:'',p:null,events:[],live:false,timer:null,busy:{}};
+
+async function api(path,opts={}){
+  const o={method:opts.method||'GET',headers:{}};
+  if(opts.body instanceof Blob){o.body=opts.body;o.headers['content-type']=opts.body.type}
+  else if(opts.body!==undefined){o.body=JSON.stringify(opts.body);o.headers['content-type']='application/json'}
+  const r=await fetch(path,o);
+  if(r.status===401){location.href='/login';throw new Error('Signed out')}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||('Request failed ('+r.status+')'));
+  return j;
+}
+function toast(msg,err){const t=$('#toast');t.textContent=msg;t.className='on'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='',err?5200:2400)}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
+async function copyText(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true}catch(e){}}return fallbackCopy(text)}
+const fmtDate=iso=>{if(!iso)return '';const d=new Date(iso);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const fmtTime=iso=>{if(!iso)return '';const d=new Date(iso);return d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+const ago=iso=>{if(!iso)return '';const s=(Date.now()-new Date(iso))/1000;if(s<60)return 'just now';if(s<3600)return Math.round(s/60)+'m ago';if(s<86400)return Math.round(s/3600)+'h ago';return Math.round(s/86400)+'d ago'};
+const pageUrl=slug=>'https://'+slug+'.'+DOMAIN+'/';
+const statusOf=r=>{
+  const s=r.status||'draft';
+  const opens=Number(r.open_count||r.opens||0);
+  if(s==='opened'||(s==='sent'&&(opens>0||r.first_opened_at||r.first_open)))return 'opened';
+  if(s==='sent')return 'sent';
+  if(s==='ready')return 'ready';
+  return 'draft';
+};
+/* t444u: what a gift includes. Stored at gen_opts.package_type (absent = full); the list API also returns it as package_type. */
+const PKGS={full:{label:'Full Package',blurb:'Pop-up + 8 welcome + 15 campaigns',popup:1,welcome:1,campaigns:1,scope:'the pop-ups, welcome emails, calendar and campaign emails'},popup_welcome:{label:'Pop-Up + Welcome',blurb:'4-step pop-up + 8 welcome emails',popup:1,welcome:1,campaigns:0,scope:'the pop-ups and welcome emails'},campaigns_only:{label:'Campaigns Only',blurb:'15 campaigns for next month',popup:0,welcome:0,campaigns:1,scope:'the campaign calendar and campaign emails'}};
+const pkgKey=r=>{const o=r&&r.gen_opts;const k=(r&&r.package_type)||(o&&typeof o==='object'&&o.package_type);return PKGS[k]?k:'full'};
+const pkgOf=r=>PKGS[pkgKey(r)];
+const pkgBadge=r=>pkgKey(r)==='full'?'':` <span class="pkg-badge" title="${esc(pkgOf(r).blurb)}">${esc(pkgOf(r).label)}</span>`;
+const money=n=>'$'+(Number(n||0).toFixed(2));
+const pillOf=r=>{
+  const st=statusOf(r);
+  const loom=r.loom_url?`<span class="loom-tag">Loom embedded</span>`:(st==='ready'||st==='sent'||st==='opened'?`<span class="loom-tag pending">Loom pending</span>`:'');
+  return `<span class="pill ${st}"><span class="dot"></span>${st}</span>${loom}${r.is_test?' <span class="pill test">test</span>':''}`;
+};
+
+/* ---------------- router ---------------- */
+function route(){
+  clearInterval(state.timer);
+  const h=location.hash||'#/';
+  $$('[data-nav]').forEach(a=>a.removeAttribute('aria-current'));
+  let m;
+  if(h==='#/new'||h.startsWith('#/new?')){$('[data-nav=new]').setAttribute('aria-current','page');return renderNew()}
+  if(h==='#/leads'){location.hash='#/';return}
+  /* t434u: old backlog links go back to the gift list */
+  if((m=h.match(/^#\/g\/([a-z0-9]+)/)))return openGift(m[1]);
+  const listNav=$('[data-nav=list]');if(listNav)listNav.setAttribute('aria-current','page'); // t434u: section tabs removed, so the list nav may be absent
+  return renderList();
+}
+addEventListener('hashchange',route);
+
+/* ---------------- list (mini CRM) ---------------- */
+async function renderList(){
+  view.innerHTML='<div class="head"><div><h1>Dream 100</h1><p>Every gift page you\'ve built, who it went to and whether they opened it. Push a Ready gift to Close, then send from Close.</p></div><a class="btn" href="#/new">+ New gift</a></div><div id="list-body"><p class="muted">Loading…</p></div>';
+  try{const j=await api('/api/prospects');state.list=j.prospects;drawList()}catch(e){toast(e.message,1)}
+  state.timer=setInterval(async()=>{try{const j=await api('/api/prospects');state.list=j.prospects;drawList(true)}catch(e){}},30000);
+}
+function drawList(quiet){
+  const L=state.list, real=L.filter(r=>!r.is_test);
+  const staged=real.map(r=>({r,st:statusOf(r)}));
+  const sent=staged.filter(x=>x.st==='sent'||x.st==='opened').length;
+  const opened=staged.filter(x=>x.st==='opened').length;
+  const f=state.filter,q=state.q.toLowerCase();
+  const rows=L.filter(r=>(f==='all'||statusOf(r)===f)&&(!q||(r.first_name+' '+(r.last_name||'')+' '+r.brand_name+' '+(r.prospect_email||r.email||'')+' '+r.slug).toLowerCase().includes(q)));
+  const body=$('#list-body');if(!body)return;
+  const tabs=[['all','All'],['draft','Draft'],['ready','Ready'],['sent','Sent'],['opened','Opened']];
+  body.innerHTML=`
+  <div class="stats">
+    <div class="stat"><b>${real.length}</b><span>Gift pages</span></div>
+    <div class="stat"><b>${sent}</b><span>Sent</span></div>
+    <div class="stat"><b>${opened}</b><span>Opened</span></div>
+    <div class="stat"><b>${sent?Math.round(opened/sent*100)+'%':'–'}</b><span>Open rate (sent)</span></div>
+  </div>
+  <div class="bar"><div class="tabs" role="group" aria-label="Filter">${tabs.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
+  <input class="search" type="search" placeholder="Search name or brand" value="${esc(state.q)}" aria-label="Search"></div>
+  <div class="table">${rows.length?`<table><thead><tr><th>Prospect</th><th>Page</th><th>Status</th><th>Sent</th><th>Follow-ups</th><th>Opened</th><th>Opens</th><th>Last seen</th><th>Scroll</th><th>Clicks</th></tr></thead><tbody>
+  ${rows.map(r=>{
+    const opens=Number(r.open_count||r.opens||0);
+    const first=r.first_opened_at||r.first_open;
+    const last=r.last_opened_at||r.last_seen;
+    return `<tr data-id="${r.id}">
+    <td><div class="who"><span class="fav">${r.favicon?`<img src="${esc(r.favicon)}" alt="">`:''}</span><div><b>${esc(r.first_name)} ${esc(r.last_name||'')}${pkgBadge(r)}</b><small>${esc(r.brand_name)}${r.prospect_email||r.email?` · ${esc(r.prospect_email||r.email)}`:''}</small></div></div></td>
+    <td><a class="slug" href="${r.status==='draft'&&!r.published_at?'#/g/'+r.id:pageUrl(r.slug)}" ${r.status==='draft'&&!r.published_at?'':'target="_blank" rel="noopener"'} title="Open gift">${esc(r.slug)}.${DOMAIN.split('.')[0]}…</a></td>
+    <td>${pillOf(r)}</td>
+    <td>${r.sent_at?fmtDate(r.sent_at)+(r.sent_via?` <span class="muted">· ${esc(r.sent_via)}</span>`:''):'<span class="muted">–</span>'}</td>
+    <td>${r.followup_count?r.followup_count+(r.last_followup_at?` <span class="muted">· ${fmtDate(r.last_followup_at)}</span>`:''):'<span class="muted">–</span>'}</td>
+    <td>${first?fmtTime(first):'<span class="muted">Not yet</span>'}</td>
+    <td>${opens}</td>
+    <td>${last?ago(last):'<span class="muted">–</span>'}</td>
+    <td>${r.max_scroll?`<span class="depth"><i style="width:${Math.min(100,r.max_scroll)}%"></i></span>${r.max_scroll}%`:'<span class="muted">–</span>'}</td>
+    <td>${r.clicks||0}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty"><h2>${L.length?'Nothing matches':'No gifts yet'}</h2><p>${L.length?'Try another filter.':'Start with “New gift”: a name, a brand and their website.'}</p></div>`}</div>`;
+  $$('[data-f]',body).forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;drawList()});
+  const s=$('.search',body);s.oninput=()=>{state.q=s.value;const pos=s.selectionStart;drawList();const n=$('.search');n.focus();n.setSelectionRange(pos,pos)};
+  $$('tbody tr',body).forEach(tr=>tr.onclick=e=>{if(e.target.closest('a,button'))return;location.hash='#/g/'+tr.dataset.id});
+}
+const closeUrl=id=>'https://app.close.com/lead/'+id+'/';
+async function pushToClose(id,b){
+  // open the tab synchronously (popup blockers), then point it at the lead once Close answers
+  const w=window.open('about:blank','_blank');
+  const old=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin"></span> Pushing…';
+  try{
+    const j=await api('/api/prospects/'+id+'/push-to-close',{method:'POST'});
+    if(w)w.location.href=j.close_url;else window.open(j.close_url,'_blank','noopener');
+    const row=state.list.find(x=>x.id===id);if(row)row.close_lead_id=j.close_lead_id;
+    if(state.p&&state.p.id===id){state.p.close_lead_id=j.close_lead_id;}
+    const a=document.createElement('a');a.className='close-link';a.href=j.close_url;a.target='_blank';a.rel='noopener';a.innerHTML='<span class="sync-dot"></span>Open in Close ↗';b.replaceWith(a);
+    if(state.p&&state.p.id===id)drawSide();
+    toast((j.created_lead?'Close lead created':'Linked to existing Close lead')+(j.created_opportunity?' · added to Dream 100 stage':(j.opportunity_id?' · already in Dream 100':'')));
+  }catch(e){if(w)w.close();b.disabled=false;b.innerHTML=old;toast(e.message,1)}
+}
+
+/* ---------------- new gift ---------------- */
+/* t57 v247 (the owner t509u): the website you type is always the site that gets read. This only tells you when the contact email is on a different domain; it never changes either field. */
+function siteEmailNote(web,email){
+  const host=String(web||'').trim().toLowerCase().replace(/^[a-z]+:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0];
+  const dom=String(email||'').trim().toLowerCase().split('@')[1]||'';
+  if(!host||!dom||dom.indexOf('.')<0)return '';
+  if(/^(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail)\./.test(dom))return '';
+  if(host===dom||host.endsWith('.'+dom)||dom.endsWith('.'+host))return '';
+  return 'Heads up: the email is on '+dom+' but the website is '+host+'. That is fine. The website you entered is the one we read.';
+}
+function nextMonth(){const d=new Date();d.setMonth(d.getMonth()+1);return d.toISOString().slice(0,7)}
+function renderNew(){
+  view.innerHTML=`<div class="new"><div class="ed-head"><div><a class="back" href="#/">← Dream 100</a><h1>New gift</h1></div></div>
+  <form class="card grid" id="nf">
+    <ol class="sop"><li><b>Prospect details</b> type them in yourself</li><li><b>Customer discount</b> and campaign month</li><li><b>Next:</b> upload their photo, review everything, then press <b>Generate</b>. Nothing runs until you do.</li></ol>
+    <div class="grid g2"><div class="f"><label for="n-first">First name</label><input id="n-first" name="first_name" required placeholder="Sarah"></div>
+    <div class="f"><label for="n-last">Last name <span class="muted">(optional)</span></label><input id="n-last" name="last_name"></div></div>
+    <div class="grid g2"><div class="f"><label for="n-brand">Brand name</label><input id="n-brand" name="brand_name" required placeholder="Tower 28"></div>
+    <div class="f"><label for="n-web">Website</label><input id="n-web" name="website_url" required placeholder="tower28beauty.com"></div></div>
+    <div class="grid g2"><div class="f"><label for="n-email">Prospect email <span class="muted">(optional)</span></label><input id="n-email" name="prospect_email" type="email" placeholder="andrew@brand.com"></div>
+    <div class="f"><label for="n-linkedin">LinkedIn URL <span class="muted">(optional)</span></label><input id="n-linkedin" name="linkedin_url" placeholder="https://linkedin.com/in/…"></div></div>
+    <small class="hint" id="n-web-note" aria-live="polite"></small>
+    <div class="grid g3"><div class="f"><label for="n-type">Offer type</label><select id="n-type" name="discount_type"><option value="percent" selected>% off</option><option value="dollar">$ off</option><option value="gift">Free gift</option><option value="mystery">Mystery</option></select></div>
+    <div class="f"><label for="n-pct">Offer value</label><div class="pre"><span id="n-pre"></span><input id="n-pct" name="discount_value" type="number" min="0" placeholder="15"><span id="n-suf">% off</span></div></div>
+    <div class="f"><label for="n-code">Code</label><input id="n-code" name="discount_code" placeholder="WELCOME15"></div></div>
+    <fieldset class="f pkg-pick"><legend>What's included</legend>
+      <div class="pkg-opts">${Object.entries(PKGS).map(([k,v],i)=>`<label class="pkg-opt"><input type="radio" name="package_type" value="${k}" ${i===0?'checked':''}><span class="pkg-card"><b>${esc(v.label)}</b><small>${esc(v.blurb)}</small></span></label>`).join('')}</div>
+      <small class="hint">Only what you pick is generated, shown and counted on the gift page. The offer stays the same.</small></fieldset>
+    <div class="grid g3"><div class="f" id="n-gift-wrap" hidden><label for="n-gift">Gift label</label><input id="n-gift" name="discount_gift_label" placeholder="a free $29 gift"></div>
+    <div class="f"><label for="n-month">Campaign month</label><input id="n-month" name="calendar_month" type="month" value="${nextMonth()}"></div></div>
+    
+    
+    
+    <div><button class="btn" type="submit">Create gift</button> <span class="hint">Saves the gift only. Next: photo, review, then <b>Generate</b>.</span></div>
+  </form></div>`;
+  const syncNewOffer=()=>{
+    const typ=$('#n-type').value;
+    $('#n-pre').textContent=typ==='dollar'?'$':'';
+    $('#n-suf').textContent=typ==='percent'?'% off':typ==='mystery'?'% revealed later':typ==='dollar'?'off':'';
+    $('#n-gift-wrap').hidden=typ!=='gift';
+  };
+  const syncWebNote=()=>{$('#n-web-note').textContent=siteEmailNote($('#n-web').value,$('#n-email').value)};
+  $('#n-web').addEventListener('input',syncWebNote);$('#n-email').addEventListener('input',syncWebNote);
+  $('#n-type').onchange=syncNewOffer;syncNewOffer();
+  $('#n-pct').oninput=()=>{const c=$('#n-code');if(!c.dataset.touched)c.value=$('#n-pct').value?(typCode()+$('#n-pct').value):''};
+  function typCode(){return $('#n-type').value==='dollar'?'SAVE':'WELCOME'}
+  $('#n-code').oninput=e=>e.target.dataset.touched=1;
+  $('#nf').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;b.innerHTML='<span class="spin"></span> Creating…';
+    const d=Object.fromEntries(new FormData(e.target));
+    if(d.discount_type||d.discount_value||d.discount_gift_label){d.discount_source='manual';if(d.discount_type==='percent'&&d.discount_value)d.discount_percent=d.discount_value;}
+    try{const j=await api('/api/prospects',{method:'POST',body:d});state.setup=true;location.hash='#/g/'+j.prospect.id+'?setup=1'}catch(err){toast(err.message,1);b.disabled=false;b.textContent='Create gift'}};
+}
+
+/* ---------------- editor ---------------- */
+async function openGift(id){
+  view.innerHTML='<p class="muted">Loading…</p>';
+  try{const j=await api('/api/prospects/'+id);state.p=j.prospect;state.job=j.job||null;state.events=j.events;state.live=j.live;drawEditor();
+    if(location.hash.includes('scrape=1'))history.replaceState(null,'','#/g/'+id);
+    if(location.hash.includes('setup=1')){state.setup=true;history.replaceState(null,'','#/g/'+id);drawEditor()}
+    if(state.job&&state.job.status==='running')runGen();
+  }catch(e){view.innerHTML='<p>'+esc(e.message)+'</p>'}
+  state.timer=setInterval(async()=>{try{const j=await api('/api/prospects/'+id);state.events=j.events;drawSide()}catch(e){}},30000);
+}
+const P=()=>state.p;
+function offerFields(p){
+  const typ=p.discount_type||'percent';
+  const val=p.discount_value??p.discount_percent??'';
+  const aov=p.aov_estimate??(p.theme&&p.theme.aov_estimate);
+  const hint=aov!=null?`<p class="hint">Scraped average product price is $${Number(aov).toFixed(0)}. ${Number(aov)>=100?'$ off usually fits this AOV better.':'% off usually fits this AOV.'} Override anytime before you generate.</p>`:'';
+  const suf=typ==='percent'?'% off':typ==='mystery'?'% revealed later':typ==='dollar'?'off':'';
+  const pre=typ==='dollar'?'$':'';
+  const valueField=typ==='gift'?field('discount_gift_label','Gift label',{ph:'a free $29 gift'}):`<div class="f"><label for="f-discount_value">Offer value</label><div class="pre">${pre?`<span>${pre}</span>`:''}<input id="f-discount_value" data-k="discount_value" type="number" min="0" value="${esc(val)}" ${typ==='percent'?'max="90"':''}>${suf?`<span>${suf}</span>`:''}</div></div>`;
+  return `<div class="grid g3"><div class="f"><label for="f-discount_type">Offer type</label><select id="f-discount_type" data-k="discount_type"><option value="percent"${typ==='percent'?' selected':''}>% off</option><option value="dollar"${typ==='dollar'?' selected':''}>$ off</option><option value="gift"${typ==='gift'?' selected':''}>Free gift</option><option value="mystery"${typ==='mystery'?' selected':''}>Mystery</option></select></div>${valueField}${field('discount_code','Code',{ph:'WELCOME15'})}</div>${hint}`;
+}
+function field(k,label,opts={}){const v=P()[k]??'';const id='f-'+k;
+  const input=opts.area?`<textarea id="${id}" data-k="${k}" ${opts.cls?`class="${opts.cls}"`:''} placeholder="${esc(opts.ph||'')}">${esc(Array.isArray(v)?v.join('\n'):v)}</textarea>`:`<input id="${id}" data-k="${k}" type="${opts.type||'text'}" value="${esc(v)}" placeholder="${esc(opts.ph||'')}" ${opts.attrs||''}>`;
+  return `<div class="f ${opts.wide?'wide':''}"><label for="${id}">${label}</label>${opts.pre?`<div class="pre">${opts.pre[0]?`<span>${opts.pre[0]}</span>`:''}${input}${opts.pre[1]?`<span>${opts.pre[1]}</span>`:''}</div>`:input}${opts.help?`<small>${opts.help}</small>`:''}</div>`}
+function tile(url,isReal,label){return `<span class="tile">${url?`<img src="${esc(url)}" alt="" loading="lazy">`:'<span>Empty</span>'}${url?`<span class="tag ${isReal?'real':''}">${isReal?'Yours':'Sample'}</span>`:''}</span>`}
+function isSlotBuilding(slot){const j=state.job;if(!j||j.status!=='running')return false;const kind=String(slot).split('-')[0];const key=kind==='campaign'?'campaigns':kind;const st=((j.stages)||[]).find(s=>s.key===key);if(st&&st.status==='running')return true;return key==='welcome'&&((j.stages)||[]).some(s=>s.key==='popup'&&s.status==='running')}
+function slotHtml(slot,label,real,sample){real=null;const u=sample;const building=!u&&isSlotBuilding(slot);const body=u?`<a href="${esc(u)}" target="_blank" rel="noopener" title="Open full design">${tile(u,!!real)}</a>`:building?`<span class="tile building"><span class="spin"></span><span>Building…</span></span>`:tile(null);return `<div class="slot" data-slot="${slot}">${body}<b>${esc(label)}</b></div>`}
+
+/* ---------- Generate: one button, step-by-step with live status ---------- */
+const GEN_STAGES=[['scrape','Reading their site','Logo, colours, fonts, products and story'],['note','Brand & offer research','Who they sell to, how they sound, and the note and offer'],['popup','Designing 4-step pop-up','Copy first, then each step designed'],['welcome','Building 8 welcome emails','Copy first, then each email designed'],['calendar','Planning campaign ideas','15 sends planned around the brand, its customers and the dates that matter'],['campaigns','Building 15 campaigns','Each send written and designed around its own theme']];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function fmtDur(ms){const s=Math.round(ms/1000);return s<60?s+'s':Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'}
+function qaPill(j){
+  // t449u: one calm line for QA; the long score lists and decision log sit in a closed toggle
+  const qs=j.qa_status;if(!qs||j.status==='running')return ''; // t57 v225: nothing QA-related while generating
+  const inner=[sqCard(j)+imgPlanCard(j),j.qa?qaCard(j.qa):'',v6Card(j),vqaCard(j)].join('');
+  return '<div class="qa-wrap"><div class="qa-pill '+(qs.level==='passed'?'ok':'notes')+'"><span class="qa-dot"></span><b>'+esc(qs.label)+'</b></div>'+(inner?'<details class="qa-more"><summary>Technical QA log</summary>'+inner+'</details>':'')+'</div>';
+}
+function genInner(){
+  const p=P(),j=state.job,running=j&&j.status==='running',done=j&&j.status==='done',partial=j&&j.status==='partial',err=j&&j.status==='error';
+  const pk=pkgOf(p);const stages=(j&&j.stages)||GEN_STAGES.filter(([key])=>key==='popup'?pk.popup:key==='welcome'?pk.welcome:(key==='calendar'||key==='campaigns')?pk.campaigns:true).map(([key,label,detail])=>({key,label,detail,status:'pending'}));
+  const chip=st=>{if(st.retrying&&st.status!=='done'&&st.status!=='error')return '<span class="gchip warn"><span class="spin"></span> Retrying…</span>';if(st.status==='error')return st.blocked?'<span class="gchip warn">Waiting on retry</span>':'<span class="gchip warn">Needs retry</span>';return {pending:'<span class="gchip">Waiting</span>',running:'<span class="gchip run"><span class="spin"></span> Working</span>',done:'<span class="gchip ok">Done'+(st.ms?' · '+fmtDur(st.ms):'')+'</span>'}[st.status]||''};
+  const count=st=>st.rendered!=null&&st.total?' <span class="muted">· '+(st.key==='calendar'?st.rendered+' sends':st.rendered+'/'+st.total+' designed')+'</span>':'';
+  const pct=j?Math.round(j.done/Math.max(1,j.total)*100):0;
+  const ready=!!p.website_url;
+  const fails=(j&&j.failed_steps)||[];const nFail=fails.filter(f=>!f.blocked).length||fails.length;
+  const elapsed=j&&j.started_at?fmtDur(Math.max(0,(j.finished_at?Date.parse(j.finished_at):Date.now())-Date.parse(j.started_at))):'';
+  const sub=done?'Everything is generated. Preview it, tweak anything below, or regenerate.':partial?'Finished, with '+nFail+' step'+(nFail===1?'':'s')+' left to retry. Everything else is ready to preview below.':running?'Generating now. You can keep this tab open to watch, or close it: it keeps going in the background.':'Press Generate when the prospect, photo, offer and note look right. It scrapes their site, then builds '+pk.scope+', in that order.';
+  const act=running?'<button class="btn ghost" type="button" data-act="gen-stop">Stop</button><button class="btn" type="button" disabled><span class="spin"></span> Generating…</button>':partial?'<button class="btn" type="button" data-act="gen-retry">Retry failed step'+(nFail===1?'':'s')+'</button><button class="btn ghost sm" type="button" data-act="gen-start">Start over</button>':err?'<button class="btn" type="button" data-act="gen-retry">Retry from the failed step</button><button class="btn ghost sm" type="button" data-act="gen-start">Start over</button>':'<button class="btn big" type="button" data-act="gen-start" '+(ready?'':'disabled title="Add their website first"')+'>'+(done?'Regenerate everything':'Generate')+'</button>';
+  const nowBox=running&&j.now?'<div class="gen-now"><span class="spin"></span><div><small>Now working on</small><b>'+esc(j.now)+'</b></div>'+(elapsed?'<span class="muted">'+elapsed+'</span>':'')+'</div>':'';
+  const retryBox=running&&(j.retrying||[]).length?'<div class="gen-note">Hit a small hiccup on <b>'+esc(j.retrying[0])+'</b>. Retrying automatically, no action needed.</div>':'';
+  const failBox=partial?'<div class="gen-note warn"><b>Completed with '+nFail+' step'+(nFail===1?'':'s')+' to retry</b><span>'+fails.filter(f=>!f.blocked).map(f=>esc(f.label)).join(', ')+'. One tap on Retry failed step'+(nFail===1?'':'s')+' picks up only what is left.</span></div>':err?'<div class="gen-note bad"><b>Stopped</b><span>'+esc(j.error||'A step could not finish.')+'</span></div>':'';
+  return '<header><div><h2><span class="num">5</span>Generate</h2><p>'+sub+'</p></div><div class="gen-actions">'+act+'</div></header>'
+    +(j?'<div class="gen-bar"><div class="progress"><i style="width:'+pct+'%"></i></div><span class="muted">'+j.done+' of '+j.total+' steps'+(done&&elapsed?' · '+elapsed:'')+(j.cost?' · AI spend '+money(j.cost):'')+'</span></div>':'')
+    +nowBox+retryBox+failBox
+    +'<ol class="gen-steps">'+stages.map((st,i)=>'<li class="gs '+st.status+(st.retrying?' retrying':'')+'"><span class="gn">'+(st.status==='done'?'✓':i+1)+'</span><div><b>'+esc(st.label)+'</b>'+count(st)+(st.status==='running'||st.status==='pending'?'<small>'+esc(st.detail||'')+'</small>':'')+(st.status==='error'&&st.error?'<small class="gwarn">'+esc(st.error)+'</small>':'')+(st.status==='done'||st.status==='running'?stageOut(st.key):'')+'</div>'+chip(st)+'</li>').join('')+'</ol>'
+    +(j?qaPill(j):'')
+    +(done||partial?'<div class="stack" style="grid-auto-flow:column;justify-content:start;margin-top:14px"><a class="btn" href="/p/'+p.id+'" target="_blank" rel="noopener">Preview the gift page</a><button class="btn ghost" type="button" data-act="preview-link">Copy preview link</button><a class="btn ghost" href="#designs">See the designs ↓</a></div>':'');
+}
+function sqCard(j){
+  // t56: every email that still fails a Worker QA check after its retries is listed here (never shipped quietly)
+  const q=j.self_qa,u=j.uniqueness;if(!q&&!u)return '';
+  const rows=(q&&q.unresolved)||[];const by={};for(const x of rows)(by[x.slot]=by[x.slot]||[]).push(x);
+  const slots=Object.keys(by);
+  const qa=q?(slots.length?`<b>Auto-QA notes on ${slots.length} of ${q.checked} designs (minor, handled automatically)</b><ul>${slots.slice(0,12).map(s=>`<li>${esc(s)}: ${by[s].map(x=>esc(x.gate)+(x.capped?' (capped, a re-render cannot fix it)':'')+(x.reasons&&x.reasons[0]?' · '+esc(String(x.reasons[0]).slice(0,110)):'')).join('; ')}</li>`).join('')}</ul>`:`<b>Worker QA: all ${q.checked} designs passed</b>`):'';
+  const un=u?`<small>Series uniqueness: ${u.pass?'no repeats':esc((u.issues||[]).slice(0,4).join(' · '))} · ${u.distinct_heroes||0} different heroes over ${u.emails||0} emails</small>`:'';
+  return `<div class="qa-card ok">${qa}${un?(qa?'<br>':'')+un:''}</div>`;
+}
+function imgPlanCard(j){
+  // t57 v252: per-gift image plan (Seedream scenes, Haiku pass / fail, which email uses what, AI spend) and Haiku visual-QA flags
+  const ip=j.image_plan;if(!ip)return '';
+  const sc=(ip.scenes||[]).map(s=>'<li>'+esc(s.id)+' · '+esc(s.product||'')+' · '+esc(s.scene||'')+' · '+(s.pass?'<b>pass</b> ('+(s.score||0)+'/10)':'fail: '+esc((s.reasons||[]).join('; ').slice(0,120)))+(s.place&&s.place.known?' · pack top '+Math.round(s.place.top*100)+'% (code)':s.notes&&s.notes.length?' · '+esc(String(s.notes[0]).slice(0,70)):'')+(s.attempts>1?' · regen':'')+(s.logo?' · logo '+esc(s.logo.mode)+' '+esc(s.logo.contrast)+':1'+(s.logo.mode==='plate'?' <b>(note: plate, last resort)</b>':s.logo.flagged==='below-3'?' <b>(flag: logo under 3:1)</b>':''):'')+'</li>').join('');
+  const order=Object.keys(ip.heroes||{}).sort((a,b)=>(a[0]==='w'?0:100)+(+a.split('-')[1])-((b[0]==='w'?0:100)+(+b.split('-')[1])));
+  const uses=order.map(sl=>{const h=ip.heroes[sl]||{};return esc(sl.replace('welcome-','W').replace('campaign-','C'))+': '+esc(h.type==='scene'?h.asset:h.type==='text'?(h.style||'text'):h.type==='photo'||h.type==='studio'?h.asset:h.type||'?')}).join(' · ');
+  // t57 v253 step 4: each email's angle intents (code), the body sections it got and Haiku's short why
+  const sf=Object.keys(ip.sections||{}).sort((a,b)=>(a[0]==='w'?0:100)+(+a.split('-')[1])-((b[0]==='w'?0:100)+(+b.split('-')[1]))).map(sl=>{const x=ip.sections[sl]||{};return '<li>'+esc(sl.replace('welcome-','W').replace('campaign-','C'))+' · '+esc((x.intents||[]).slice(0,2).join(' + '))+' · '+esc(Object.entries(x.parts||{}).map(([k,v])=>k+'='+v).join(', '))+(x.why?' · <i>'+esc(String(x.why).slice(0,110))+'</i>':'')+'</li>'}).join('');
+  // t57 v254b: first-pass pass rate (scenes passing on attempt 1 / scenes sent to Muse) + fail types + prompt fields that fell back to the safe default
+  const fp=ip.first_pass;const fb=(ip.setting_log||[]).filter(x=>x.fell_back&&x.fell_back.length);
+  const fpl=fp?'<br><small>First-pass: <b>'+fp.passed_first+'/'+fp.attempted+'</b>'+(fp.rate!=null?' ('+Math.round(fp.rate*100)+'%)':'')+' · fails: taste '+((fp.fails||{}).taste||0)+', placement '+((fp.fails||{}).placement||0)+', clash '+((fp.fails||{}).clash||0)+', model error '+((fp.fails||{}).model_error||0)+(fp.preflight_blocked?' · pre-flight blocked '+fp.preflight_blocked:'')+'</small>':'';
+  const fbl=fb.length?'<br><small>Prompt fields that fell back to the safe default: '+fb.map(x=>esc(x.id)+' '+x.fell_back.map(f=>esc(f.field+' ('+String(f.why).slice(0,50)+')')).join(', ')).join(' · ')+'</small>':'';
+  const fl=Object.entries(ip.visual_qa||{}).filter(([,v])=>v&&v.flagged&&v.flagged.length);
+  const vq=fl.length?'<b>QA flags</b> <small>(L = measured in code: L1 centring, L2 button fit, L3 overflow; others = Haiku)</small><ul>'+fl.slice(0,10).map(([sl,v])=>'<li>'+esc(sl)+': '+v.flagged.map(x=>esc(x.id+' '+(x.evidence||''))).join('; ')+'</li>').join('')+'</ul>':'';
+  const pl=(ip.plan||[]).map(x=>'<li>'+esc(x.id)+' plan: '+esc(x.category||'')+' · '+esc(String(x.setting||'').slice(0,90))+(x.covers&&x.covers.length?' · for '+esc(x.covers.join(' ')):'')+'</li>').join('');
+  const ph=(ip.photos||[]).concat(ip.studios||[]).map(x=>esc(x.id)+(x.pass?' ✓'+(x.bg?' '+esc(x.bg):''):' ✗ '+esc((x.reasons||[]).join('; ').slice(0,60)))).join(' · ');
+  const co=ip.corners&&ip.corners.made?'<small>Pop-up corners: '+ip.corners.made.map(c=>(c.ok?'render ✓':'render ✗ '+esc((c.reasons||[]).join('; ').slice(0,60)))).join(' · ')+'</small><br>':'';
+  const over=(ip.ai_spend||0)>(ip.cap||0.15);
+  return '<div class="qa-card '+(over?'warn':'ok')+'"><b>Image plan</b> · AI spend '+money(ip.ai_spend||0)+' of '+money(ip.cap||0.15)+' cap'+(ip.skipped_optional?' ('+ip.skipped_optional+' optional calls skipped)':'')+(ip.b!=null?' · B = '+ip.b+' hero-ready brand photos → '+(ip.ai_count||0)+' AI scenes':'')+(ip.audit?' · audit: '+(ip.audit.banned||0)+' banned':'')+fpl+fbl+(ph?'<br><small>Brand / studio photos: '+ph+'</small>':'')+(pl?'<ul>'+pl+'</ul>':'')+(sf?'<b>Body sections by angle</b> <small>(intents from code; why from Haiku)</small><ul>'+sf+'</ul>':'')+(sc?'<ul>'+sc+'</ul>':'<br><small>No AI scenes</small>')+co+(uses?'<small>'+uses+'</small>':'')+vq+'</div>';
+}
+function v6Card(j){
+  const c=j.critiques?Object.entries(j.critiques).filter(([,v])=>v&&v.score!=null):[];
+  const avg=c.length?(c.reduce((a,[,v])=>a+v.score,0)/c.length).toFixed(1):null;
+  const low=c.filter(([,v])=>v.score<7).sort((a,b)=>a[1].score-b[1].score);
+  const cv=j.coverage;const cs=j.cost_split;
+  if(!avg&&!cv&&!cs&&!j.stage_costs)return '';
+  return `<div class="qa-card ok">${avg?`<b>Visual critique: average ${avg}/10 over ${c.length} designs</b>${low.length?`<ul>${low.slice(0,6).map(([k,v])=>`<li>${esc(k)} ${v.score}/10: ${esc((v.issues||[])[0]||'')}</li>`).join('')}</ul>`:''}`:''}${cv?`<small>Products: ${cv.featured_products}/${cv.catalogue} featured across ${cv.assets} emails · ${cv.categories_covered}/${cv.categories_major} categories · top-3 share ${Math.round(cv.top3_share*100)}% · ${esc(Object.entries(cv.by_category||{}).map(([k,n])=>k+' '+n).join(', '))}</small><br>`:''}${j.stage_costs?`<small>Cost by stage: scrape ${money(j.stage_costs.scrape||0)} · brief/note ${money(j.stage_costs.note||0)} · pop-ups ${money(j.stage_costs.popup||0)} · welcome ${money(j.stage_costs.welcome||0)} · calendar ${money(j.stage_costs.calendar||0)} · campaigns ${money(j.stage_costs.campaigns||0)}</small><br>`:''}${j.design_engine?`<small>Design engine: ${esc(j.design_engine)}</small><br>`:''}${cs?`<small>AI spend split: copy ${money(cs.copy||0)} · vision critique ${money(cs.vision||0)}${j.critic&&j.critic.model?' ('+esc(j.critic.model)+', '+j.critic.calls+' calls)':''} · images $0</small>`:''}</div>`;
+}
+function vqaCard(j){
+  const v=j.vqa?Object.entries(j.vqa):[];const r=j.imgrank;
+  const a=j.assets;const al=a?`Brand assets: <b>${esc(a.tier==='rich'?'rich (above Graza level)':a.mode)}${a.low_lifestyle?' + low-lifestyle':''}${a.low_reviews?' + low-reviews':''}</b>. ${a.skus} sellable product${a.skus===1?'':'s'} (${a.packshots_per_product} photos each), ${a.lifestyle} clean lifestyle photo${a.lifestyle===1?'':'s'}${a.lifestyle_source==='estimate'?' (estimate)':''}, ${a.reviews} reviews (${a.review_photos} with photos), founder photo ${a.founder_photo?'yes':'no'}, ${a.faqs} FAQs.`:'';
+  if(!v.length&&!r&&!j.timing&&!a)return '';
+  const rl=r?(r.ok?`Image picks: ${r.scored} of ${r.n} scraped images scored by Gemini Flash-Lite${r.cached?' (cached)':` in ${(r.ms/1000).toFixed(1)}s for $${Number(r.cost||0).toFixed(4)}`}; the best photo is used for each slot.`:`Image picks: fallback to scrape order (${esc(r.reason||'ranking unavailable')}).`):'';
+  const row=([k,x])=>x&&x.ok?`<li><b>${esc(k)} ${x.score}/10${x.ref?' vs Graza '+esc(x.ref):''}</b>${x.flags&&x.flags.length?': '+x.flags.slice(0,3).map(f=>esc(f.rule+' - '+f.note)).join('; '):' - no flags'}</li>`:`<li>${esc(k)}: visual QA unavailable (${esc((x&&x.reason)||'skipped')})</li>`;
+  const tl=j.timing&&j.timing.locked;const tm=tl?`Locked templates: copy ${(tl.copy_ms/1000).toFixed(1)}s, render ${(tl.render_ms/1000).toFixed(1)}s${tl.vqa_ms!=null?`, visual QA ${(tl.vqa_ms/1000).toFixed(1)}s after the emails were saved`:''}.`:'';
+  return `<div class="qa-card ok"><b>Visual QA (advisory, never blocks)</b>${al?`<br><small>${al}</small>`:''}${rl?`<br><small>${rl}</small>`:''}${tm?`<small>${tm}</small>`:''}${v.length?`<ul>${v.map(row).join('')}</ul>`:''}</div>`;
+}
+function qaCard(q){
+  const failed=(q.failed||[]);
+  const ok=q.passed!==false && !failed.length;
+  const fbs=q.fallbacks||[];
+  const dec=(q.decisions||[]).filter(d=>d.status!=='pass');
+  const passN=(q.decisions||[]).filter(d=>d.status==='pass').length;
+  const row=d=>`<tr class="qd-${esc(d.status)}"><td>${esc(d.scope||'')}</td><td>${esc(d.label||d.rule)}</td><td>${esc(d.status)}${d.flagged?' ⚑':''}</td><td>${esc(d.trigger||'')}</td><td>${esc(d.fallback||'')}${d.detail?`<br><small>${esc(String(d.detail).slice(0,180))}</small>`:''}</td></tr>`;
+  const log=dec.length?`<details class="qa-log"><summary>Decision log: ${dec.length} fallback/flag/assignment${dec.length===1?'':'s'}, ${passN} passed first time</summary><table><thead><tr><th>Where</th><th>Rule</th><th>Result</th><th>Triggered by</th><th>Fallback chosen</th></tr></thead><tbody>${dec.slice(-250).map(row).join('')}</tbody></table></details>`:'';
+  return `<div class="qa-card ${ok?'ok':'bad'}"><b>Quality check ${ok?'passed':'needs a look'}</b>${failed.length?`<ul>${failed.slice(0,8).map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}${fbs.length?`<small>Fallbacks used: ${esc(fbs.join(', '))}</small>`:''}${log}</div>`;
+}
+
+/* Live output under each Generate step (the owner t339u): each stage shows what it produced as soon as it is done. */
+function stageOut(key){
+  const p=P(),t=p.theme||{};
+  const thumb=(u,label)=>u?`<a class="go-thumb" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(label)}"><img src="${esc(u)}" alt="${esc(label)}" loading="lazy"><small>${esc(label)}</small></a>`:'';
+  const slotU=(kind,i)=>kind==='campaign'?((p.campaigns||[])[i]||{}).image||((p.campaigns||[])[i]||{}).sample:((p.designs||{})[kind]||[])[i]||(((p.samples||{})[kind])||[])[i];
+  if(key==='scrape'){
+    if(!t.url&&!(t.products||[]).length)return '';
+    const bits=[t.logo?'logo':'',(t.products||[]).length+' products',(t.reviews||[]).length+' reviews',t.founder&&t.founder.photo?'founder photo':'',t.about_text?'about page':''].filter(Boolean);
+    return `<div class="go">${thumb(t.home,'Homepage')}${thumb(t.logo,'Logo')}<small class="go-txt">${esc(bits.join(' · '))}${t.scrape_timing&&t.scrape_timing.finish_total?` · scrape ${Math.round(((t.scrape_timing.homepage_browser||0)+t.scrape_timing.finish_total)/1000)}s`:''}</small></div>`;
+  }
+  if(key==='note'){
+    const bi=p.brand_intel||{};const v=bi.v6||bi;
+    const icp=typeof v.icp==='string'?v.icp:(v.icp&&(v.icp.summary||v.icp.who||v.icp.description))||'';
+    const voice=typeof v.voice==='string'?v.voice:(v.voice&&(v.voice.tone||v.voice.summary))||'';
+    const out=[icp?`<small class="go-txt"><b>ICP:</b> ${esc(String(icp).slice(0,220))}</small>`:'',voice?`<small class="go-txt"><b>Voice:</b> ${esc(String(voice).slice(0,160))}</small>`:''].filter(Boolean).join('');
+    return out?`<div class="go col">${out}</div>`:'';
+  }
+  if(key==='popup'||key==='welcome'){
+    const n=key==='popup'?4:8;const st=((state.job&&state.job.stages)||[]).find(s=>s.key===key);const running=st&&st.status==='running';
+    const th=[];for(let i=0;i<n;i++){const u=slotU(key,i);const lab=(key==='popup'?'Pop-up ':'W')+(i+1);if(u)th.push(thumb(u,lab));else if(running)th.push(`<span class="go-thumb building"><span class="spin"></span><small>${lab}</small></span>`)}
+    return th.length?`<div class="go">${th.join('')}</div>`:'';
+  }
+  if(key==='calendar'){
+    const c=p.campaigns||[];if(!c.length)return '';
+    const tags={moment:'Calendar moment',product:'Product',proof:'Proof & story',ship:'Deadline'};
+    const cst=((state.job&&state.job.stages)||[]).find(s=>s.key==='calendar');return `<details class="go-cal"${cst&&cst.status==='running'?' open':''}><summary>${c.length} sends planned: date · theme · angle · type</summary><table><tbody>${c.map(x=>`<tr><td>${esc(x.date||'')}</td><td><b>${esc(x.theme||'')}</b></td><td>${esc(x.angle||'')}</td><td>${esc(tags[x.tag]||x.tag||'')}</td></tr>`).join('')}</tbody></table></details>`;
+  }
+  if(key==='campaigns'){
+    const c=p.campaigns||[];const st=((state.job&&state.job.stages)||[]).find(s=>s.key==='campaigns');const running=st&&st.status==='running';
+    const th=c.map((x,i)=>{const u=x.image||x.sample;const lab='C'+(i+1);return u?thumb(u,lab):(running?`<span class="go-thumb building"><span class="spin"></span><small>${lab}</small></span>`:'')}).filter(Boolean);
+    return th.length?`<div class="go">${th.join('')}</div>`:'';
+  }
+  return '';
+}
+function drawGen(){const el=$('#gen');if(el){el.innerHTML=genInner();bindActs(el)}}
+function softRedraw(){const a=document.activeElement;if(a&&view.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){drawGen();return}const y=scrollY;drawEditor();scrollTo(0,y)}
+async function runGen(){
+  if(state.genLoop)return;state.genLoop=true;const id=P().id;
+  // t396u: gen-step can sit on one library run for minutes. Poll the prospect so each finished pop-up and email appears as soon as it is attached.
+  const poll=setInterval(async()=>{
+    if(!state.p||state.p.id!==id)return;
+    try{const g=await api('/api/prospects/'+id+'/gen');if(!state.p||state.p.id!==id)return;if(g.prospect)Object.assign(state.p,g.prospect);if(g.job)state.job=g.job;softRedraw()}catch(e){}
+  },3000);
+  try{while(state.p&&state.p.id===id&&location.hash.includes(id)){
+    const j=await api('/api/prospects/'+id+'/gen-step',{method:'POST'});
+    if(!state.p||state.p.id!==id)break;
+    state.job=j.job;if(j.prospect){Object.assign(state.p,j.prospect);softRedraw()}else drawGen();
+    if(!j.job||j.job.status!=='running'){if(j.job&&j.job.status==='done')toast('Generated'+(j.job.cost?' · AI spend '+money(j.job.cost):'')+'. Press Preview to see it.');if(j.job&&j.job.status==='partial'){const n=(j.job.failed_steps||[]).filter(f=>!f.blocked).length||1;toast('Generated, with '+n+' step'+(n===1?'':'s')+' to retry. Everything else is ready to preview.')}if(j.job&&j.job.status==='error')toast(j.job.error||'A step stopped. Press Retry.',1);break}
+    if(!j.ran)await sleep(4000);
+  }}catch(e){toast(e.message,1)}finally{clearInterval(poll);state.genLoop=false;drawGen()}
+}
+
+// v262 (the owner): Create Gift saves only. The guided card walks: photo upload -> review -> Generate (generation never starts on create or upload)
+function setupCard(p){
+  const j=state.job;if(j&&j.status)return '';if(!state.setup&&p.generated_at)return '';
+  const pk=pkgOf(p);const off=p.discount_type==='gift'?(p.discount_gift_label||'Free gift'):p.discount_type==='dollar'?('$'+(p.discount_value||'')+' off'):((p.discount_value??p.discount_percent??'')+(p.discount_type==='mystery'?'% (mystery)':'% off'));
+  const row=(k,v)=>'<div class="sr"><span class="muted">'+esc(k)+'</span><b>'+esc(v||'—')+'</b></div>';
+  const photo=p.prospect_photo?'<span class="tile"><img src="'+esc(p.prospect_photo)+'" alt=""></span><span class="gchip ok">Photo added</span>':'<span class="gchip warn">Needed</span>';
+  return '<section class="card setup"><header><div><h2>Set up this gift</h2><p>Nothing has run yet. Add their photo, check the details, then press Generate.</p></div></header>'
+    +'<ol class="gen-steps"><li class="gs done"><span class="gn">✓</span><div><b>Details saved</b></div></li>'
+    +'<li class="gs '+(p.prospect_photo?'done':'pending')+'"><span class="gn">'+(p.prospect_photo?'✓':'2')+'</span><div><b>Their photo</b><div class="stack" style="grid-auto-flow:column;justify-content:start;gap:10px;align-items:center;margin-top:6px">'+photo+'<label class="btn ghost sm">'+(p.prospect_photo?'Replace':'Upload photo')+'<input type="file" accept="image/*" hidden data-up="photo"></label></div></div></li>'
+    +'<li class="gs pending"><span class="gn">3</span><div><b>Review</b><div class="setup-review">'+row('Name',[p.first_name,p.last_name].filter(Boolean).join(' '))+row('Brand',p.brand_name)+row('Website',p.website_url)+row('Email',p.prospect_email)+row('LinkedIn',p.linkedin_url)+row('Offer',off+(p.discount_code?' · '+p.discount_code:''))+row('Package',pk.label)+row('Campaign month',p.calendar_month)+'</div><small class="hint">Edit anything in the sections below.</small></div></li>'
+    +'<li class="gs pending"><span class="gn">4</span><div><b>Generate</b><div style="margin-top:6px"><button class="btn big" type="button" data-act="gen-start" '+(p.prospect_photo&&p.website_url?'':'disabled title="Add their photo first"')+'>Generate</button></div></div></li></ol></section>';
+}
+function drawEditor(){
+  const p=P(), t=p.theme, prods=(t&&t.products)||[];p.designs=p.designs||{};p.samples=p.samples||{};p.campaigns=p.campaigns||[];
+  const C=['background','surface','text','primary','accent'];
+  const popNames=['Ask one question','Unlock the offer','Add SMS','Deliver the code'];
+  const welNames=['Welcome + offer','Founder story','Why choose us',"How it's made",'Product education','Social proof','FAQs','Last chance'];
+  if(!p.note&&p.note_default)p.note=p.note_default;
+  view.innerHTML=`
+  <div class="ed-head"><div><a class="back" href="#/">← Dream 100</a><h1>${esc(p.first_name)} · ${esc(p.brand_name)}${pkgBadge(p)}</h1></div>
+    <div class="stack" style="grid-auto-flow:column">${p.close_lead_id?`<a class="btn ghost close-link-btn" href="${closeUrl(esc(p.close_lead_id))}" target="_blank" rel="noopener"><span class="sync-dot"></span>Open in Close ↗</a>`:`<button class="btn ${statusOf(p)==='ready'?'':'ghost'} push-btn" type="button" data-act="push-close">Push to Close</button>`}<a class="btn ghost" href="/p/${p.id}" target="_blank" rel="noopener">Preview</a><button class="btn ghost" type="button" data-act="preview-link">Copy preview link</button>${statusOf(p)==='draft'?`<button class="btn dark" type="button" data-act="ready">Mark Ready</button>`:`<button class="btn dark" type="button" data-act="publish">Update live page</button><button class="btn ghost" type="button" data-act="unpublish">Move back to Draft</button>`}</div></div>
+  <div class="ed"><div>
+    ${setupCard(p)}
+    <section class="card"><header><div><h2><span class="num">1</span>Prospect</h2><p>Who it's for. The page address is their brand. The photo is the person you're reaching out to, and it is required.</p></div></header>
+      <div style="display:grid;gap:18px">
+        <div class="grid g3">${field('first_name','First name')}${field('last_name','Last name')}${field('brand_name','Brand name')}</div>
+        <div class="grid g3">${field('website_url','Website',{ph:'https://'})}${field('prospect_email','Prospect email',{type:'email',ph:'andrew@brand.com'})}${field('linkedin_url','LinkedIn URL',{ph:'https://linkedin.com/in/'})}</div>
+        <small class="hint" id="web-note" aria-live="polite">${esc(siteEmailNote(p.website_url,p.prospect_email||p.email))}</small>
+        ${field('slug','Page address',{pre:['https://','.'+DOMAIN],wide:1,help:'Letters and numbers only. Changing it moves a live page to the new address.'})}
+        <div class="photo"><span class="ph">${p.prospect_photo?`<img src="${esc(p.prospect_photo)}" alt="">`:'No photo'}</span><div><b style="color:var(--navy)">Their photo</b> <span class="muted">(required)</span><p class="hint">Shows as a little instant photo on the note. Use one they've posted publicly.</p>
+        <div class="stack" style="grid-auto-flow:column;justify-content:start;margin-top:8px"><label class="btn ghost sm">Upload<input type="file" accept="image/*" hidden data-up="photo"></label>${p.prospect_photo?'<button class="btn ghost sm" type="button" data-rm="photo">Remove</button>':''}</div></div></div>
+      </div>
+    </section>
+
+    <section class="card"><header><div><h2><span class="num">2</span>Offer and headline</h2><p>The offer is the same on every gift. The customer discount fills in the offer on the pop-ups and emails.</p></div></header>
+      <div class="f"><label>Our offer to them</label><div style="padding:12px 14px;border:1px solid #dcdcdc;border-radius:10px;background:#fafafa">${esc(p.service_offer || 'I will run your email marketing for free for the next 30 days')}</div></div>
+      <div class="grid" style="margin-top:18px">${offerFields(p)}
+</div>
+    </section>
+
+    <section class="card"><header><div><h2><span class="num">3</span>The note</h2><p>Handwritten on the notepad under the hero. Pen marks: <code>((circle))</code> <code>~~scribble~~</code> <code>__underline__</code>. Your signature is added for you.</p></div>
+      <div class="stack" style="grid-auto-flow:column"><button class="btn ghost sm" type="button" data-act="note-reset">Reset to template</button></div></header>
+      ${field('note','Note',{area:1,cls:'note-ta',ph:'Hey '+p.first_name+',\n\n…'})}
+      
+    </section>
+
+    <section class="card"><header><div><h2><span class="num">4</span>Loom video</h2><p>Optional. Record over the draft preview, then paste the share link. The video box stays hidden until you add one.</p></div></header>
+      ${field('loom_url','Loom video',{ph:'https://loom.com/share/…'})}
+    </section>
+
+    <section class="card gen-card" id="gen">${genInner()}</section>
+
+    <section class="card"><header><div><h2><span class="num">6</span>Brand</h2><p>Filled in by Generate step 1 from their live site: logo, colours, fonts and products. Adjust anything that's off. Regenerate re-reads their site and rebuilds everything, so edits here are replaced.</p></div>
+      <button class="btn ghost" type="button" data-act="scrape">${t?'Re-scrape':'Scrape brand'}</button></header>
+      <div id="brand">${t?`<div class="brandbox">
+        <div class="brandrow"><span class="logo-chip" style="background:${esc(t.colors.background)}">${t.logo?`<img src="${esc(t.logo)}" alt="Logo">`:'<span class="muted">No logo found</span>'}</span>
+          <label class="btn ghost sm">Replace logo<input type="file" accept="image/*" hidden data-up="logo"></label>
+          ${t.favicon?`<span class="fav"><img src="${esc(t.favicon)}" alt="Favicon"></span>`:''}
+          <span class="meta-line">${esc(t.name||'')} · via ${esc(t.method||'')}${t.browser_error?' (browser unavailable)':''} · ${fmtDate(t.scraped_at)}</span></div>
+        <div class="brandrow">${C.map(k=>`<label class="sw"><input type="color" data-color="${k}" value="${esc(t.colors[k])}">${k}</label>`).join('')}
+          <div class="f" style="min-width:170px"><label for="hf">Heading font</label><input id="hf" data-font="heading" value="${esc(fontShown(t.fonts.heading))}"><small>${esc(fontNote(t.fonts.heading))}</small></div>
+          <div class="f" style="min-width:170px"><label for="bf">Body font</label><input id="bf" data-font="body" value="${esc(fontShown(t.fonts.body))}"><small>${esc(fontNote(t.fonts.body))}</small></div></div>
+        <div><h3 style="margin-bottom:8px">Products <span class="muted" style="font-weight:500">· tap to leave one out · the first three go in the gift box</span></h3>
+          <div class="prods">${prods.map((x,i)=>`<button type="button" class="prod ${x.hidden?'off':''}" data-prod="${i}">${!x.hidden&&prods.filter(y=>!y.hidden).indexOf(x)<3?`<span class="k">${prods.filter(y=>!y.hidden).indexOf(x)+1}</span>`:''}<img src="${esc(x.image)}" alt="" loading="lazy"><span>${esc(x.title)}</span></button>`).join('')||'<p class="muted">No products found.</p>'}</div></div>
+      </div>`:'<p class="muted">Not scraped yet.</p>'}</div>
+    </section>
+
+    ${pkgOf(p).popup?`<section class="card" id="designs"><header><div><h2><span class="num">7</span>Pop-ups and welcome emails</h2><p>Made by Generate. Swap any slot for your own design.</p></div></header>
+      <h3 style="margin:4px 0 10px">Pop-up · 4 steps</h3><div class="slots">${popNames.map((n,i)=>slotHtml('popup-'+(i+1),(i+1)+'. '+n,(p.designs.popup||[])[i],((p.samples||{}).popup||[])[i])).join('')}</div>
+      <h3 style="margin:22px 0 10px">Welcome series · 8 emails</h3><div class="slots">${welNames.map((n,i)=>slotHtml('welcome-'+(i+1),(i+1)+'. '+n,(p.designs.welcome||[])[i],((p.samples||{}).welcome||[])[i])).join('')}</div>
+    </section>`:''}
+
+    ${pkgOf(p).campaigns?`<section class="card"><header><div><h2><span class="num">${pkgOf(p).popup?8:7}</span>Campaign calendar</h2><p>15 sends planned from your brief angles, the brand's ICP and dates that matter to this brand. Click a design to see it big or edit any theme.</p></div>
+      <div class="stack" style="grid-auto-flow:column;align-items:end"><div class="f"><label for="cm">Month</label><input id="cm" type="month" value="${esc(p.calendar_month||'')}"></div><button class="btn ghost sm" type="button" data-act="month">Load month</button></div></header>
+      <div class="camps"><div class="camp-row camp-h"><span>Date</span><span>Theme</span><span>Angle</span><span>Type</span><span>Design</span></div>
+      ${(p.campaigns||[]).map((c,i)=>`<div class="camp-row" data-ci="${i}"><div class="f"><input type="date" data-c="date" value="${esc(c.date)}" aria-label="Date"></div><div class="f"><input data-c="theme" value="${esc(c.theme)}" aria-label="Theme"></div><div class="f wide"><input data-c="angle" value="${esc(c.angle)}" aria-label="Angle"></div>
+        <div class="f"><select data-c="tag" aria-label="Type">${[['moment','Calendar moment'],['product','Product'],['proof','Proof & story'],['ship','Deadline']].map(([k,l])=>`<option value="${k}" ${c.tag===k?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="slot" data-slot="campaign-${i+1}">${c.sample?`<a href="${esc(c.sample)}" target="_blank" rel="noopener" title="Open full design">${tile(c.sample,false)}</a>`:tile(null)}</div></div>`).join('')}</div>
+    </section>`:''}
+  </div>
+  <aside class="side" id="side"></aside></div>`;
+  bindEditor();drawSide();
+}
+
+function drawSide(){
+  const p=P(),side=$('#side');if(!side)return;
+  const ev=state.events||[];const opens=ev.filter(e=>e.type==='open');
+  const maxScroll=Math.max(0,...ev.filter(e=>/^scroll_/.test(e.type)).map(e=>+e.type.slice(7)));
+  const pk=pkgOf(p);const expect=(pk.popup?4:0)+(pk.welcome?8:0)+(pk.campaigns?(p.campaigns||[]).length:0);
+  const real=(pk.popup?(p.designs.popup||[]).filter(Boolean).length:0)+(pk.welcome?(p.designs.welcome||[]).filter(Boolean).length:0)+(pk.campaigns?(p.campaigns||[]).filter(c=>c.image).length:0);
+  const st=statusOf(p);
+  const checks=[[!!(state.job&&state.job.status==='done'),'Generated ('+[pk.popup&&'pop-ups',pk.welcome&&'welcome',pk.campaigns&&'campaigns'].filter(Boolean).join(', ')+')'],[!!p.theme,'Brand pulled from their site'],[!!(p.note&&p.note.trim()),'Note written'],[!!(p.service_offer||p.headline||p.brief),'OFFER set in the brief'],[!!p.discount_code,'Customer discount code set'],[real===expect,`Your designs (${real}/${expect}, rest are samples)`],[st!=='draft','Marked Ready'],[state.live,'Page is live'],[!!p.loom_url,'Loom embedded']];
+  const label={open:'Opened the page',visit:'Came back to the page',bot:'Preview bot or data-centre fetch (not counted)',owner:'Your view (not counted)',cta_book:'Clicked “Book a call”',cta_reply:'Clicked reply',cta_bar:'Clicked the sticky call button',cta_calendly_open:'Opened Calendly',email_expand:'Expanded an email',campaign_open:'Opened a campaign'};
+  const firstOpen=p.first_opened_at||(opens.length?opens[opens.length-1].ts:null);
+  side.innerHTML=`<div class="card"><div class="status-row"><h2 style="margin:0">Status</h2>${pillOf(p)}</div>
+    ${state.live&&p.published_at&&p.updated_at>p.published_at?'<p class="hint" style="color:#a15c00">You have changes that aren\'t live yet. Press “Update live page”.</p>':''}
+    <a class="live-url ${state.live?'':'off'}" href="${state.live?pageUrl(p.slug):'/p/'+p.id}" target="_blank" rel="noopener">${state.live?pageUrl(p.slug).replace('https://','') : 'Private preview (draft)'}</a>
+    <div class="stack">${state.live?`<a class="btn ghost" href="${pageUrl(p.slug)}demo" target="_blank" rel="noopener">Open the Loom view (mobile/desktop)</a>`:''}
+    ${(p.status==='sent'||p.status==='opened')?`<p class="hint">Sent ${fmtDate(p.sent_at)}${p.sent_via?' by '+esc(p.sent_via):''}${p.followup_count?` · ${p.followup_count} follow-up${p.followup_count===1?'':'s'}`:''}${p.last_followup_at?' · last '+fmtDate(p.last_followup_at):''}. <button class="btn ghost sm" type="button" data-act="unsent">Undo</button></p>`:`<div class="grid g2" style="gap:8px"><div class="f"><label for="sv">Sent via</label><select id="sv"><option>Email</option><option>LinkedIn</option><option>Text</option><option>Other</option></select></div><div class="f"><label for="sd">On</label><input id="sd" type="date" value="${new Date().toISOString().slice(0,10)}"></div></div><button class="btn" type="button" data-act="sent" ${state.live||st==='ready'?'':'disabled title="Mark Ready first"'}>Mark as sent</button>`}
+    <button class="btn ghost sm" type="button" data-act="preview-link">Copy preview link (never counted)</button>
+    ${st!=='draft'||state.live?'<button class="btn ghost sm" type="button" data-act="unpublish">Move back to Draft</button>':''}</div></div>
+  <div class="card"><h2>Before you send</h2><ul class="checks">${checks.map(([ok,l])=>`<li class="${ok?'ok':''}"><i></i>${l}</li>`).join('')}</ul></div>
+  <div class="card"><h2>Activity</h2><dl class="kv"><dt>Opens</dt><dd>${p.open_count||opens.length||0}</dd><dt>Visits</dt><dd>${ev.filter(e=>e.type==='open'||e.type==='visit').length}</dd><dt>First opened</dt><dd>${firstOpen?fmtTime(firstOpen):'–'}</dd><dt>Last seen</dt><dd>${ev.length?ago(ev[0].ts):'–'}</dd><dt>Follow-ups</dt><dd>${p.followup_count||0}</dd><dt>Scrolled</dt><dd>${maxScroll?maxScroll+'%':'–'}</dd>${p.close_lead_id?`<dt>Close</dt><dd><a href="https://app.close.com/lead/${esc(p.close_lead_id)}/" target="_blank" rel="noopener">Open lead</a></dd>`:''}<dt>AI spend</dt><dd>${money(p.ai_cost_usd)}</dd></dl>
+    ${ev.length?`<ul class="feed">${ev.filter(e=>!/^scroll_/.test(e.type)||e.type==='scroll_100').slice(0,30).map(e=>`<li><span>${esc(label[e.type]||(e.type==='scroll_100'?'Read to the end':e.type))}${e.city?` <span class="muted">· ${esc(e.city)}</span>`:''}</span><span>${fmtTime(e.ts)}</span></li>`).join('')}</ul>`:'<p class="hint" style="margin-top:10px">Opens show here once a real person has had the page open for a few seconds. Bots, link scanners and your own visits are ignored.</p>'}
+    ${ev.length?'<button class="btn ghost sm" type="button" data-act="reset-stats" style="margin-top:12px">Reset stats</button>':''}</div>
+  <div class="card"><button class="btn danger sm" type="button" data-act="delete">Delete this gift</button></div>`;
+  bindActs(side);
+}
+
+/* ---------- saving ---------- */
+let pending={},saveT=null;
+function queue(k,v){pending[k]=v;clearTimeout(saveT);saveT=setTimeout(flush,700)}
+async function flush(){if(!Object.keys(pending).length)return;const body=pending;pending={};
+  try{const j=await api('/api/prospects/'+P().id,{method:'PATCH',body});const oldSlug=P().slug;state.p=j.prospect;if(body.slug&&j.prospect.slug!==oldSlug){$('#f-slug').value=j.prospect.slug;drawSide()}drawSide();toast('Saved')}catch(e){toast(e.message,1)}}
+function bindEditor(){
+  {const wn=()=>{const n=$('#web-note'),w=$('#f-website_url'),m=$('#f-prospect_email');if(n&&w&&m)n.textContent=siteEmailNote(w.value,m.value)};['#f-website_url','#f-prospect_email'].forEach(q=>{const el=$(q);if(el)el.addEventListener('input',wn)})}
+  $$('[data-k]',view).forEach(el=>{const go=()=>{let v=el.type==='checkbox'?!!el.checked:el.value;const k=el.dataset.k;if(k==='bullets')v=v.split('\n').map(s=>s.trim()).filter(Boolean);if(k==='is_test')v=!!v;if(['discount_type','discount_value','discount_percent','discount_gift_label','discount_code'].includes(k)){queue('discount_source','manual');if(k==='discount_value'&&(P().discount_type||'percent')==='percent')queue('discount_percent',v);if(k==='discount_percent')queue('discount_value',v);if(k==='discount_type'){P().discount_type=v;}}queue(k,v);if(k==='discount_type')drawEditor()};el.addEventListener('input',go);el.addEventListener('change',go)});
+  $$('[data-color]',view).forEach(el=>el.addEventListener('input',()=>{const t=P().theme;t.colors[el.dataset.color]=el.value;queue('theme',t)}));
+  $$('[data-font]',view).forEach(el=>el.addEventListener('input',()=>{const t=P().theme;t.fonts[el.dataset.font]={...t.fonts[el.dataset.font],family:el.value.trim()};queue('theme',t)}));
+  $$('[data-prod]',view).forEach(el=>el.addEventListener('click',()=>{const t=P().theme;const x=t.products[+el.dataset.prod];x.hidden=!x.hidden;queue('theme',t);drawEditor()}));
+  $$('[data-ci]',view).forEach(row=>$$('[data-c]',row).forEach(el=>el.addEventListener('input',()=>{const c=P().campaigns[+row.dataset.ci];c[el.dataset.c]=el.value;queue('campaigns',P().campaigns)})));
+  $$('[data-up]',view).forEach(inp=>inp.addEventListener('change',()=>upload(inp.dataset.up,inp.files[0])));
+  bindActs(view);
+}
+function bindActs(root){
+  $$('[data-act]',root).forEach(b=>b.onclick=()=>act(b.dataset.act,b));
+  $$('[data-rm]',root).forEach(b=>b.onclick=async()=>{try{const j=await api('/api/prospects/'+P().id+'/upload?slot='+b.dataset.rm,{method:'DELETE'});state.p=j.prospect;drawEditor()}catch(e){toast(e.message,1)}});
+}
+async function busy(b,label,fn){const old=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin"></span> '+label;try{await fn()}catch(e){toast(e.message,1)}finally{if(document.body.contains(b)){b.disabled=false;b.innerHTML=old}}}
+async function doScrape(b){b=b||$('[data-act=scrape]');await flush();await busy(b,'Reading their site…',async()=>{const j=await api('/api/prospects/'+P().id+'/scrape',{method:'POST'});state.p=j.prospect;drawEditor();toast('Brand pulled from '+(P().theme.name||'their site'))})}
+async function act(a,b){
+  const id=P().id;
+  if(a==='scrape')return doScrape(b);
+  if(a==='gen-start'){if(!P().website_url)return toast('Add their website first',1);if(!P().prospect_photo)return toast('Add their photo first',1);if(state.job&&['done','partial','error','stopped'].includes(state.job.status)&&!confirm('Regenerate everything from scratch? Their website is read again and the brand read, AI copy, calendar, pop-up and every email are rebuilt. Designs you uploaded yourself stay.'))return;await flush();return busy(b,'Starting…',async()=>{const j=await api('/api/prospects/'+id+'/gen-start',{method:'POST',body:{}});state.job=j.job;drawGen();runGen()})}
+  if(a==='gen-stop'){return busy(b,'Stopping…',async()=>{const j=await api('/api/prospects/'+id+'/gen-stop',{method:'POST'});state.job=j.job;drawGen();toast('Stopped. Finished steps are kept for review.')})}
+  if(a==='gen-retry'){await flush();return busy(b,'Retrying…',async()=>{const j=await api('/api/prospects/'+id+'/gen-retry',{method:'POST'});state.job=j.job;drawGen();runGen()})}
+  if(a==='note'||a==='note-reset'){await flush();return busy(b,a==='note'?'Writing…':'…',async()=>{const j=await api('/api/prospects/'+id+'/note',{method:'POST',body:{reset:a==='note-reset'}});P().note=j.note;$('#f-note').value=j.note;toast(a==='note'?'Note written. Read it and tweak before you publish.':'Template note restored')})}
+  if(a==='month'){await flush();return busy(b,'Loading…',async()=>{const j=await api('/api/prospects/'+id+'/campaigns',{method:'POST',body:{month:$('#cm').value}});state.p=j.prospect;drawEditor();toast('15 campaigns loaded for '+$('#cm').value)})}
+  if(a==='ready'){await flush();return busy(b,'Publishing…',async()=>{const j=await api('/api/prospects/'+id+'/ready',{method:'POST',body:{loom_url:P().loom_url||undefined}});state.p=j.prospect;state.live=true;drawEditor();toast((j.prospect.loom_url?'Ready with Loom at ':'Ready at ')+j.url.replace('https://',''))})}
+  if(a==='publish'){await flush();return busy(b,'Updating…',async()=>{const j=await api('/api/prospects/'+id+'/publish',{method:'POST'});state.p=j.prospect;state.live=true;drawEditor();toast('Live at '+j.url.replace('https://',''))})}
+  if(a==='stats')return openStats(b);
+  if(a==='push-close'){await flush();return pushToClose(id,b)}
+  if(a==='preview-link'){return (async()=>{const old=b.innerHTML;b.disabled=true;b.innerHTML='<span class="spin"></span> …';try{const j=await api('/api/prospects/'+id+'/preview-link',{method:'POST'});const ok=await copyText(j.url);if(!ok)prompt('Your preview link (never counted):',j.url);else toast('Preview link copied. Opening it marks that device as yours, so it never counts as a view.');if(document.body.contains(b)){b.disabled=false;b.innerHTML='Copied!';await new Promise(r=>setTimeout(r,2000))}}catch(e){toast(e.message,1)}finally{if(document.body.contains(b)){b.disabled=false;b.innerHTML=old}}})()}
+  if(a==='reset-stats'){if(!confirm('Clear every open, visit and click for this gift? Use this to wipe your own test views.'))return;return busy(b,'…',async()=>{await api('/api/prospects/'+id+'/reset-stats',{method:'POST'});state.events=[];drawSide();toast('Stats cleared.')})}
+  if(a==='unpublish'){if(!confirm('Move this gift back to Draft? The public page will come down until you mark it Ready again. Your designs, brief, and Loom stay intact.'))return;return busy(b,'…',async()=>{const j=await api('/api/prospects/'+id+'/unpublish',{method:'POST'});state.p=j.prospect;state.live=false;drawEditor();toast('Moved back to Draft')})}
+  if(a==='sent'){const d=$('#sd').value;return busy(b,'…',async()=>{const j=await api('/api/prospects/'+id,{method:'PATCH',body:{status:'sent',sent_at:new Date(d+'T12:00:00').toISOString(),sent_via:$('#sv').value}});state.p=j.prospect;drawSide();toast('Marked as sent')})}
+  if(a==='unsent'){return busy(b,'…',async()=>{const j=await api('/api/prospects/'+id,{method:'PATCH',body:{status:state.live?'ready':'draft',sent_at:null,sent_via:null}});state.p=j.prospect;drawSide()})}
+  if(a==='delete'){if(!confirm('Delete '+P().brand_name+'? This removes the page and its activity.'))return;await api('/api/prospects/'+id,{method:'DELETE'});location.hash='#/';toast('Deleted')}
+}
+/* ---------- uploads: resize in the browser first ---------- */
+async function shrink(file,maxW,square){
+  const bmp=await createImageBitmap(file);let w=bmp.width,h=bmp.height,sx=0,sy=0,sw=w,sh=h;
+  if(square){const s=Math.min(w,h);sx=(w-s)/2;sy=(h-s)/3;sw=sh=s;w=h=Math.min(s,maxW)}else if(w>maxW){h=Math.round(h*maxW/w);w=maxW}
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,sx,sy,sw,sh,0,0,w,h);
+  const type=file.type==='image/png'&&!square&&file.size<900000?'image/png':'image/jpeg';
+  return new Promise(r=>c.toBlob(r,type,.86));
+}
+async function upload(slot,file){if(!file)return;
+  try{toast('Uploading…');const blob=slot==='logo'?file:await shrink(file,slot==='photo'?600:1200,slot==='photo');
+    const j=await api('/api/prospects/'+P().id+'/upload?slot='+slot,{method:'POST',body:blob});state.p=j.prospect;drawEditor();toast('Uploaded')}catch(e){toast(e.message,1)}}
+
+
+function closeModal(){const m=$('#modal');if(!m)return;m.hidden=true;m.innerHTML=''}
+async function openStats(b){
+const modal=$('#modal');if(!modal)return;
+modal.hidden=false;
+modal.innerHTML='<div class="modal-card"><p class="muted">Loading spend…</p></div>';
+try{
+const j=await api('/api/stats');
+const integ=j.integrations||{};
+const names={SLACK_WEBHOOK_URL:'SLACK_WEBHOOK_URL',CLOSE_API_KEY:'CLOSE_API_KEY',CLOSE_WEBHOOK_SECRET:'CLOSE_WEBHOOK_SECRET'};
+/* v266 (the owner pt688u): only D100 gifts (the API leaves out free designs and test rows); Sent by default, Ready and Draft as tabs.
+   Status reads Sent, Ready or Draft only; no Loom tag here. */
+const SPEND_TABS=[['sent','Sent'],['ready','Ready'],['draft','Draft']];
+const spendPill=st=>`<span class="pill ${st}"><span class="dot"></span>${st==='sent'?'Sent':st==='ready'?'Ready':'Draft'}</span>`;
+const drawSpend=(tab)=>{
+const t=SPEND_TABS.some(x=>x[0]===tab)?tab:'sent';
+const g=(j.groups&&j.groups[t])||{total_spend:0,gift_count:0,calls:0,average:0};
+const list=(j.brands||[]).filter(r=>r.status===t);
+const label=SPEND_TABS.find(x=>x[0]===t)[1];
+const rows=list.map(r=>`<tr><td><b>${esc((r.brand_name||r.slug||'—').trim())}</b></td><td>${spendPill(r.status)}</td><td>${r.calls||0}</td><td>${money(r.cost)}</td></tr>`).join('')||`<tr><td colspan="4" class="muted">No ${label.toLowerCase()} gifts.</td></tr>`;
+modal.innerHTML=`<div class="modal-card" role="dialog" aria-labelledby="spend-title">
+<header><div><h2 id="spend-title">Spend / Stats</h2><p>AI cost and calls for each Dream 100 gift. Free designs are not counted here.</p></div>
+<button type="button" class="modal-x" data-act-modal="close" aria-label="Close">×</button></header>
+<div class="tabs spend-tabs" role="tablist">${SPEND_TABS.map(([k,l])=>`<button type="button" data-spend-tab="${k}" aria-pressed="${k===t}">${l} (${((j.groups&&j.groups[k])||{}).gift_count||0})</button>`).join('')}</div>
+<div class="spend-grid">
+<div class="stat"><b>${money(g.total_spend)}</b><span>Total spend (${label.toLowerCase()} gifts)</span></div>
+<div class="stat"><b>${g.gift_count||0}</b><span>${label} gifts</span></div>
+<div class="stat"><b>${money(g.average)}</b><span>Avg. cost per gift</span></div>
+</div>
+<h3>Per brand</h3>
+<div class="table"><table class="spend-table"><thead><tr><th>Brand</th><th>Status</th><th>Calls</th><th>Cost</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="integrations">
+<h3>Integrations</h3>
+<div class="int-row"><div><span class="int-dot ${integ.slack?'on':''}"></span>Slack open alerts <span class="muted">(${names.SLACK_WEBHOOK_URL})</span></div><span class="muted">${integ.slack?'Connected':'Not configured yet'}</span></div>
+<div class="int-row"><div><span class="int-dot ${integ.close_api?'on':''}"></span>Close CRM API <span class="muted">(${names.CLOSE_API_KEY})</span></div><span class="muted">${integ.close_api?'Connected':'Not configured yet'}</span></div>
+<div class="int-row"><div><span class="int-dot ${integ.close_dream100?'on':''}"></span>Close “Dream 100” stage <span class="muted">(CLOSE_DREAM100_STATUS_ID)</span></div><span class="muted">${integ.close_dream100?'Push to Close adds an opportunity':'Not set'}</span></div>
+<div class="int-row"><div><span class="int-dot ${integ.close_webhook_secret?'on':''}"></span>Close webhook signature <span class="muted">(${names.CLOSE_WEBHOOK_SECRET})</span></div><span class="muted">${integ.close_webhook_secret?'Verifying signatures':'Optional — accepts events without a secret'}</span></div>
+<div class="int-row"><div>Close webhook URL</div><div class="webhook"><code id="close-hook">${esc(integ.close_webhook_url||'https://app.yourdomain.com/api/webhooks/close')}</code><button type="button" class="btn ghost sm" data-act-modal="copy-hook">Copy</button></div></div>
+</div>
+</div>`;
+$('[data-act-modal=close]',modal).onclick=closeModal;
+$$('[data-spend-tab]',modal).forEach(x=>x.onclick=()=>drawSpend(x.dataset.spendTab));
+$('[data-act-modal=copy-hook]',modal).onclick=async()=>{try{await navigator.clipboard.writeText($('#close-hook').textContent);toast('Close webhook URL copied')}catch(e){prompt('Close webhook URL',$('#close-hook').textContent)}};
+};
+drawSpend(j.default_status||'sent');
+}catch(e){modal.innerHTML='<div class="modal-card"><header><h2>Spend / Stats</h2><button type="button" class="modal-x" data-act-modal="close">×</button></header><p>'+esc(e.message)+'</p></div>';$('[data-act-modal=close]',modal).onclick=closeModal}
+}
+$('#spend-btn')&&($('#spend-btn').onclick=()=>openStats($('#spend-btn')));
+$('#modal')&&($('#modal').onclick=e=>{if(e.target===e.currentTarget)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+
+route();
+})();

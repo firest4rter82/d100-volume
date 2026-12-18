@@ -1,0 +1,7 @@
+async () => {
+  const A='YOUR_CLOUDFLARE_ACCOUNT_ID', D='YOUR_D1_DATABASE_ID';
+  const sql="CREATE TABLE IF NOT EXISTS prospects (\n  id TEXT PRIMARY KEY,\n  slug TEXT UNIQUE,\n  first_name TEXT, last_name TEXT, email TEXT, linkedin_url TEXT,\n  brand_name TEXT, website_url TEXT,\n  brief TEXT, personal_notes TEXT,\n  headline TEXT, headline_accent TEXT, bullets TEXT, offer TEXT, offer_accent TEXT,\n  discount_percent REAL, discount_code TEXT, calendar_month TEXT,\n  loom_url TEXT, prospect_photo TEXT,\n  designs TEXT, samples TEXT, campaigns TEXT, theme TEXT, note TEXT,\n  status TEXT NOT NULL DEFAULT 'draft',\n  is_test INTEGER NOT NULL DEFAULT 0,\n  sent_at TEXT, sent_via TEXT, published_at TEXT,\n  created_at TEXT, updated_at TEXT\n);\nCREATE TABLE IF NOT EXISTS events (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  prospect_id TEXT NOT NULL,\n  type TEXT NOT NULL,\n  ts TEXT NOT NULL,\n  data TEXT, country TEXT, city TEXT, ua TEXT, visitor TEXT\n);\nCREATE INDEX IF NOT EXISTS events_prospect ON events (prospect_id, ts);\nCREATE INDEX IF NOT EXISTS events_type ON events (prospect_id, type);\n";
+  const r=await cloudflare.request({method:'POST',path:`/accounts/${A}/d1/database/${D}/query`,body:{sql}});
+  const t=await cloudflare.request({method:'POST',path:`/accounts/${A}/d1/database/${D}/query`,body:{sql:"SELECT name FROM sqlite_master WHERE type IN ('table','index')"}});
+  return {ok:r.success, objects:t.result[0].results.map(x=>x.name)};
+}

@@ -1,0 +1,37 @@
+{
+  "note": "Calibration set (docs/qa-loop.md section 7). One email per item, as 600px slices in a folder named by 'dir' (run with --images assets/ref). Good: at most one blocking defect across all slices. Bad: each expect must be caught.",
+  "items": [
+    {
+      "dir": "slices/graza-w1",
+      "good": true
+    },
+    {
+      "dir": "slices/graza-w2",
+      "good": true
+    },
+    {
+      "dir": "slices/graza-w3",
+      "good": true
+    },
+    {
+      "dir": "slices/graza-w4",
+      "good": true
+    },
+    {
+      "dir": "slices/graza-w5",
+      "good": true
+    },
+    {
+      "dir": "slices/graza-w6",
+      "good": true
+    },
+    {
+      "dir": "slices/graza-w7",
+      "good": true
+    },
+    {
+      "dir": "slices/graza-w8",
+      "good": true
+    }
+  ]
+}

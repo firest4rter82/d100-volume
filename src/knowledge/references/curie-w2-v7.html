@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Curie — Welcome #2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+:root{
+  --paper:#FFF9F0;
+  --tint:#E3F3FF;
+  --tint2:#C9E6FE;
+  --deep:#0B3A66;
+  --deep2:#082C4E;
+  --primary:#55ACFA;
+  --accent:#FFDD6E;
+  --ink:#082C4E;
+  --on-dark:#FFF9F0;
+  --on-accent:#0B3A66;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:600px;margin:0;padding:0;background:var(--paper);}
+body{font-synthesis:none;-webkit-font-smoothing:antialiased;color:var(--ink);}
+img{display:block;max-width:100%;border:0;}
+a{text-decoration:none;color:inherit;}
+.email{width:600px;margin:0 auto;background:var(--paper);color:var(--ink);overflow:hidden;}
+
+/* ===== HERO — split: real founder photo + navy founder-voice panel ===== */
+.hero{position:relative;width:600px;height:740px;overflow:hidden;background:var(--deep2);display:flex;}
+.hero-photo{flex:0 0 300px;width:300px;height:740px;object-fit:cover;object-position:12% 10%;}
+.hero-panel{
+  flex:1;width:300px;height:740px;background:var(--deep);
+  color:var(--on-dark);text-align:center;
+  padding:36px 26px 28px;display:flex;flex-direction:column;justify-content:center;
+}
+.announcement{
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:10px;
+  letter-spacing:0.16em;text-transform:uppercase;color:var(--on-dark);margin-bottom:16px;opacity:0.9;
+}
+.hero-panel .logo{width:110px;height:auto;margin:0 auto 16px;display:block;}
+.kicker{
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:10px;
+  letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.display{
+  font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:500;font-style:italic;
+  font-size:30px;line-height:1.08;letter-spacing:-0.02em;color:var(--on-dark);margin:0 0 14px;
+}
+.sub{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:400;font-size:13px;line-height:1.4;
+  color:rgba(255,249,240,0.82);margin:0 auto 22px;
+}
+.code-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.code-label{font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--on-dark);}
+.code-pill{
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:12px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--on-dark);border:1.5px dashed rgba(255,249,240,0.85);
+  border-radius:100px;padding:6px 12px 5px;background:transparent;
+}
+.cta{
+  display:inline-block;background:var(--accent);color:var(--on-accent);
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:15px;
+  letter-spacing:0.12em;text-transform:uppercase;text-align:center;
+  padding:14px 28px 13px;border-radius:100px;line-height:1;
+  box-shadow:0 4px 14px rgba(0,0,0,0.18);
+}
+
+/* torn-paper seam into the letter */
+.tear{position:relative;z-index:2;height:28px;margin-top:-14px;
+  background:var(--paper);
+  clip-path:polygon(0 40%, 4% 70%, 9% 30%, 14% 75%, 20% 35%, 26% 80%, 32% 28%, 38% 72%, 45% 38%, 52% 78%, 58% 32%, 65% 74%, 72% 36%, 78% 80%, 85% 30%, 91% 68%, 96% 42%, 100% 70%, 100% 100%, 0 100%);
+}
+
+/* ===== LETTER ===== */
+.letter{
+  background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(11,58,102,0.07) 31px, rgba(11,58,102,0.07) 32px);
+  padding:52px 48px 16px;
+}
+.letter .hello{
+  font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-size:28px;
+  color:var(--deep2);margin-bottom:18px;
+}
+.letter p{
+  font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:18px;line-height:1.55;
+  color:var(--deep2);margin-bottom:16px;
+}
+.letter p.tight{margin-bottom:22px;}
+.signoff{display:flex;align-items:center;gap:14px;margin:8px 0 12px;}
+.signoff img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:12% 10%;box-shadow:0 4px 14px rgba(11,58,102,0.16);}
+.signoff .name{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:22px;color:var(--deep2);line-height:1.1;}
+.signoff .role{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--deep);margin-top:3px;}
+
+/* Founder Picks */
+.picks{padding:28px 40px 40px;background:var(--paper);text-align:center;}
+.picks .eyebrow{font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--deep);margin-bottom:8px;}
+.picks h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:36px;line-height:1;margin-bottom:24px;color:var(--deep2);}
+.grid{display:flex;gap:16px;justify-content:center;}
+.pick{width:248px;text-align:center;}
+.pick .shot{width:248px;height:248px;border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 10px 28px rgba(11,58,102,0.12);}
+.pick .shot img{width:248px;height:248px;object-fit:cover;object-position:50% 50%;}
+.pick h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:22px;color:var(--deep2);margin-bottom:4px;}
+.pick .price{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--deep);margin-bottom:12px;}
+.cta-outline{
+  display:inline-block;border:1.5px solid var(--deep);color:var(--deep);
+  font-family:"Hanken Grotesk",Helvetica,sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;padding:11px 18px 10px;border-radius:100px;line-height:1;
+}
+
+.close-wrap{position:relative;z-index:2;padding:8px 28px 0;margin-bottom:-56px;}
+.offer{
+  background:var(--paper);border-radius:24px;padding:36px 32px 32px;text-align:center;
+  box-shadow:0 18px 40px rgba(11,58,102,0.22);border:1px solid rgba(11,58,102,0.08);
+}
+.offer h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:38px;line-height:0.96;margin-bottom:16px;color:var(--deep2);}
+.offer h2 em{font-style:italic;}
+.offer .code-row{margin-bottom:18px;}
+.offer .code-label,.offer .code-pill{color:var(--deep);}
+.offer .code-pill{border-color:var(--deep);background:var(--paper);}
+
+.footer{background:var(--deep);color:var(--on-dark);border-radius:40px 40px 0 0;padding:88px 36px 36px;text-align:center;}
+.footer .logo{width:140px;height:auto;margin:0 auto 22px;}
+.nav{font-family:"Hanken Grotesk",sans-serif;font-weight:700;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:22px;color:var(--on-dark);}
+.nav a{color:var(--on-dark);}
+.nav span{opacity:0.4;margin:0 9px;}
+.socials{display:flex;justify-content:center;gap:14px;margin-bottom:20px;}
+.socials a{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:var(--on-dark);}
+.tagline{font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:12px;margin-bottom:14px;color:var(--on-dark);}
+.legal{font-family:"IBM Plex Mono",monospace;font-weight:300;font-size:11px;line-height:1.55;color:rgba(255,249,240,0.65);}
+.legal a{color:rgba(255,249,240,0.65);text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="email">
+
+  <div class="hero">
+    <img class="hero-photo" src="ASSET/founder.jpg" alt="Sarah, founder of Curie">
+    <div class="hero-panel">
+      <div class="announcement">Use Code CURIE30 · 30% Off Your First Order</div>
+      <img class="logo" src="ASSET/logo-white.svg" alt="Curie">
+      <div class="kicker">A note from the founder</div>
+      <h1 class="display">“I started Curie because natural deodorant was letting me down.”</h1>
+      <p class="sub">A letter from Sarah.</p>
+      <div class="code-row"><span class="code-label">Use Code</span><span class="code-pill">CURIE30</span></div>
+      <a class="cta" href="https://curiebod.com/">Shop 30% Off</a>
+    </div>
+  </div>
+  <div class="tear" aria-hidden="true"></div>
+
+  <div class="letter">
+    <div class="hello">Hi there,</div>
+    <p>I’m Sarah, the founder of Curie. I’m a marathon runner, and for years I couldn’t find a clean deodorant that could keep up with how much I move. Every aluminum-free formula I tried let me down. So I made one.</p>
+    <p>I put $12,000 of my own savings into it, found a team of chemists, and spent a year testing formulas on myself after long runs. When it finally worked, I knew something real was here.</p>
+    <p>Every Curie product meets Credo’s Clean Standard — one of the strictest in beauty. If an ingredient doesn’t pass, it doesn’t make the cut. What started on my apartment floor after marathon training is now in places like Equinox and SoulCycle, and I landed a Shark Tank deal with Mark Cuban and Barbara Corcoran along the way.</p>
+    <p class="tight">Glad you’re here. If you’ve been disappointed by natural deodorant before, I made this for you. Your 30% off is waiting whenever you’re ready to try it.</p>
+    <div class="signoff">
+      <img src="ASSET/founder.jpg" alt="">
+      <div>
+        <div class="name">Sarah</div>
+        <div class="role">Founder, Curie</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="picks">
+    <div class="eyebrow">Founder Picks</div>
+    <h2>Where I’d start.</h2>
+    <div class="grid">
+      <div class="pick">
+        <div class="shot"><img src="ASSET/cherry.jpg" alt="Cherry Woods Clean Deodorant Stick"></div>
+        <h3>“Cherry Woods”</h3>
+        <div class="price">$14</div>
+        <a class="cta-outline" href="https://curiebod.com/products/curie-deodorant">Shop the Stick</a>
+      </div>
+      <div class="pick">
+        <div class="shot"><img src="ASSET/spray.jpg" alt="Coconut Nectar Whole Body Deodorant"></div>
+        <h3>“Coconut Nectar”</h3>
+        <div class="price">$16</div>
+        <a class="cta-outline" href="https://curiebod.com/products/whole-body-deodorant-spray">Shop the Spray</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="close-wrap">
+    <div class="offer">
+      <h2>Your <em>30% Off</em> Is Waiting.</h2>
+      <div class="code-row"><span class="code-label">Use Code</span><span class="code-pill">CURIE30</span></div>
+      <a class="cta" href="https://curiebod.com/">Shop 30% Off</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <img class="logo" src="ASSET/logo-white.svg" alt="Curie">
+    <div class="nav">
+      <a href="https://curiebod.com/collections/collection-list">Shop All</a><span>·</span>
+      <a href="https://curiebod.com/collections/bestsellers">Bestsellers</a><span>·</span>
+      <a href="https://curiebod.com/products/custom-deodorant-set">Build Your Bundle</a>
+    </div>
+    <div class="socials">
+      <a href="https://instagram.com/curiebod" aria-label="Instagram">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="1" width="12" height="12" rx="3" stroke="#FFF9F0" stroke-width="1.2"/>
+          <circle cx="7" cy="7" r="2.7" stroke="#FFF9F0" stroke-width="1.2"/>
+          <circle cx="10.4" cy="3.6" r="0.7" fill="#FFF9F0"/>
+        </svg>
+      </a>
+      <a href="https://www.tiktok.com/@curiebod" aria-label="TikTok">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M8.2 2v6.05a2.35 2.35 0 1 1-2-2.32" stroke="#FFF9F0" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M8.2 4.2c.7.9 1.8 1.55 3.1 1.7V7.4c-1.35-.1-2.5-.6-3.1-1.25" stroke="#FFF9F0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="https://curiebod.com/" aria-label="Website">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="5.1" stroke="#FFF9F0" stroke-width="1.2"/>
+          <path d="M3 7h8M7 2c1.5 1.8 2.2 3.5 2.2 5S8.5 10.2 7 12C5.5 10.2 4.8 8.5 4.8 7S5.5 3.8 7 2Z" stroke="#FFF9F0" stroke-width="1.2"/>
+        </svg>
+      </a>
+    </div>
+    <div class="tagline">Best Natural Deodorant for people who move.</div>
+    <div class="legal">
+      © 2026 Curie. All rights reserved.<br>
+      Sent because you signed up at curiebod.com. Offer: 30% off, code CURIE30.<br>
+      <a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

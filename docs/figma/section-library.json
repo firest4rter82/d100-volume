@@ -1,0 +1,1991 @@
+[
+ {
+  "id": "TB-ANN",
+  "part": "top-bar",
+  "name": "Announcement strip",
+  "status": "BUILT",
+  "built_fn": "sections.campaignBar",
+  "sources": [
+   "199:5125/253:1199",
+   "205:7184/253:1202",
+   "172:20605/33:6817"
+  ],
+  "geometry": "600 x 47-89 full-width colour strip; one line of caps 14-18 px, letter-spacing 0.12-0.18em; sits above the logo.",
+  "html_plan": "<tr><td bgcolor=accent align=center style=\"padding:14px 24px;font:600 14px/1.3 caps\">PROMO COPY</td></tr>",
+  "data_needs": "offer line or code",
+  "notes": "Variant: \"INVITE A FRIEND\" referral strip (205:7184).",
+  "background": ""
+ },
+ {
+  "id": "TB-STARS",
+  "part": "top-bar",
+  "name": "Rating strip",
+  "status": "BUILT",
+  "built_fn": "sections-z.topStars",
+  "sources": [
+   "199:5563/253:1205",
+   "199:5965/33:9320",
+   "199:6010/33:9319",
+   "199:5915/253:1209"
+  ],
+  "geometry": "600 x 104 band; 5 stars 27 px each (40 px pitch) + \"4.8 from 17,000+ reviews\" 15-16 px; centred.",
+  "html_plan": "One table row: inline stars (text glyph or 5 small PNG/SVG stars in the accent colour) + caption.",
+  "data_needs": "review count + average rating (scrape). Hide when either is missing.",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "TB-NAV",
+  "part": "top-bar",
+  "name": "Link row under logo",
+  "status": "BUILT",
+  "built_fn": "sections-z.topNav",
+  "sources": [
+   "242:1093/33:9318",
+   "249:2446/33:16639"
+  ],
+  "geometry": "600 x 52-65; 3-6 caps links 12-20 px spread evenly (x 0/159/318/477), optional thin rule under.",
+  "html_plan": "Table with N equal cells, each a text link; collapses to 2 rows at 390 px.",
+  "data_needs": "collection names + URLs (scrape nav)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "TB-TIMER",
+  "part": "top-bar",
+  "name": "Countdown boxes",
+  "status": "BUILT",
+  "built_fn": "sections-z.topTimer",
+  "sources": [
+   "172:20790/253:1007",
+   "203:6541/33:16641",
+   "203:6889/33:16642",
+   "251:4615/253:1207"
+  ],
+  "geometry": "3 boxes 174 x 147 (digits ~120 px, label 14 px under), 20 px gaps; either a full-width band at the very top or one box pinned top-right of the hero (x 404, y 28).",
+  "html_plan": "Static: render \"48 : 00 : 00\" style boxes as table cells (no live timer in email). Optional hosted GIF timer later.",
+  "data_needs": "end date / hours left of the offer (campaign calendar)",
+  "notes": "Only for urgency/flash sends.",
+  "background": ""
+ },
+ {
+  "id": "TB-STRIPE",
+  "part": "top-bar",
+  "name": "Three-colour stripe",
+  "status": "BUILT",
+  "built_fn": "sections-y.stripeDivider",
+  "sources": [
+   "172:20511/253:1002"
+  ],
+  "geometry": "600 x 21; three 200 px colour bars.",
+  "html_plan": "One row, three cells with bgcolor.",
+  "data_needs": "palette",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-A",
+  "part": "hero",
+  "name": "Photo-sampled band hero (W1 model)",
+  "status": "BUILT",
+  "built_fn": "sections.heroBandPhoto",
+  "sources": [
+   "(Graza/Curie refs)"
+  ],
+  "geometry": "Copy on a band sampled from the photo, photo below blending into the band.",
+  "html_plan": "existing",
+  "data_needs": "hero photo",
+  "notes": "the owner: the model for blending packshots.",
+  "background": ""
+ },
+ {
+  "id": "H-OVER",
+  "part": "hero",
+  "name": "Full-bleed photo, copy over a fade",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroOverlay",
+  "sources": [
+   "88:1221/253:1000",
+   "172:20625/253:1004",
+   "198:1430/253:1044",
+   "198:4788/33:11196",
+   "200:6467/253:1223",
+   "199:5125/253:1199",
+   "203:7124/33:16643",
+   "249:2569/253:1225",
+   "251:4530/255:286"
+  ],
+  "geometry": "Photo 600 x 756-1274 (most 776-990); gradient 600 x 552-562 from the top for legibility; logo 152 x 48 at y 27; headline block 280-470 px from top; CTA 401-415 x 67-82 centred at y 570-690.",
+  "html_plan": "Background-image cell with VML fallback; copy in a centred inner table; gradient as a PNG overlay or a solid fallback band.",
+  "data_needs": "lifestyle photo with calm area (top or bottom third)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-BIGOFFER",
+  "part": "hero",
+  "name": "Stacked offer headline, huge middle line",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroBigOffer",
+  "sources": [
+   "88:1221/253:1000",
+   "172:20960/253:1006",
+   "231:1201/253:1210",
+   "199:5125/253:1199"
+  ],
+  "geometry": "Three lines: small line 50 px (\"Sale Is Here\"), huge line 96-147 px (\"20% OFF\"), small line 50 px; line-height ~1.0; optional soft text shadow on photo grounds (0 4 20 rgba(0,0,0,.6)).",
+  "html_plan": "Three stacked <div>s in the hero copy cell; the huge line uses the display font; on mobile scale the huge line to ~22vw max 96 px.",
+  "data_needs": "offer amount",
+  "notes": "Variant H-CONTINUE (231:1201): headline continues BELOW the photo in the accent colour.",
+  "background": ""
+ },
+ {
+  "id": "H-PANEL",
+  "part": "hero",
+  "name": "Rounded dark panel headline over photo",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroPanel",
+  "sources": [
+   "172:20960/253:1006",
+   "255:289"
+  ],
+  "geometry": "Panel 497 x 275 r 16-24, 3-line headline with accent middle line, code chip 114 x 45, button.",
+  "html_plan": "existing",
+  "data_needs": "photo + offer",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-TAPE",
+  "part": "hero",
+  "name": "Diagonal tape strips across the photo",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroTape",
+  "sources": [
+   "172:20960/253:1006",
+   "172:21139/253:1017"
+  ],
+  "geometry": "Two strips 1300-1400 x 214-282 rotated ~-8 and +6 deg, repeating \"Black Friday · Black Friday\" 115-147 px text, crossing the photo bottom.",
+  "html_plan": "Pre-rendered PNG strip (generated per brand colour) laid over the photo bottom with negative margin; text baked in an image is allowed here because it is decorative and repeated.",
+  "data_needs": "occasion word",
+  "notes": "Needs a hero mode for the existing tape asset.",
+  "background": "tape strip PNG per brand"
+ },
+ {
+  "id": "H-WORD",
+  "part": "hero",
+  "name": "One giant word / numerals",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroBigWord",
+  "sources": [
+   "249:1617/253:1224",
+   "242:1093/33:9318"
+  ],
+  "geometry": "Word or year 169-261 px, sub 40 px, button 239 x 47.",
+  "html_plan": "existing",
+  "data_needs": "occasion word",
+  "notes": "Variant: metallic gradient numerals \"2025\" (Bronze Snake) via gradient image text.",
+  "background": ""
+ },
+ {
+  "id": "H-REPEAT",
+  "part": "hero",
+  "name": "Repeated-word stack beside a huge %",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroRepeat",
+  "sources": [
+   "172:21003/253:1013",
+   "200:6514/253:1216"
+  ],
+  "geometry": "600 x 1903 single colour ground; \"EXTRA\" x5 stacked 80 px left; \"10\" 140-161 px + \"%\" 125 px + \"off\" 121 px right; small \"ENJOY AN\" 24 px; star decorations 52 px.",
+  "html_plan": "Two-column table: left a stack of the repeated word (opacity steps 100/70/45/25/12%), right the big offer.",
+  "data_needs": "offer amount",
+  "notes": "",
+  "background": "sparkle/star decorations"
+ },
+ {
+  "id": "H-RAYS",
+  "part": "hero",
+  "name": "Converging line rays + centred product",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroRays",
+  "sources": [
+   "119:2327/253:1015"
+  ],
+  "geometry": "600 x 520 dark ground; ~20 thin lines 329 x 311 fanning from both edges to the centre; \"Black Friday Savings\" 96 px; product centred.",
+  "html_plan": "Rays as a pre-rendered background image (one per brand colour); headline + cut-out on top.",
+  "data_needs": "product cut-out",
+  "notes": "",
+  "background": "rays PNG (generated)"
+ },
+ {
+  "id": "H-STICKER",
+  "part": "hero",
+  "name": "Round sticker badge on the hero",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroSticker",
+  "sources": [
+   "118:2245/253:1014",
+   "200:6328/253:1211"
+  ],
+  "geometry": "Sticker 157 x 157 at x 400, y 234, text \"CYBER MONDAY SALE\" 30 px on a circle; headline 73-147 px.",
+  "html_plan": "Sticker as a small PNG (circle + curved text) or a round <td> with border-radius 50% and straight 2-line text.",
+  "data_needs": "occasion name",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-EDIT",
+  "part": "hero",
+  "name": "Editorial left/centred serif title",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroEditorial",
+  "sources": [
+   "172:20605/33:6817",
+   "199:5526/33:12013",
+   "205:7283/253:1039",
+   "203:7164/33:16640"
+  ],
+  "geometry": "Kicker 22-26 px, title 52-70 px, sub 47 px, text x 24 (left) or centred; image below 600 x 583 or grid.",
+  "html_plan": "existing",
+  "data_needs": "title + photo",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-SCRIPT",
+  "part": "hero",
+  "name": "Script word + caps word headline",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroScript",
+  "sources": [
+   "249:2591/33:16638",
+   "205:7283/253:1039",
+   "238:1342/33:9321"
+  ],
+  "geometry": "Spaced caps 30 px (\"IT'S YA\") above a huge handwritten/script word 137 px (\"Birthday\"); or script \"the new\" 30 px over serif \"Anaya Top\" 56 px; doodle accent.",
+  "html_plan": "Script word as live text in a web font with a fallback stack; if the brand has no script face, render the word as an image (allowed: one word).",
+  "data_needs": "theme word",
+  "notes": "Fits birthday, holiday, launch.",
+  "background": ""
+ },
+ {
+  "id": "H-GRADIENT",
+  "part": "hero",
+  "name": "Soft mesh-gradient band headline",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroGradient",
+  "sources": [
+   "248:1497/253:1219",
+   "249:2619/255:280"
+  ],
+  "geometry": "Band 600 x 549; two-colour mesh gradient; caps headline 17/50 px, the key line with a 3 px offset accent shadow; bar button 465 x 49; full photo below.",
+  "html_plan": "Gradient as a generated background image (brand colours), solid fallback bgcolor; copy centred.",
+  "data_needs": "two brand colours",
+  "notes": "",
+  "background": "mesh gradient PNG (generated)"
+ },
+ {
+  "id": "H-MOSAIC",
+  "part": "hero",
+  "name": "Photo grid hero",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroMosaic",
+  "sources": [
+   "199:5526/33:12013",
+   "253:1197"
+  ],
+  "geometry": "3 x 2 tiles 174 x 187, 10 px gaps, x 29/213/396.",
+  "html_plan": "existing",
+  "data_needs": "6 photos (UGC or lifestyle)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-MASONRY",
+  "part": "hero",
+  "name": "Staggered masonry grid with dot separators",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroMasonry",
+  "sources": [
+   "199:5291/253:1197"
+  ],
+  "geometry": "3 columns 147 wide at x 64/228/393, heights 254/221/254 then 187/221/84, gaps 14-34; small dot clusters 18 x 4 between; title 12-14 px caps above.",
+  "html_plan": "Three column cells each with stacked images of different heights; dots as tiny inline images.",
+  "data_needs": "6-8 photos",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-STRIP",
+  "part": "hero",
+  "name": "Tilted photo strip",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroStrip",
+  "sources": [
+   "199:6055/253:1208"
+  ],
+  "geometry": "4 photos 245 x 288 overlapping, stepped 27 px down each, bleeding off both edges.",
+  "html_plan": "existing",
+  "data_needs": "4 UGC photos",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-SPLIT",
+  "part": "hero",
+  "name": "Copy band beside photo",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroSplit",
+  "sources": [
+   "253:1217"
+  ],
+  "geometry": "existing",
+  "html_plan": "existing",
+  "data_needs": "photo",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-ARCH",
+  "part": "hero",
+  "name": "Arch-topped photo",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroArch",
+  "sources": [
+   "119:4254/253:1020"
+  ],
+  "geometry": "Photo 599 x 783 with a huge top radius; HEADING 56/31 px overlaid at the bottom.",
+  "html_plan": "existing",
+  "data_needs": "photo",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-CARD",
+  "part": "hero",
+  "name": "Paper card lifting over the photo",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroCard",
+  "sources": [
+   "121:4530/253:1022"
+  ],
+  "geometry": "Photo 745 x 975 (cropped), card overlapping the photo bottom.",
+  "html_plan": "existing",
+  "data_needs": "photo",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-POLA",
+  "part": "hero",
+  "name": "Taped polaroid",
+  "status": "BUILT",
+  "built_fn": "sections-y.heroPolaroid",
+  "sources": [
+   "199:6241/253:1204"
+  ],
+  "geometry": "Photo 321 x 395 in a 396 x 462 frame on a paper ground.",
+  "html_plan": "existing",
+  "data_needs": "photo",
+  "notes": "",
+  "background": "paper texture"
+ },
+ {
+  "id": "H-FLY",
+  "part": "hero",
+  "name": "Flying cut-outs around the product (launch / new drop)",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroFly",
+  "sources": [
+   "198:1430/253:1044",
+   "199:5265/253:1201"
+  ],
+  "geometry": "Hero 600 x 1399; two-tone headline 39-45 px caps (\"NEW DROP\" / \"BIG TOP POPCORN\"); wide button 486 x 67; big tilted pack bleeding off the right edge; 4-6 small cut-out pieces 150-440 px scattered, some bleeding off edges; was/now price pill.",
+  "html_plan": "One composed image (product cut-out + scattered pieces on the brand ground) generated per send, headline and button as live HTML above it. Do not place live text over the composite.",
+  "data_needs": "product cut-out(s) + brand colour",
+  "notes": "the owner wants AI versions of this (MaryJane new drop, Big Top Popcorn).",
+  "background": "AI composite: scattered product pieces on brand ground"
+ },
+ {
+  "id": "H-CIRCLES",
+  "part": "hero",
+  "name": "Round photos bleeding off an edge",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroCircles",
+  "sources": [
+   "212:8449/253:1214",
+   "198:3899/253:1042",
+   "198:1469/253:1040"
+  ],
+  "geometry": "Centre circle 330, side circles 261 at x -53 and 411, top at y -49 to -83 (bleed off the top), or bottom-bleed variant; headline 90 px under, copy 43 px, button 308 x 66.",
+  "html_plan": "Composite image of three circles cropped at the edge (rendered once per send from product/lifestyle photos), copy below as live HTML.",
+  "data_needs": "3 photos (food/plates/products)",
+  "notes": "",
+  "background": "optional pattern ground"
+ },
+ {
+  "id": "H-LETTER",
+  "part": "hero",
+  "name": "Mock email card hero",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroLetter",
+  "sources": [
+   "206:7810/253:1203"
+  ],
+  "geometry": "Soft gradient ground, white card with \"To:\" / \"Subject: Your 20% OFF ends tonight\" lines 19-23 px, envelope badge; \"From X to Y\" headline with accent word.",
+  "html_plan": "Reuse letterEmail card markup in hero position.",
+  "data_needs": "offer + subject line",
+  "notes": "Needs a hero mode.",
+  "background": ""
+ },
+ {
+  "id": "H-COUNTDOWN",
+  "part": "hero",
+  "name": "Countdown-led hero",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroCountdown",
+  "sources": [
+   "251:4615/253:1207",
+   "172:20790/253:1007"
+  ],
+  "geometry": "Three digit boxes 174 x 147 across the top, then a white card hero over a colour band (534 x 671).",
+  "html_plan": "TB-TIMER + a card hero.",
+  "data_needs": "hours left",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-RING",
+  "part": "hero",
+  "name": "Ring / stadium outline around the offer",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroRing",
+  "sources": [
+   "250:3824/255:285",
+   "251:4111/255:283"
+  ],
+  "geometry": "Thin circle 486 px (or stadium pill 520 x 156) outline around \"50% OFF\" 100-261 px; ribbon/label bar 433 x 77 across; faint grid lines on brand ground; hand-drawn underline.",
+  "html_plan": "Ring as a generated transparent PNG over a bgcolor cell; offer text live HTML centred on top using a fixed-height cell.",
+  "data_needs": "offer amount",
+  "notes": "",
+  "background": "ring PNG / grid-line ground"
+ },
+ {
+  "id": "H-TEAR",
+  "part": "hero",
+  "name": "Torn-paper reveal",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroTear",
+  "sources": [
+   "251:4192/255:281"
+  ],
+  "geometry": "Dark paper texture; a torn strip exposes a gradient with huge \"50% OFF\"; code box and button under.",
+  "html_plan": "Composite image (torn edges + gradient + offer number); code + button live HTML.",
+  "data_needs": "offer amount",
+  "notes": "",
+  "background": "torn paper + gradient (generated)"
+ },
+ {
+  "id": "H-TIERS",
+  "part": "hero",
+  "name": "Offer tiers inside the hero",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroTiers",
+  "sources": [
+   "231:1099/253:1212",
+   "203:6889/33:16642",
+   "250:4045/255:282"
+  ],
+  "geometry": "2-3 columns separated by 1 px vertical rules: label 15-24 px (\"Orders $50+\"), huge % 153 px, small line; tier cards 108 x 26 tab labels; dashed code chip; button.",
+  "html_plan": "Table with 2-3 cells and border-left rules; numbers live text.",
+  "data_needs": "tiered offer (spend thresholds)",
+  "notes": "Also covers Rare Beauty free-gift tiers (other page) for \"free gift with $X\" offers.",
+  "background": ""
+ },
+ {
+  "id": "H-PODIUM",
+  "part": "hero",
+  "name": "Product on a podium / shelf with splashes",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroPodium",
+  "sources": [
+   "198:4788/33:11196",
+   "203:7124/33:16643",
+   "238:1342/33:9321"
+  ],
+  "geometry": "Product cut-out on a coloured podium or shelf, fruit/liquid splash decorations at the edges, headline under with one ALL CAPS key word, code line.",
+  "html_plan": "AI-composited scene image (product cut-out placed on a generated podium); copy live below.",
+  "data_needs": "product cut-out",
+  "notes": "",
+  "background": "AI podium/shelf scene + splashes"
+ },
+ {
+  "id": "H-FRAME",
+  "part": "hero",
+  "name": "Whole email in a card over a blurred photo",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroFrame",
+  "sources": [
+   "198:1469/253:1040"
+  ],
+  "geometry": "Full-bleed photo 599 x 1399 blurred behind; white rounded card 555 wide containing the whole email body; small ornament divider.",
+  "html_plan": "Outer table with background image; inner 555-wide table with white bgcolor and radius; mobile: card goes full width.",
+  "data_needs": "one lifestyle photo",
+  "notes": "",
+  "background": "blurred photo backdrop"
+ },
+ {
+  "id": "H-WAVE",
+  "part": "hero",
+  "name": "Photo with a wave edge into a colour band",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroWave",
+  "sources": [
+   "198:3936/253:1041",
+   "198:3899/253:1042"
+  ],
+  "geometry": "Photo 599 x 658, wave vector 647 x 753 cutting into a dark band holding headline 85 px + copy + button 452 x 78.",
+  "html_plan": "Wave as a transparent PNG strip in the band colour placed at the photo bottom.",
+  "data_needs": "photo",
+  "notes": "",
+  "background": "wave strip PNG"
+ },
+ {
+  "id": "H-VS",
+  "part": "hero",
+  "name": "Them vs Us headline hero",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroVs",
+  "sources": [
+   "123:2083/253:1028",
+   "123:2217/253:1029"
+  ],
+  "geometry": "\"Them: ✕ Cheap Tricks\" 31 px over \"Us: ✓ Real Cacao\" 50 px; or \"BRAND / vs. / The Other Guys\" stacked with a tiny \"VS.\"; pill 321 x 64; photo 653 x 409 with torn bottom.",
+  "html_plan": "Two lines of live text with icon glyphs; photo below.",
+  "data_needs": "brand claim vs category claim (grounded)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "H-SHIP",
+  "part": "hero",
+  "name": "Shipping-deadline hero",
+  "status": "BUILT",
+  "built_fn": "sections-z.heroShip",
+  "sources": [
+   "232:1283/253:1221"
+  ],
+  "geometry": "Headline + dark panel card: gift icon, caps \"LET'S GET TO SHIPPING\", date tile \"THURSDAY / 12TH / STANDARD SHIPPING\" (12TH ~37 px).",
+  "html_plan": "Card table with a calendar-tile cell; thin-bordered framed photo under.",
+  "data_needs": "shipping cut-off date (calendar)",
+  "notes": "Holiday sends only.",
+  "background": ""
+ },
+ {
+  "id": "D-CHECKER",
+  "part": "divider",
+  "name": "Checkerboard strip",
+  "status": "BUILT",
+  "built_fn": "sections-x.checkerDivider",
+  "sources": [
+   "88:1221/253:1000",
+   "123:1757/253:1024",
+   "106:1213/253:1018"
+  ],
+  "geometry": "11 squares 49 x 49 in two staggered rows (98 px tall), 30 px side inset; or full-width.",
+  "html_plan": "existing",
+  "data_needs": "palette",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "D-TORN",
+  "part": "divider",
+  "name": "Torn paper edge",
+  "status": "BUILT",
+  "built_fn": "sections-x.tornDivider",
+  "sources": [
+   "172:21030/253:1016",
+   "199:6055/253:1208"
+  ],
+  "geometry": "Strip 649 x 123-137.",
+  "html_plan": "existing",
+  "data_needs": "palette",
+  "notes": "",
+  "background": "torn edge PNG"
+ },
+ {
+  "id": "D-TAPE",
+  "part": "divider",
+  "name": "Tape strip",
+  "status": "BUILT",
+  "built_fn": "sections-x.tapeDivider",
+  "sources": [
+   "172:21139/253:1017"
+  ],
+  "geometry": "Strip 1300 x 214 rotated.",
+  "html_plan": "existing",
+  "data_needs": "occasion word",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "D-MOUNTAIN",
+  "part": "divider",
+  "name": "Mountain ridge",
+  "status": "BUILT",
+  "built_fn": "sections-y.mountainDivider",
+  "sources": [
+   "214:8680/253:1217"
+  ],
+  "geometry": "Vector 734 x 509 ridge.",
+  "html_plan": "existing",
+  "data_needs": "palette",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "D-SCALLOP",
+  "part": "divider",
+  "name": "Scalloped edge",
+  "status": "BUILT",
+  "built_fn": "sections-y.scallopDivider",
+  "sources": [
+   "227:1087/253:1218"
+  ],
+  "geometry": "Scalloped top/bottom edge of an offer banner.",
+  "html_plan": "existing",
+  "data_needs": "palette",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "D-STRIPE",
+  "part": "divider",
+  "name": "Hatched / colour stripe",
+  "status": "BUILT",
+  "built_fn": "sections-y.stripeDivider",
+  "sources": [
+   "242:1093/33:9318",
+   "172:20511/253:1002"
+  ],
+  "geometry": "21 px bars or diagonal hatch under the logo.",
+  "html_plan": "existing",
+  "data_needs": "palette",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "D-WAVE",
+  "part": "divider",
+  "name": "Wave edge",
+  "status": "BUILT",
+  "built_fn": "sections-z.waveDivider",
+  "sources": [
+   "198:3936/253:1041",
+   "198:3899/253:1042",
+   "253:1041"
+  ],
+  "geometry": "Smooth wave 600 x 40-80 between two colours (used at hero bottom and into footer).",
+  "html_plan": "Transparent PNG per colour pair, or an SVG-to-PNG render in the Worker.",
+  "data_needs": "palette",
+  "notes": "",
+  "background": "wave PNG"
+ },
+ {
+  "id": "D-SKYLINE",
+  "part": "divider",
+  "name": "Illustrated skyline / scene edge",
+  "status": "BUILT",
+  "built_fn": "sections-z.skylineDivider",
+  "sources": [
+   "199:5915/253:1209"
+  ],
+  "geometry": "Line-illustration skyline strip leading into a dark footer.",
+  "html_plan": "Generated illustration strip (AI or vector) in the footer colour.",
+  "data_needs": "city/scene theme",
+  "notes": "",
+  "background": "AI illustration strip"
+ },
+ {
+  "id": "D-RIBBON",
+  "part": "divider",
+  "name": "Ribbon with bow across a seam",
+  "status": "BUILT",
+  "built_fn": "sections-z.ribbonDivider",
+  "sources": [
+   "172:21003/253:1013"
+  ],
+  "geometry": "Ribbon band across the full width with a bow centred, at the hero bottom.",
+  "html_plan": "Generated PNG in brand colour.",
+  "data_needs": "palette",
+  "notes": "",
+  "background": "ribbon+bow PNG"
+ },
+ {
+  "id": "D-DOTS",
+  "part": "divider",
+  "name": "Small dot clusters",
+  "status": "BUILT",
+  "built_fn": "sections-z.dotsDivider",
+  "sources": [
+   "199:5291/253:1197"
+  ],
+  "geometry": "18 x 4 dot clusters at column centres.",
+  "html_plan": "Tiny inline images or bullet glyphs.",
+  "data_needs": "none",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "D-UNDERLINE",
+  "part": "decoration",
+  "name": "Hand-drawn underline / squiggle",
+  "status": "BUILT",
+  "built_fn": "sections.accentLine",
+  "sources": [
+   "249:1541/253:1222",
+   "251:4111/255:283",
+   "242:1093/33:9318"
+  ],
+  "geometry": "Vector 84 x 21 under a key word or header.",
+  "html_plan": "existing",
+  "data_needs": "accent",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "D-PATTERN",
+  "part": "decoration",
+  "name": "Seasonal pattern frame / ground",
+  "status": "BUILT",
+  "built_fn": "sections-z.patternDivider",
+  "sources": [
+   "123:1757/253:1024",
+   "212:8449/253:1214",
+   "172:20441/253:1001",
+   "214:8820/253:1213"
+  ],
+  "geometry": "Stars-and-stripes frame (536 wide inner content), line-illustration holiday pattern ground, heart pattern, small festive icons 68 px.",
+  "html_plan": "Background-image pattern tile per occasion (generated once per brand + occasion) with bgcolor fallback.",
+  "data_needs": "occasion",
+  "notes": "",
+  "background": "pattern tile (AI)"
+ },
+ {
+  "id": "HEAD-INLINE",
+  "part": "header",
+  "name": "Section heading on the next section's ground",
+  "status": "BUILT",
+  "built_fn": "sections-y.inlineHeader",
+  "sources": [
+   "(most frames)"
+  ],
+  "geometry": "Title 29-40 px, optional body 23-38 px under, 20-30 px gap to content.",
+  "html_plan": "existing",
+  "data_needs": "copy",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "HEAD-PILL",
+  "part": "header",
+  "name": "Header as a pill badge",
+  "status": "BUILT",
+  "built_fn": "sections-z.headerPill",
+  "sources": [
+   "198:4435/253:1200"
+  ],
+  "geometry": "Badge 239 x 69 radius full, label 35 px (\"MEN'S\"), centred.",
+  "html_plan": "Single cell with border-radius 999px and bgcolor.",
+  "data_needs": "category name",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "HEAD-RULE",
+  "part": "header",
+  "name": "Header with long rules and outlined numerals",
+  "status": "BUILT",
+  "built_fn": "sections-z.headerRule",
+  "sources": [
+   "119:4254/253:1020"
+  ],
+  "geometry": "\"SKIN —— MINIMALISM\" 43 px with a 251 px rule between words; outlined numerals \"101\" 78 px.",
+  "html_plan": "Table: word | 1 px rule cell | word; numerals with -webkit-text-stroke and a solid fallback.",
+  "data_needs": "copy",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "HEAD-MIX",
+  "part": "header",
+  "name": "Caps + italic mixed heading",
+  "status": "BUILT",
+  "built_fn": "sections-z.headerMix",
+  "sources": [
+   "199:5526/33:12013",
+   "255:286",
+   "33:16642"
+  ],
+  "geometry": "\"THE *Barn Jacket* COLLECTION\": caps sans 14-18 px around an italic serif phrase 30-40 px.",
+  "html_plan": "Inline spans with two font stacks.",
+  "data_needs": "copy",
+  "notes": "Typographic token, usable in any header.",
+  "background": ""
+ },
+ {
+  "id": "P-ALT",
+  "part": "products",
+  "name": "Alternating photo | copy rows",
+  "status": "BUILT",
+  "built_fn": "sections.productAlt",
+  "sources": [
+   "88:1221/253:1000",
+   "172:20552/253:1005"
+  ],
+  "geometry": "Photo 282 x 217 bleeding 16 px off the edge, name 30 px, desc 24 px, x 305.",
+  "html_plan": "existing",
+  "data_needs": "products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-OFFSET",
+  "part": "products",
+  "name": "Offset bordered cards",
+  "status": "BUILT",
+  "built_fn": "sections-x.productsOffset",
+  "sources": [
+   "172:20751/253:1003",
+   "199:5291/253:1197",
+   "200:6480/253:1226"
+  ],
+  "geometry": "Card 438 x 271 with 2 px border, image 214 x 205 overlapping the card edge (x 33 or 351), name 57 px block, desc 33, button 257 x 55; alternates; 25-50 px between cards.",
+  "html_plan": "existing",
+  "data_needs": "products",
+  "notes": "Variant \"BEST FOR:\" line (Notice).",
+  "background": ""
+ },
+ {
+  "id": "P-SIZES",
+  "part": "products",
+  "name": "Product cards with size chips",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsSizes",
+  "sources": [
+   "172:20625/253:1004",
+   "200:6341/253:1220",
+   "203:6763/255:284"
+  ],
+  "geometry": "Card 522 x 302, image 225 x 352 overlapping (x 38 / 337 alternating), name 45 px block, \"Sizes:\" 15 px, chips 46 x 31 in rows (XS S M L XL 2XL...), button full card width.",
+  "html_plan": "Chip row as a nested table of bordered cells; unavailable sizes greyed.",
+  "data_needs": "variant size options + stock (scrape)",
+  "notes": "Urgency: \"LIMITED STOCK / Don't say we didn't warn you\".",
+  "background": ""
+ },
+ {
+  "id": "P-RANKED",
+  "part": "products",
+  "name": "Ranked dark cards with medal badges",
+  "status": "BUILT",
+  "built_fn": "sections-y.productsRanked",
+  "sources": [
+   "198:4810/253:1047"
+  ],
+  "geometry": "Container 565 x 351, badge 106 x 102, image 248 x 219 breaking out of the card edge, alternating.",
+  "html_plan": "existing",
+  "data_needs": "products + rank labels",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-PANELS",
+  "part": "products",
+  "name": "Bordered colour panels (image top, name/price strip)",
+  "status": "BUILT",
+  "built_fn": "sections-y.productsPanels",
+  "sources": [
+   "198:1430/253:1044"
+  ],
+  "geometry": "Panel 466 x 306 + strip 466 x 104; images 308 x 375 and 256 x 325 overlapping; full-width button 466 x 67 under each.",
+  "html_plan": "existing",
+  "data_needs": "products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-CHECKER",
+  "part": "products",
+  "name": "Checkerboard photo | text tiles",
+  "status": "BUILT",
+  "built_fn": "sections-y.productsChecker",
+  "sources": [
+   "227:1736/253:1215",
+   "203:6889/33:16642",
+   "106:1213/253:1018"
+  ],
+  "geometry": "Photo 246-300 x 287-300 beside a dark text block 319 x 300 (name 23, copy 53, button 201 x 34); swapped next row.",
+  "html_plan": "existing",
+  "data_needs": "products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-CIRCLES",
+  "part": "products",
+  "name": "Circle photos alternating",
+  "status": "BUILT",
+  "built_fn": "sections-y.productsCircles",
+  "sources": [
+   "198:3899/253:1042"
+  ],
+  "geometry": "Circles 207 x 207 at x 45 / 345, name 29 px, button 275 x 58, on a 600 x 1010 colour band.",
+  "html_plan": "existing",
+  "data_needs": "products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-POLA",
+  "part": "products",
+  "name": "Tilted polaroid product cards",
+  "status": "BUILT",
+  "built_fn": "sections-y.productsPolaroid",
+  "sources": [
+   "199:6241/253:1204"
+  ],
+  "geometry": "existing",
+  "html_plan": "existing",
+  "data_needs": "products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-GRID2",
+  "part": "products",
+  "name": "2 x 2 product grid",
+  "status": "BUILT",
+  "built_fn": "assemble products-2up",
+  "sources": [
+   "199:5178/253:1043",
+   "198:4435/253:1200",
+   "199:5210/253:1198"
+  ],
+  "geometry": "Tiles 249 x 363 at x 37 / 308 (22 px gutter), name 23 px, button 249 x 55, 50 px between rows.",
+  "html_plan": "existing",
+  "data_needs": "4 products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-GRID3",
+  "part": "products",
+  "name": "3 x 3 \"top picks\" mini grid",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsGrid3",
+  "sources": [
+   "172:20790/253:1007",
+   "205:7184/253:1202",
+   "251:4615/253:1207"
+  ],
+  "geometry": "Tiles 156-164 x 179-186 at x 36-38 / 218-226 / 398-417, caps name 12-22 px, small button 153-164 x 43; 3 rows, ~50 px between rows.",
+  "html_plan": "3-column table; stacks to 2 columns at 390 px (last tile centred).",
+  "data_needs": "6-9 products (use only real ones; drop the last row if fewer)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-EDGE3",
+  "part": "products",
+  "name": "Edge-to-edge three-up row (centre narrower)",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsEdge3",
+  "sources": [
+   "249:1541/253:1222"
+  ],
+  "geometry": "Images 195 / 180 / 195 x 300, no outer margin, 15 px gaps; caps names 20 px under; big 600 x 666 portrait between rows.",
+  "html_plan": "Three cells width 32.5% / 30% / 32.5%, images width 100%.",
+  "data_needs": "collection products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-GALLERY",
+  "part": "products",
+  "name": "Big photo + thumbnail column",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsGallery",
+  "sources": [
+   "172:20511/253:1002"
+  ],
+  "geometry": "Card 558 x 864: main photo 314 x 733 + column of 3 thumbs 160 x 182; title 25 px; alternates side; full bar button 556 x 58.",
+  "html_plan": "Two-cell table; thumbs stacked in the narrow cell.",
+  "data_needs": "1 product with 4 gallery images",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-COLLECTION",
+  "part": "products",
+  "name": "Editorial collection blocks (J.Crew)",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsCollection",
+  "sources": [
+   "199:5526/33:12013"
+  ],
+  "geometry": "Block per collection: HEAD-MIX title, photo 508 x 655, copy 38 px block, 3 thumbs 165 x 240 (x 45/217/389), button 509 x 55; repeated x3, ~70 px apart.",
+  "html_plan": "Stacked rows; thumbs as a 3-cell table.",
+  "data_needs": "collections with a hero photo + 3 products each",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-BANDS",
+  "part": "products",
+  "name": "Full-width collection bands",
+  "status": "BUILT",
+  "built_fn": "sections-x.collectionBands",
+  "sources": [
+   "172:21139/253:1017",
+   "172:20960/253:1006",
+   "172:21030/253:1016"
+  ],
+  "geometry": "Bands 600 x 295-296 photo with caps name 37 px + button 282 x 55; 4 bands stacked flush.",
+  "html_plan": "existing",
+  "data_needs": "collections",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-TICKS",
+  "part": "products",
+  "name": "Cut-out with \"+\" feature bullets and price sticker",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsTicks",
+  "sources": [
+   "203:6541/33:16641",
+   "203:6889/33:16642"
+  ],
+  "geometry": "Image 244 x 345 left, name 57 px block at x 337, three \"+ feature\" lines 20 px, small button 164 x 43; round sticker 109 px \"25% Off\" overlapping the photo corner; strike/now price 17/24 px.",
+  "html_plan": "Two-cell row; sticker as a round cell positioned with negative margin (or baked into the photo tile).",
+  "data_needs": "product + 3 features + prices",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-STACK",
+  "part": "products",
+  "name": "Stacked option cards with full-width buttons",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsStack",
+  "sources": [
+   "198:3936/253:1041",
+   "119:3496/253:1019"
+  ],
+  "geometry": "Card 453 x 564 (tinted): image 381 x 242, name 26 px, desc, full-width button 381 x 76; or full-width card 517 x 266 image + name 29 + copy + button 517 x 74.",
+  "html_plan": "One card table per product with radius and bgcolor.",
+  "data_needs": "products / gift options",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-GUIDE",
+  "part": "products",
+  "name": "Gift-guide rows (narrow column + tall image)",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsGuide",
+  "sources": [
+   "214:8820/253:1213"
+  ],
+  "geometry": "Rows 600 x 393: left column 219 wide with thumb 177 x 213, caps name 54 px block, button 179 x 42; right tall image 381 x 393; rows separated by thin rules.",
+  "html_plan": "Two-cell rows; stacks image-first on mobile.",
+  "data_needs": "gift picks per recipient",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-SPLIT",
+  "part": "products",
+  "name": "Two colour panels side by side",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsSplit",
+  "sources": [
+   "212:8449/253:1214"
+  ],
+  "geometry": "Columns 301 x 522 and 299 x 522 in two colours: title 25 px, copy 73 px block, button 192 x 40, image bleeding at the bottom.",
+  "html_plan": "Two-cell table, each with its own bgcolor.",
+  "data_needs": "2 products or recipes",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-BUNDLE",
+  "part": "products",
+  "name": "Bundle contents card + P.S. sticker",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsBundle",
+  "sources": [
+   "199:5265/253:1201"
+  ],
+  "geometry": "Card 351 x 508: product 292 x 332, name, strike $64 -> $59; round sticker 151 px \"P.S. Offer ends July 31st.\" overlapping the top-right; \"2x item\" contents grid.",
+  "html_plan": "Card table; sticker as round cell.",
+  "data_needs": "bundle items + prices + end date",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-SALECARD",
+  "part": "products",
+  "name": "Sale cards: badge, strike price, stars",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsSaleCards",
+  "sources": [
+   "231:1201/253:1210",
+   "231:1099/253:1212"
+  ],
+  "geometry": "Cards 250 x 355 in 2 columns (x 43 / 306): image 219 x 210, round \"-40%\" badge 66 x 69 on the corner, stars 120 x 18, name 17 px, \"€265.00 €159.00\" strike/now 17 px; button 287 x 42 under the grid.",
+  "html_plan": "2-column table; badge as round cell over image corner.",
+  "data_needs": "products with compare-at price + rating",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-OR",
+  "part": "products",
+  "name": "Two offers split by an OR badge",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsOr",
+  "sources": [
+   "119:2327/253:1015"
+  ],
+  "geometry": "Copy block 113 px, round badge 61 px \"OR\" centred, second offer line 45 px.",
+  "html_plan": "Centred rows; badge as round cell.",
+  "data_needs": "two offers",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-CORNER",
+  "part": "products",
+  "name": "2 x 2 grid with a shared-corner % badge",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsCorner",
+  "sources": [
+   "119:2327/253:1015"
+  ],
+  "geometry": "Images 249 x 363 at x 37 / 323; round badge 111 px \"50% OFF\" at the shared corner (x 244); names 23 px; repeated rows.",
+  "html_plan": "Badge row inserted between cells with negative margins; mobile: badge above each pair.",
+  "data_needs": "products + discount",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "P-SPOT",
+  "part": "products",
+  "name": "Single big product spotlight",
+  "status": "BUILT",
+  "built_fn": "sections.spotlight",
+  "sources": [
+   "172:21139/253:1017",
+   "119:4254/253:1020",
+   "122:1186/33:15458",
+   "203:7124/33:16643"
+  ],
+  "geometry": "Image 434-445 x 392-494 centred, name 30 px, copy, button 318 x 65.",
+  "html_plan": "existing",
+  "data_needs": "product",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-STORY",
+  "part": "reviews",
+  "name": "Long story cards",
+  "status": "BUILT",
+  "built_fn": "sections-x.reviewsStory",
+  "sources": [
+   "251:4615/253:1207"
+  ],
+  "geometry": "Card 476 x 658 with a 425 x 55 product-name tab, stars 144 x 27, long quote, \"Verified Customer\" with check 23 px; button 401 x 82 after each.",
+  "html_plan": "existing",
+  "data_needs": "long reviews",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-POST",
+  "part": "reviews",
+  "name": "Social-post style review",
+  "status": "BUILT",
+  "built_fn": "sections-x.reviewPost",
+  "sources": [
+   "123:2083/253:1028",
+   "232:1283/253:1221"
+  ],
+  "geometry": "Card 528 x 349, buyer line 30 px, quote, logo row.",
+  "html_plan": "existing",
+  "data_needs": "review",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-COLLAGE",
+  "part": "reviews",
+  "name": "Torn-paper photo collage + review card",
+  "status": "BUILT",
+  "built_fn": "sections-y.reviewsCollage",
+  "sources": [
+   "199:6055/253:1208"
+  ],
+  "geometry": "Photos 378 x 458 and 306 x 372 overlapping; paper card 552 x 505 with avatar circle 81, stars 153 x 25, name 31, Verified 26.",
+  "html_plan": "existing",
+  "data_needs": "UGC photos + reviews",
+  "notes": "",
+  "background": "old paper texture"
+ },
+ {
+  "id": "R-STARS",
+  "part": "reviews",
+  "name": "Cut-out + big stars + quote, hairline between",
+  "status": "BUILT",
+  "built_fn": "sections-y.reviewsStars",
+  "sources": [
+   "199:6010/33:9319"
+  ],
+  "geometry": "Product 175 x 341 at x 222... stars 185 x 27, quote, 383 px hairline between, 3 rows.",
+  "html_plan": "existing",
+  "data_needs": "reviews",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-QROWS",
+  "part": "reviews",
+  "name": "Half photo + quote alternating",
+  "status": "BUILT",
+  "built_fn": "sections-y.reviewsQuoteRows",
+  "sources": [
+   "172:20552/253:1005"
+  ],
+  "geometry": "Photo 398 x 451 bleeding (x 19 / 168), quote, buyer row 254 x 21; 3 rows 44 px apart.",
+  "html_plan": "existing",
+  "data_needs": "reviews with photos",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-DEF",
+  "part": "reviews",
+  "name": "Dictionary definition card",
+  "status": "BUILT",
+  "built_fn": "sections-z.reviewsDefinition",
+  "sources": [
+   "199:5563/253:1205"
+  ],
+  "geometry": "White card 532 x 225 on red: word 61 px \"Protean Protein (n.)\", pronunciation 30 px italic, definition 55 px block.",
+  "html_plan": "One card table; copy written by DeepSeek as a definition of the brand's key idea.",
+  "data_needs": "one coined term",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-DARKQUOTE",
+  "part": "reviews",
+  "name": "Photo + dark quote card rows",
+  "status": "BUILT",
+  "built_fn": "sections-z.reviewsDarkQuote",
+  "sources": [
+   "199:5915/253:1209"
+  ],
+  "geometry": "Dark card 299 x 346 beside image 241 x 346, stars 105 x 15, quote 141 px block, name 23; 3 rows.",
+  "html_plan": "Two-cell row, dark bgcolor cell.",
+  "data_needs": "reviews + product photos",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-FEATURE",
+  "part": "reviews",
+  "name": "Colour panel with tall product + long quote",
+  "status": "BUILT",
+  "built_fn": "sections.reviewsFeatured",
+  "sources": [
+   "199:5965/33:9320"
+  ],
+  "geometry": "Panel 600 x 756: product 317 x 617 right, title 63 px, 272 px rule, stars, quote block.",
+  "html_plan": "existing",
+  "data_needs": "one strong review",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-PILLS",
+  "part": "reviews",
+  "name": "Product with floating benefit pills + review count",
+  "status": "BUILT",
+  "built_fn": "sections-z.reviewsPills",
+  "sources": [
+   "206:7810/253:1203"
+  ],
+  "geometry": "Product 315 x 339 / 504 x 351; pills 340-460 x 58-66 overlapping the photo; badge \"503+ verified reviews\"; button 309 x 60.",
+  "html_plan": "Photo cell then pill rows with negative top margin (stacked on mobile).",
+  "data_needs": "product + 3 benefits + review count",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "R-UGCTAG",
+  "part": "reviews",
+  "name": "\"Tag us #hashtag\" UGC band",
+  "status": "BUILT",
+  "built_fn": "sections-z.reviewsUgcTag",
+  "sources": [
+   "249:2569/253:1225",
+   "255:3717 (other page)"
+  ],
+  "geometry": "Dark band 600 x 332 with copy 170 px block and hashtag; optional 4-photo strip.",
+  "html_plan": "Band row + optional 4-cell photo row.",
+  "data_needs": "hashtag / instagram handle (scrape)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-CODE",
+  "part": "offer",
+  "name": "Code reminder / coupon ticket",
+  "status": "BUILT",
+  "built_fn": "sections.codeReminder / sections-y.closingTicket",
+  "sources": [
+   "(many)"
+  ],
+  "geometry": "Code chip 114 x 45 or dashed ticket.",
+  "html_plan": "existing",
+  "data_needs": "code",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-TIERCODES",
+  "part": "offer",
+  "name": "Tiered coupon tickets with scissors",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerTierCodes",
+  "sources": [
+   "172:21139/253:1017"
+  ],
+  "geometry": "Tickets 493 x 160 dashed border, scissors icon 47 x 25 at the left, \"20% off on orders over $100\" 29 px + \"with code: CODE20\"; 2-3 tiers 28 px apart.",
+  "html_plan": "One dashed-border table per tier.",
+  "data_needs": "tiered codes",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-REFER",
+  "part": "offer",
+  "name": "Refer-a-friend band",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerRefer",
+  "sources": [
+   "172:20790/253:1007",
+   "205:7184/253:1202",
+   "253:1207"
+  ],
+  "geometry": "Colour band 600 x 313 with inner card 540 x 253: \"REFER A FRIEND\" 39 px, \"Earn $20 when you refer a friend\" 22 px, button 283 x 57.",
+  "html_plan": "Band + card table.",
+  "data_needs": "referral offer (only if the brand has a programme; else skip)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-STAT",
+  "part": "offer",
+  "name": "Stat callout box",
+  "status": "BUILT",
+  "built_fn": "sections.calloutInfographic",
+  "sources": [
+   "205:7184/253:1202"
+  ],
+  "geometry": "Box 469 x 208: graph icon 257 x 249, big \"147%\" 40+ px, caption.",
+  "html_plan": "existing",
+  "data_needs": "one real stat (scrape)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-BEFOREAFTER",
+  "part": "offer",
+  "name": "Before / after split",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerBeforeAfter",
+  "sources": [
+   "205:7184/253:1202"
+  ],
+  "geometry": "Image 452 x 433 split; labels \"AFTER\" / \"BEFORE\" in pills 170 x 69 at the top corners.",
+  "html_plan": "One photo (real before/after from the brand only) + label row.",
+  "data_needs": "real before/after image",
+  "notes": "Never AI-generate before/after.",
+  "background": ""
+ },
+ {
+  "id": "O-BENEFITROWS",
+  "part": "offer",
+  "name": "Circle photo + outlined pill benefit rows",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerBenefitRows",
+  "sources": [
+   "205:7184/253:1202"
+  ],
+  "geometry": "Circle 129 in a 140 outline ring at x 44; outlined pill 398 x 114 with copy 37-47 px; 3 rows 20 px apart.",
+  "html_plan": "Two-cell rows; pill as bordered radius cell.",
+  "data_needs": "3 benefits + photos",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-FREEGIFT",
+  "part": "offer",
+  "name": "Free-gift tiers",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerFreeGift",
+  "sources": [
+   "231:1201/253:1210",
+   "31:6285 (other page)"
+  ],
+  "geometry": "Rows: circle photo + caps \"FREE ... with $X order\" + code; soft cards with round % badge.",
+  "html_plan": "Rows of two-cell tables.",
+  "data_needs": "gift-with-purchase tiers",
+  "notes": "Supports the owner's \"free gift\" offer variants.",
+  "background": ""
+ },
+ {
+  "id": "O-SHIPCARD",
+  "part": "offer",
+  "name": "Shipping-deadline card",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerShipCard",
+  "sources": [
+   "232:1283/253:1221"
+  ],
+  "geometry": "See H-SHIP; also usable mid-email.",
+  "html_plan": "Card table.",
+  "data_needs": "cut-off date",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-CATTILES",
+  "part": "offer",
+  "name": "Category tile buttons",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerCategoryTiles",
+  "sources": [
+   "242:1093/33:9318",
+   "238:1342/33:9321"
+  ],
+  "geometry": "3 x 4 outline buttons 167 x 43 at x 29 / 216 / 403, 21 px row gaps; or 2 x 3 gradient tiles with an arrow circle.",
+  "html_plan": "Table of bordered link cells.",
+  "data_needs": "collection names + URLs",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-PERKS",
+  "part": "offer",
+  "name": "Icon perks / trust row",
+  "status": "BUILT",
+  "built_fn": "sections-y.trustBadges / trustLined / trustMarquee",
+  "sources": [
+   "(many)"
+  ],
+  "geometry": "existing",
+  "html_plan": "existing",
+  "data_needs": "brand perks",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "O-PRESS",
+  "part": "offer",
+  "name": "\"As seen in\" press logo row",
+  "status": "BUILT",
+  "built_fn": "sections-z.offerPress",
+  "sources": [
+   "253:1023",
+   "253:1203",
+   "255:6283 (other page)"
+  ],
+  "geometry": "Row of 4-6 greyscale press logos ~40 px tall, small caps label above.",
+  "html_plan": "Logos as images with a single-colour filter applied at render; drop the row if fewer than 3 real logos.",
+  "data_needs": "press mentions with logos (scrape)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-MYTH",
+  "part": "education",
+  "name": "Myth / fact cards",
+  "status": "BUILT",
+  "built_fn": "sections-x.mythFact",
+  "sources": [
+   "119:4177/253:1023"
+  ],
+  "geometry": "Header 508 x 89 + body 508 x 267, reality/fact lines split by a 482 px rule.",
+  "html_plan": "existing",
+  "data_needs": "myths",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-TIPS",
+  "part": "education",
+  "name": "Numbered tips with thumbnails",
+  "status": "BUILT",
+  "built_fn": "sections-x.tipsList",
+  "sources": [
+   "121:4530/253:1022"
+  ],
+  "geometry": "existing",
+  "html_plan": "existing",
+  "data_needs": "tips",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-PILLS",
+  "part": "education",
+  "name": "Two tall pill columns of steps",
+  "status": "BUILT",
+  "built_fn": "sections-x.pillColumns",
+  "sources": [
+   "119:4352/253:1021"
+  ],
+  "geometry": "Pills 272 x 661-804, circle images 212 on top, numbered steps 27 px dots.",
+  "html_plan": "existing",
+  "data_needs": "routine steps",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-TABS",
+  "part": "education",
+  "name": "Step tab bar above product rows",
+  "status": "BUILT",
+  "built_fn": "sections-y.stepsTabs",
+  "sources": [
+   "199:5125/253:1199"
+  ],
+  "geometry": "Tab 605 x 73, row card 631 x 381, image 164 x 271 bleeding left, button 401 x 82.",
+  "html_plan": "existing",
+  "data_needs": "routine",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-ANNOT",
+  "part": "education",
+  "name": "Annotated product / model",
+  "status": "BUILT",
+  "built_fn": "sections-x.annotatedProduct",
+  "sources": [
+   "199:5210/253:1198",
+   "122:1186/33:15458"
+  ],
+  "geometry": "Image 502 x 730 with feature labels 47 px + lines.",
+  "html_plan": "existing",
+  "data_needs": "features",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-STAGGER",
+  "part": "education",
+  "name": "Staggered 2 x 2 cards, one dark",
+  "status": "BUILT",
+  "built_fn": "sections-z.eduStagger",
+  "sources": [
+   "119:4254/253:1020"
+  ],
+  "geometry": "Cards 198 x 230 at x 118 / 331, second row offset; one card dark; bold key words 107 px block.",
+  "html_plan": "2-column table with top padding offset on the right column.",
+  "data_needs": "4 short facts",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-CHECKS",
+  "part": "education",
+  "name": "Product + check list",
+  "status": "BUILT",
+  "built_fn": "sections-z.eduChecks",
+  "sources": [
+   "123:1757/253:1024"
+  ],
+  "geometry": "Image 218 x 316 + 3 checkmark lines 32 x 27 icons, features 20 px.",
+  "html_plan": "Two-cell row.",
+  "data_needs": "3 features",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-STORY",
+  "part": "education",
+  "name": "Customer / brand story blocks",
+  "status": "BUILT",
+  "built_fn": "sections-z.eduStory",
+  "sources": [
+   "123:1697/33:11898"
+  ],
+  "geometry": "Underlined name heading 29 px, intro 104 px block, long paragraph 209 px block, two photos 398 x 355 and 251 x 232 overlapping; repeated; 2 stacked outline buttons 296 x 54.",
+  "html_plan": "Stacked rows; overlapping photos as one composed image or a 2-cell row.",
+  "data_needs": "stories + photos",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-ARTICLE",
+  "part": "education",
+  "name": "Blog article body",
+  "status": "BUILT",
+  "built_fn": "sections-z.eduArticle",
+  "sources": [
+   "123:1757/253:1024"
+  ],
+  "geometry": "Title 29 px, 4-5 paragraphs 104-120 px blocks at x 77 (446 wide), a pull line 24 px, button 432 x 64 between parts.",
+  "html_plan": "Plain text rows, max 446 px wide, 1.55 line-height.",
+  "data_needs": "article copy (DeepSeek, grounded)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "E-TIPBAND",
+  "part": "education",
+  "name": "Full-photo tip band",
+  "status": "RETIRED",
+  "built_fn": null,
+  "sources": [
+   "122:1186/33:15458"
+  ],
+  "geometry": "Photo 601 x 556 with \"TIP\" label 29 px and a line 41 px over it, button 306 x 59.",
+  "html_plan": "Background-image cell + live text.",
+  "data_needs": "one tip + photo",
+  "notes": "RETIRED v264 (the owner, Dec 16 2026): tip copy over a product photo; removed from the variety swap, pickers and the renderer",
+  "background": ""
+ },
+ {
+  "id": "E-OPTIONS",
+  "part": "education",
+  "name": "Option rows: photo | white card with accent title",
+  "status": "BUILT",
+  "built_fn": "sections-z.eduOptions",
+  "sources": [
+   "106:1213/253:1018"
+  ],
+  "geometry": "Photo 248 x 300 + card 319 x 300: accent \"For Big Flavor:\" 23 px, copy, button 217 x 67; full-width note card 576 x 167 after.",
+  "html_plan": "Variant of P-CHECKER with a white card.",
+  "data_needs": "options",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "V-TABLE",
+  "part": "comparison",
+  "name": "Comparison table with product photos on top",
+  "status": "BUILT",
+  "built_fn": "sections-x.compareTable",
+  "sources": [
+   "123:2083/253:1028",
+   "123:2217/253:1029"
+  ],
+  "geometry": "Columns 195 x 903 (or 208 x 949), circles 122 on top, row labels 38-45 px, ✓ / ✕ cells.",
+  "html_plan": "existing",
+  "data_needs": "grounded us/them rows",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "V-COLS",
+  "part": "comparison",
+  "name": "Raised brand column vs others",
+  "status": "BUILT",
+  "built_fn": "sections-y.versusColumns",
+  "sources": [
+   "123:3363/253:1031",
+   "123:2924/253:1030",
+   "255:6283 (other page)"
+  ],
+  "geometry": "Brand column 270 x 848 (circle 212) raised above others 229 x 721 (circle 166); check icons 23 px.",
+  "html_plan": "existing",
+  "data_needs": "grounded comparison",
+  "notes": "Brand column now raised with a \"The better choice\" tab (t404u).",
+  "background": ""
+ },
+ {
+  "id": "C-STATEMENT",
+  "part": "closing",
+  "name": "Statement closing",
+  "status": "BUILT",
+  "built_fn": "sections-y.closingStatement",
+  "sources": [
+   "172:20605/33:6817",
+   "123:3363/253:1031"
+  ],
+  "geometry": "Title 47 px, copy 94 px block.",
+  "html_plan": "existing",
+  "data_needs": "copy",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "C-BAND",
+  "part": "closing",
+  "name": "Slanted/colour band closing",
+  "status": "BUILT",
+  "built_fn": "sections-y.closingBand",
+  "sources": [
+   "(many)"
+  ],
+  "geometry": "existing",
+  "html_plan": "existing",
+  "data_needs": "copy",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "C-PICKS",
+  "part": "closing",
+  "name": "P.S. you might also love 2 x 2",
+  "status": "BUILT",
+  "built_fn": "sections-y.closingPicks",
+  "sources": [
+   "203:7164/33:16640"
+  ],
+  "geometry": "Tiles 258 x 286, names 12 px caps.",
+  "html_plan": "existing",
+  "data_needs": "4 products",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "C-TICKET",
+  "part": "closing",
+  "name": "Coupon ticket closing",
+  "status": "BUILT",
+  "built_fn": "sections-y.closingTicket",
+  "sources": [
+   "198:1469/253:1040"
+  ],
+  "geometry": "existing",
+  "html_plan": "existing",
+  "data_needs": "code",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "C-SIGNED",
+  "part": "closing",
+  "name": "Signed closing",
+  "status": "BUILT",
+  "built_fn": "sections-y.closingSigned",
+  "sources": [
+   "253:1209"
+  ],
+  "geometry": "existing",
+  "html_plan": "existing",
+  "data_needs": "signature",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "C-PHOTO",
+  "part": "closing",
+  "name": "Full-bleed closing photo with headline + button",
+  "status": "BUILT",
+  "built_fn": "sections-z.closingPhoto",
+  "sources": [
+   "88:1221/253:1000",
+   "203:7124/33:16643",
+   "123:1697/33:11898",
+   "198:4788/33:11196"
+  ],
+  "geometry": "Photo 600 x 310-1067, title 38-40 px, copy, button 296-415 x 54-67; text in the photo's calm area.",
+  "html_plan": "Background-image cell + VML; needs an image-kit backdrop with a calm area.",
+  "data_needs": "calm photo",
+  "notes": "Re-enable once the image kit gives clean backdrops.",
+  "background": "kit backdrop"
+ },
+ {
+  "id": "C-PODIUM",
+  "part": "closing",
+  "name": "Product / box on a podium closing",
+  "status": "BUILT",
+  "built_fn": "sections-z.closingPodium",
+  "sources": [
+   "199:5125/253:1199",
+   "200:6480/253:1226",
+   "253:1003"
+  ],
+  "geometry": "Image 649 x 799 product group or box with splash.",
+  "html_plan": "Single image row (AI composite or real group shot).",
+  "data_needs": "product cut-outs",
+  "notes": "",
+  "background": "AI podium scene"
+ },
+ {
+  "id": "C-EBOOK",
+  "part": "closing",
+  "name": "Lead-magnet card (ebook/guide)",
+  "status": "BUILT",
+  "built_fn": "sections-z.closingEbook",
+  "sources": [
+   "121:4530/253:1022"
+  ],
+  "geometry": "Circle-cut image + italic serif \"Access Your Free Recovery Ebook\" + button.",
+  "html_plan": "Two-cell row.",
+  "data_needs": "a real free resource (skip if none)",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "C-REFER",
+  "part": "closing",
+  "name": "Refer-a-friend closing",
+  "status": "BUILT",
+  "built_fn": "sections-z.closingRefer",
+  "sources": [
+   "172:20790/253:1007"
+  ],
+  "geometry": "See O-REFER.",
+  "html_plan": "See O-REFER.",
+  "data_needs": "referral programme",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "F-WORD",
+  "part": "footer",
+  "name": "Giant wordmark footer",
+  "status": "BUILT",
+  "built_fn": "sections-y.footerWordmark",
+  "sources": [
+   "255:287",
+   "253:1197"
+  ],
+  "geometry": "Dark ground, pill buttons, giant full-width wordmark.",
+  "html_plan": "existing",
+  "data_needs": "logo / brand name",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "F-WATERMARK",
+  "part": "footer",
+  "name": "Faded giant wordmark behind links",
+  "status": "BUILT",
+  "built_fn": "sections-z.footerWatermark",
+  "sources": [
+   "249:2446/33:16639",
+   "249:2591/33:16638"
+  ],
+  "geometry": "Wordmark ~125 px at 8-12% opacity behind the link list.",
+  "html_plan": "Wordmark as a background image (rendered text PNG) behind the link table.",
+  "data_needs": "brand name",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "F-BOXES",
+  "part": "footer",
+  "name": "2 x 2 / 5 outline pill buttons footer",
+  "status": "BUILT",
+  "built_fn": "sections-y.footerBoxes",
+  "sources": [
+   "255:287",
+   "253:1205",
+   "253:1204"
+  ],
+  "geometry": "Pills ~260 x 48, last one full width.",
+  "html_plan": "existing",
+  "data_needs": "nav links",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "F-LINED",
+  "part": "footer",
+  "name": "Ruled minimal footer",
+  "status": "BUILT",
+  "built_fn": "sections-y.footerLined",
+  "sources": [
+   "248:1497/253:1219"
+  ],
+  "geometry": "Rule 805 x 2 (full width), 3 links 11 px at x 27 / 214 / 430, socials 39-60 px, unsubscribe 11 px.",
+  "html_plan": "existing",
+  "data_needs": "links + socials",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "F-SCRIPT",
+  "part": "footer",
+  "name": "Script signature footer",
+  "status": "BUILT",
+  "built_fn": "sections-z.footerScript",
+  "sources": [
+   "253:1209"
+  ],
+  "geometry": "Script signature, 2 x 2 buttons, socials, logo on dark after a skyline edge.",
+  "html_plan": "Signature as text in a script stack; buttons as F-BOXES.",
+  "data_needs": "founder/brand name",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "F-PRESS",
+  "part": "footer",
+  "name": "Footer with press logos and category pills",
+  "status": "BUILT",
+  "built_fn": "sections-z.footerPress",
+  "sources": [
+   "253:1023"
+  ],
+  "geometry": "Press logo row then \"Shop By Category\" 2 pills.",
+  "html_plan": "O-PRESS + pill row inside the footer.",
+  "data_needs": "press logos",
+  "notes": "",
+  "background": ""
+ },
+ {
+  "id": "M-CARD",
+  "part": "layout-mode",
+  "name": "Body inside a card over a photo/colour ground",
+  "status": "BUILT",
+  "built_fn": "sections-z.cardMode",
+  "sources": [
+   "198:1469/253:1040",
+   "172:20790/253:1007"
+  ],
+  "geometry": "Outer ground (photo or colour), inner 534-555 white card with radius 16-24.",
+  "html_plan": "Outer table bg + inner fixed-width table.",
+  "data_needs": "ground image or colour",
+  "notes": "",
+  "background": "ground image"
+ },
+ {
+  "id": "M-FRAME",
+  "part": "layout-mode",
+  "name": "Thin bordered frame around photo blocks",
+  "status": "BUILT",
+  "built_fn": "sections-z.productsFramed",
+  "sources": [
+   "249:2569/253:1225",
+   "232:1283/253:1221"
+  ],
+  "geometry": "Photos 473 x 499 inside a 1-2 px frame with 12-16 px inset.",
+  "html_plan": "Nested table with border.",
+  "data_needs": "photos",
+  "notes": "",
+  "background": ""
+ }
+]

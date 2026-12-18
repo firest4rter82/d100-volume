@@ -1,0 +1,15 @@
+// NON-production preview of the gift generator. Run locally only:
+//   npx wrangler dev -c wrangler.preview.jsonc --local --port 8799
+// Local D1/KV (miniflare, in .wrangler/state), local Browser Rendering. No routes, no crons, no production IDs.
+{
+  "name": "d100-gifts-preview",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "no_bundle": true,
+  "workers_dev": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "d100-gifts-preview", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "00000000000000000000000000000000" }],
+  "browser": { "binding": "BROWSER" },
+  "vars": { "GIFT_DOMAIN": "preview.local", "APP_HOST": "localhost", "COOKIE_DOMAIN": "", "PREVIEW": "1" }
+}

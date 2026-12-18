@@ -1,0 +1,959 @@
+{
+ "_note": "Read-only snapshot of the live Curie gift from D1 (prospect 46ibmmgjmcky, 2026-11-28 11:00 ET). Public brand data + generated copy only.",
+ "prospect": {
+  "id": "46ibmmgjmcky",
+  "slug": "curie",
+  "brand_name": "Curie",
+  "first_name": "Sarah",
+  "discount_type": "percent",
+  "discount_value": 30,
+  "discount_percent": 30,
+  "discount_code": "CURIE30",
+  "brief": ""
+ },
+ "theme": {
+  "name": "Curie",
+  "url": "https://curiebod.com",
+  "description": "Best Natural Deodorant for people who move. Clean Stick and Spray Deodorant Aluminum Free, Paraben Free, Cruelty Free. Made in the U.S.A. Free US shipping over $40.",
+  "tagline": "Best Natural Deodorant for people who move.",
+  "colors": {
+   "background": "#ffffff",
+   "surface": "#fff9f0",
+   "text": "#000000",
+   "primary": "#55acfa",
+   "on_primary": "#111111",
+   "accent": "#ffdd6e",
+   "on_accent": "#111111",
+   "button_radius": "35px"
+  },
+  "logo": "/a/img_zuvjr43u87r72kkhij",
+  "home": "/a/img_4v9ejjkh2scdkkxz2i",
+  "heroes": {
+   "lifestyle": "/a/img_37uf95u3pypcyk5vsd",
+   "welcome": "/a/img_37uf95u3pypcyk5vsd",
+   "product": "/a/img_wgeeqt28pvqv395z6n",
+   "kitchen": "/a/img_kjtr8z2kbfwh9gcsu9",
+   "social": "/a/img_v2myayqnp2qmnbmkhw",
+   "bundle": "/a/img_evwgpdy8e4p6pm5k2x",
+   "faq": "/a/img_cup4s4n59cb7zwuvmu",
+   "founder": "/a/img_n4tzxw9jtuu9gxg56y"
+  },
+  "policies": {
+   "returns": "Refund policy We love our deodorant we think you will, too. But we understand that not every product works for everyone, and that's okay. If you aren't happy with the your Curie products, let us know and we will offer you a full refund within 30 days of purchase."
+  },
+  "founder": {
+   "name": "Sarah",
+   "title": "Founder",
+   "photo": "/a/img_n4tzxw9jtuu9gxg56y"
+  },
+  "products": [
+   {
+    "title": "Custom Deodorant Set",
+    "handle": "custom-deodorant-set",
+    "price": "0.00",
+    "type": "Deodorant",
+    "description": null,
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/CNWTWV_TRIO_2000x2000_993ae745-9f8b-4444-89ad-55a287082120.jpg?v=1784661590&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/CNWTWV_TRIO_2000x2000_993ae745-9f8b-4444-89ad-55a287082120.jpg?v=1784661590&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/custom-deodorant-set"
+   },
+   {
+    "title": "Clean Deodorant Stick",
+    "handle": "curie-deodorant",
+    "price": "14.00",
+    "type": "Deodorant",
+    "description": "Sweat-tested by athletes, backed by science. Advanced odor fighting technology meets skin-loving ingredients for protection that keeps pace with your active life. You get protection that actually keeps pace with your life, without the stuff your body doesn\u2019t need. Net weight: 2 oz",
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_CherryWoods_DeodorantStick.jpg?v=1784660051&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_CherryWoods_DeodorantStick.jpg?v=1784660051&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_CoconutNectar_DeodorantStick.jpg?v=1784660052&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_OceanAir_DeodorantStick.jpg?v=1784660051&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_OrangeNeroli_DeodorantStick.jpg?v=1784660052&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/curie-deodorant"
+   },
+   {
+    "title": "Hair & Body Mist Discovery Set",
+    "handle": "hair-body-mist-discovery-set",
+    "price": "28.00",
+    "type": null,
+    "description": "You get the first spray. Meet The Tryout, our new Hair & Body Mist Discovery Set: fine-fragrance scent, lightweight feel, made to move with you. Spritz generously on hair and body, then find the one you can\u2019t put down before the full sizes arrive in January. Cloud Nine \u2014 Warm vanilla and soft caramel melt into creamy coconut. Soft, enveloping sweetness with a warm, hazy feel. Sun Drenched \u2014 Creamy coconut and bight yuzu with just a touch of sweet golden vanilla. Bright at first, then all warmth. Morning Bloom \u2014 Bright jasmine, earthy green safe, and a twist of citrus settle into soft musk. Lik",
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/Hair_BodyMistMiniTrio_BOX_2000x2000_3e92e281-ce98-4ea4-8bf5-6da95ed64a78.jpg?v=1793653846&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Hair_BodyMistMiniTrio_BOX_2000x2000_3e92e281-ce98-4ea4-8bf5-6da95ed64a78.jpg?v=1793653846&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie-PDP-Deisgns-CloudNine.jpg?v=1795457640&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie-PDP-Deisgns-SunDrenched.jpg?v=1795457641&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie-PDP-Deisgns-MorningBloom.jpg?v=1795457640&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/hair-body-mist-discovery-set"
+   },
+   {
+    "title": "Pit Kit Starter Pack",
+    "handle": "pit-kit",
+    "price": "46.00",
+    "type": null,
+    "description": "The Pit Kit Starter Pack is your shortcut to switching with confidence. Start with the Armpit Detox Mask to clear out old buildup and reset your underarms, follow with the Clean Deodorant Stick for all-day protection, and finish with the Whole Body Deodorant Spray for full-coverage freshness. Three steps. One kit. Zero excuses.",
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/BESTSELLERS_PITKIT_2000x2000_3f9f3c8c-a2a9-4412-bc18-ebdd3ede03b5.jpg?v=1784669521&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/BESTSELLERS_PITKIT_2000x2000_3f9f3c8c-a2a9-4412-bc18-ebdd3ede03b5.jpg?v=1784669521&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_PitKitStarterPack_PeachSoleil.jpg?v=1784669746&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_PitKitStarterPack_WarmVanilla.jpg?v=1784669775&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_PitKitStarterPack_CoconutNectar.jpg?v=1784669805&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/pit-kit"
+   },
+   {
+    "title": "Whole Body Deodorant",
+    "handle": "whole-body-deodorant-spray",
+    "price": "16.00",
+    "type": "Deodorant",
+    "description": "Hit every hot zone. This science-powered spray delivers all-over odor protection for every inch of your active life, no aluminum, no baking soda, no second guessing. Because a full day of movement deserves full-body backup. Net weight: 3 fl oz",
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_CoconutNectar_WholeBodyDeodorant.jpg?v=1784659519&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_CoconutNectar_WholeBodyDeodorant.jpg?v=1784659519&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/WV_SPRAY_2000x2000_34fb560b-5022-4458-8b74-312a2516b6da.jpg?v=1784658839&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_WholeBodyDeodorant_WhiteTea.jpg?v=1784659556&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_WholeBodyDeodorant_WhiteTea_Dynamic.jpg?v=1784659567&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/whole-body-deodorant-spray"
+   },
+   {
+    "title": "Armpit Detox Mask",
+    "handle": "clay-detox-mask",
+    "price": "16.00",
+    "type": null,
+    "description": "Spa day for your hardest working body part. Over time, residue and odor-causing bacteria build up, quietly working against your freshness routine. The Armpit Detox Mask is your weekly reset \u2014 science-backed purification that clears your pores so your deodorant goes further, lasts longer, and works the way it was meant to. Net weight: 2 oz",
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_ArmpitDetoxMask.jpg?v=1784659451&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_ArmpitDetoxMask.jpg?v=1784659451&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_ArmpitDetoxMask_Dynamic.jpg?v=1784659440&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/CURIE-127.jpg?v=1787325372&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/clay-detox-mask"
+   },
+   {
+    "title": "Body Wash Bar",
+    "handle": "body-wash-bar-new",
+    "price": "3.60",
+    "type": null,
+    "description": "Bar soap, reinvented! Make every shower luxurious with Curie\u2019s super sudsy Body Wash Bar. With a bit of water, it builds up to a lush, frothy lather that washes away the grime of the day and leaves your skin feeling silky soft thanks to ingredients like shea butter, coconut oil, and glycerin. This tropical-inspired bar smells like a breezy seaside walk with notes of creamy coconut milk, crisp eucalyptus, and beachy driftwood. Pieces of coconut shell gently buff away dead skin and other debris for smooth skin, while shea butter and coconut oil restore the moisture barrier for a silky soft finis",
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/CurieCoconutExfoliatingBodyWashBar_9944cd8b-7f80-48d6-b675-136efb992cda.png?v=1793453182&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/CurieCoconutExfoliatingBodyWashBar_9944cd8b-7f80-48d6-b675-136efb992cda.png?v=1793453182&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/3_BWB_CN_CurieCoconutNectarSoapTrio_074b559a-1e0e-4fd2-a860-1e980bef2375.png?v=1793453194&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/6_BWB_CN_CurieCoconutNectarSoapCollection_21aacd9f-3e89-4355-8e51-86421f810cf3.png?v=1793453209&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/12_BWB_CN_CurieExfoliatingSoapBarCollection_72519fb3-853c-4ca2-8170-ca585338ef61.png?v=1793453224&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/body-wash-bar-new"
+   },
+   {
+    "title": "Whipped Body Wash",
+    "handle": "whipped-body-wash-new",
+    "price": "5.60",
+    "type": null,
+    "description": "The best bath product you've ever tried. Made with plant extracts, glycerin and amino acids \u2014 and without harsh sulfates, parabens or triclosan \u2014 this whipped, velvety soap lathers to leave you clean, moisturized and smelling downright delicious. Even better: this multitasker doubles as a super-smooth shaving cream. Net weight: 8 oz",
+    "image": "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_Coconut_Nectar_Body_Wash_Jar.png?v=1793214228&width=1800",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Curie_Coconut_Nectar_Body_Wash_Jar.png?v=1793214228&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/Minimalist_Whipped_Body_Wash_Jar.png?v=1793214228&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/TDAVIS_CURIE_May956copy7_a8108705-deb8-41b7-a98f-73eda2761deb.jpg?v=1764779700&width=1800",
+     "https://cdn.shopify.com/s/files/1/2452/1827/files/TDAVIS_CURIE_May956copy6_ee86170a-5b9a-4894-83e7-816526622af8.jpg?v=1764779700&width=1800"
+    ],
+    "cutout": false,
+    "url": "https://curiebod.com/products/whipped-body-wash-new"
+   }
+  ],
+  "reviews": [
+   {
+    "name": "Kayjay",
+    "rating": 5,
+    "quote": "After years of trying to find a deodorant that actually works to prevent smell and sweat, without causing a rash\u2026 Curie is the only deodorant I have found to work. I highly recommend this product!",
+    "product": null,
+    "source": "site"
+   },
+   {
+    "name": "Shay",
+    "rating": 5,
+    "quote": "As a busy mom with sensitive skin, I can honestly say it doesn\u2019t burn or cause any rash and it is EFFECTIVE. I\u2019m so glad I decided to try this product.",
+    "product": null,
+    "source": "site"
+   },
+   {
+    "name": "Lindsey",
+    "rating": 5,
+    "quote": "I am so impressed (which isn\u2019t always easy to do!) Not only does this deodorant work but the scents I ordered are amazing. Especially the ocean air scent - it\u2019s spectacular!",
+    "product": null,
+    "source": "site"
+   },
+   {
+    "name": "Catherine",
+    "rating": 5,
+    "quote": "I love this deodorant! I\u2019ve tried a few different clean deodorants and feel like I have to apply multiple times a day, and I still end up smelling.",
+    "product": null,
+    "source": "site"
+   },
+   {
+    "name": "Cal",
+    "rating": 5,
+    "quote": "For a long time I thought I was subject to excessive sweating. CURIE IS THE ANSWER. I smell great, I don't have stains, and I feel way more comfortable about myself.",
+    "product": null,
+    "source": "site"
+   }
+  ],
+  "review_stats": null,
+  "press": [],
+  "about_text": "For people who sweat. Clean deodorant that actually keeps up. Built by runners. Loved by people who move. Hi, I\u2019m Sarah. I was a sweaty marathon runner who couldn\u2019t find a clean deodorant that could keep up. So I made one. -Sarah CEO & FOUNDER For people who sweat. Clean deodorant that actually keeps up. Built by runners. Loved by people who move. For people who sweat. Hi, I\u2019m Sarah. I was a sweaty marathon runner who couldn\u2019t find a clean deodorant that could keep up. So I made one. -Sarah CEO & FOUNDER Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 Clean Ingredients \u25c9 Subscribe & save 15% \u25c9 Aluminum-free \u25c9 Zero residue \u25c9 MILE 01 MILE 01 I Couldn\u2019t Find It So I Made It $12K. One chemist. A lot of very long runs. Every aluminum-free deodorant I tried failed me, so I invested $12,000 of my savings, found a team of chemists, and spent a year testing formulas on myself. When it finally worked, I knew something real was here. MILE 02 MILE 02 We Read Every Label So You Don\u2019t Have to Every Curie product meets Credo's Clean Standard\u2122, one of the strictest ingredient standards in beauty. If an ingredient doesn't pass, it doesn't make the cut. MILE 03 MILE 03 Barbara Corcoran Sniffed My Armpits. She approved. I was hiking at Griffith Observatory when my phone rang. \"You have two hours to get to Shark Tank.\" I ran home, used our Whole Body Deodorant instead of showering, and walked into the most nerve-wracking pitch of my life. I landed a deal with Mark Cuban and Barbara Corcoran. Barbara literally sniffed my armpits on national television. She said they smelled great. Then she invested. WATCH THE EPISODE > MILE 04 MILE 04 I Cold-Emailed \u201cthe Nose\u201d Behind Dior. She said yes. After reading about Ann Gottlieb in the Wall Street Journal, I sent her a cold email. Somehow, she said yes. Today she develops every Curie scent with the same care she brought to brands like Dior, Calvin Klein, and Marc Jacobs. MILE 05 MILE 05 From Apartment Floor to 4,300 Doors Today you'll find Curie in Walmart, Equinox, SoulCycle, and thousands of bathrooms, gym bags, and carry-ons across the country. That little idea I tested after marathon training turned into something much bigger than I ever imagined. MILE 06 MILE 06 Same Formula. Bigger Vision. New Chapter. The formulas didn't change because they didn't need to. The outside finally caught up with everything we've been building on the inside. Same products. Bigger vision. This isn't the finish line. It's mile one all over again. &times; Shop the scents that started it all. Bestseller Clean Deodorant Stick Warm Vanilla $14.00 Add To Cart - $14 Bestseller Clean Deodorant Stick Coconut Nectar $14.00 Add To Cart - $14 Clean Deodorant Stick Santal Sage $14.00 Add To Cart - $14 Join in the motion. Enter your email address SIGN UP",
+  "fonts": {
+   "heading": {
+    "source_family": "Exposure[-30]",
+    "family": "Hanken Grotesk",
+    "google": true,
+    "match": "substitute"
+   },
+   "body": {
+    "source_family": "TWK Lausanne 300",
+    "family": "Hanken Grotesk",
+    "google": true,
+    "match": "substitute"
+   },
+   "heading_transform": "none",
+   "heading_weight": "400"
+  },
+  "socials": {
+   "instagram": "https://instagram.com/curiebod",
+   "facebook": "https://www.facebook.com/curiebod",
+   "twitter": "https://mobile.twitter.com/curiebod",
+   "tiktok": "https://www.tiktok.com/@curiebod",
+   "website": "https://curiebod.com"
+  },
+  "nav": [
+   {
+    "label": "Home",
+    "href": "https://curiebod.com/"
+   },
+   {
+    "label": "SHOP ALL",
+    "href": "https://curiebod.com/collections/collection-list"
+   },
+   {
+    "label": "Shop All",
+    "href": "https://curiebod.com/collections/collection-list"
+   },
+   {
+    "label": "Bestsellers",
+    "href": "https://curiebod.com/collections/bestsellers"
+   },
+   {
+    "label": "Build Your Own Bundle",
+    "href": "https://curiebod.com/products/custom-deodorant-set"
+   },
+   {
+    "label": "Last Chance Sale",
+    "href": "https://curiebod.com/collections/last-chance"
+   }
+  ],
+  "promo": null,
+  "favicon": "/a/img_i3y3k96hg5cn66c9xa",
+  "faqs": []
+ },
+ "copy": {
+  "intel": {
+   "icp": "Active women, ages 18-40, who prioritize clean ingredients and need a deodorant that works through workouts, running, and daily movement. They've likely tried other natural deodorants that failed them.",
+   "voice": "Direct, encouraging, and grounded in real athletic experience. Confident, no-nonsense, and solution-focused, like a fellow runner giving you a solid tip.",
+   "founder_angle": "Sarah, a sweaty marathon runner who couldn't find a clean deodorant that kept up, so she invested her savings and spent a year testing formulas to make one that actually works.",
+   "hero_sku": "Clean Deodorant Stick",
+   "objections": [
+    "Natural deodorant doesn't work for me.",
+    "It causes rashes or irritation.",
+    "It won't last through my workout.",
+    "It's too expensive.",
+    "Switching is complicated."
+   ],
+   "brief_angles": [
+    "Framing around the new year: being the best, most athletic self.",
+    "Perfect time for Christmas gifts.",
+    "Preparing yourself for the new year.",
+    "Focus on athleticism, people that move, healthy ingredients."
+   ],
+   "key_dates": [],
+   "holidays_relevant": [
+    "Christmas",
+    "New Year's Eve"
+   ],
+   "offer_recommendation": "percent",
+   "notes_for_copy": "Ground all messaging in Sarah's runner-founder story and the product being 'built by runners.' Use real review quotes as social proof. Emphasize the 30-day money-back guarantee. The offer is 30% off with code CURIE30. December angles should tie into gifting and New Year's resolutions for an active, fresh start."
+  },
+  "popup": [
+   {
+    "kicker": "You've Got",
+    "question": "What's your biggest sweat moment?",
+    "answers": [
+     "My morning run",
+     "The gym crush",
+     "All-day meetings"
+    ]
+   },
+   {
+    "kicker": "Take My",
+    "sub": "Tell us where to send your discount",
+    "field": "Your email address",
+    "cta": "Take My 30% Off"
+   },
+   {
+    "headline": "Finish Signing Up",
+    "sub": "with texts to activate your 30% OFF",
+    "cta": "Activate My 30% Off",
+    "legal": "By tapping Activate, you agree to receive recurring automated marketing texts from Curie at the number provided. Msg & data rates may apply. Reply STOP to cancel, HELP for help. Consent is not a condition of purchase."
+   },
+   {
+    "kicker": "You're In",
+    "headline": "Reply \"Y\"",
+    "sub": "To our text to activate your discount",
+    "sub2": "Then check your email for your 30% OFF code",
+    "cta": "Shop Now"
+   }
+  ],
+  "welcome": [
+   {
+    "headline": "Welcome to Curie",
+    "sub": "Best Natural Deodorant for people who move.",
+    "cta": "Claim my offer",
+    "story": "You've got 30% OFF. Use code CURIE30 for 30% off your first order. For people who sweat."
+   },
+   {
+    "headline": "I Couldn't Find It So I Made It",
+    "sub": "A welcome from Sarah, founder of Curie.",
+    "cta": "Shop now",
+    "story": "A quick note on why this exists.",
+    "quote": "",
+    "body": [
+     "Hi there, and welcome. I'm Sarah, the founder of Curie.",
+     "I was a sweaty marathon runner who couldn't find a clean deodorant that could keep up. So I invested my savings, found a team of chemists, and spent a year testing formulas on myself. When it finally worked, I knew something real was here.",
+     "That's why Curie is built by runners, for people who move. Thank you for joining us. My personal picks are the Clean Deodorant Stick and the Whole Body Deodorant Spray to get you started.",
+     "A quick note on why this exists."
+    ],
+    "founder_name": "Sarah",
+    "founder_title": "Founder"
+   },
+   {
+    "headline": "Why It Actually Keeps Up",
+    "sub": "Built for sweat, not just scent.",
+    "cta": "Shop now",
+    "story": "Most natural deodorants let you down. Here's how Curie is different.",
+    "compare": [
+     {
+      "them": "Other natural deodorants that fail during activity.",
+      "us": "Sweat-tested by athletes, backed by science. Advanced odor fighting technology."
+     },
+     {
+      "them": "Formulas that leave residue or cause irritation.",
+      "us": "Aluminum-free, paraben-free, and zero residue. Made with skin-loving ingredients."
+     },
+     {
+      "them": "Products that don't support a full day of movement.",
+      "us": "Protection that actually keeps pace with your life, for every hot zone."
+     }
+    ],
+    "points": []
+   },
+   {
+    "headline": "Your Shortcut To Switching With Confidence",
+    "sub": "Three steps. One kit. Zero excuses.",
+    "cta": "Shop now",
+    "story": "If you've tried everything and nothing works, this is for you.",
+    "steps": [
+     {
+      "title": "Step 1: Reset",
+      "body": "Start with the Armpit Detox Mask. It's a weekly reset that clears out old buildup so your deodorant works better."
+     },
+     {
+      "title": "Step 2: Protect",
+      "body": "Follow with the Clean Deodorant Stick. It's sweat-tested for all-day protection without aluminum or baking soda."
+     },
+     {
+      "title": "Step 3: Cover All",
+      "body": "Finish with the Whole Body Deodorant Spray. It delivers science-powered, all-over odor protection for every inch."
+     }
+    ]
+   },
+   {
+    "headline": "From Natural Deodorant Skeptics",
+    "sub": "Real stories from people who move.",
+    "cta": "Shop now",
+    "story": "Don't just take my word for it. Here's what people are saying."
+   },
+   {
+    "headline": "Can't Decide? Start With The Pit Kit",
+    "sub": "The bestseller bundle for switching with confidence.",
+    "cta": "Shop bestsellers",
+    "story": "The Pit Kit Starter Pack is your all-in-one solution. It includes the Armpit Detox Mask, Clean Deodorant Stick, and Whole Body Deodorant Spray. More from our community below."
+   },
+   {
+    "headline": "Still Have Questions?",
+    "sub": "Your welcome offer is still here.",
+    "cta": "Redeem now",
+    "story": "A few common things people ask before they try Curie.",
+    "faqs": [
+     {
+      "q": "Will it work for my sensitive skin?",
+      "a": "Curie is aluminum-free, paraben-free, and made with clean ingredients. Many with sensitive skin, like Shay, report no burning or rash."
+     },
+     {
+      "q": "Does it last through a workout?",
+      "a": "Yes. It's sweat-tested by athletes. As Cal shared, it's the answer for staying fresh and confident, even with excessive sweating."
+     },
+     {
+      "q": "What if I don't love it?",
+      "a": "We offer a 30-day money-back guarantee. If you aren't happy, let us know for a full refund."
+     },
+     {
+      "q": "How do I use my welcome offer?",
+      "a": "Use code CURIE30 at checkout for 30% off your first order. No expiration, just for you."
+     }
+    ]
+   },
+   {
+    "headline": "One Last Quick Note",
+    "sub": "Your 30% off is still waiting.",
+    "cta": "Shop now",
+    "story": "",
+    "body": [
+     "Just wanted to quickly swing in. I know finding a deodorant that works is personal, especially when you're active.",
+     "Just so you know, your welcome offer for 30% off with code CURIE30 is still here whenever you're ready.",
+     "If you have any questions at all, just reply to this email. A real person will see it. Wishing you fresh, confident days ahead."
+    ],
+    "note": "",
+    "founder_name": "Sarah",
+    "founder_title": "Founder"
+   }
+  ],
+  "campaigns": null,
+  "calendar_angles": [
+   "Founder story",
+   "Athletes / active lifestyle",
+   "Clean, healthy ingredients",
+   "New year / resolutions",
+   "Gifting"
+  ]
+ },
+ "campaigns": [
+  {
+   "date": "2026-12-01",
+   "theme": "Why I Started Curie",
+   "angle": "From marathon runner to founder: why Sarah built a deodorant that actually works, starring the Clean Deodorant Stick.",
+   "tag": "proof",
+   "layout": "founder-pick",
+   "image": null,
+   "sample": "/a/img_vr4e5mdtspc3fwdsu5",
+   "kicker": "The Story",
+   "headline": "Why I Started Curie",
+   "sub": "I was a sweaty marathon runner who couldn't find a clean deodorant that could keep up. So I made one.",
+   "story": "Every aluminum-free deodorant I tried failed me on long runs. So I invested my savings, found a team of chemists, and spent a year testing formulas on myself. The result is the Clean Deodorant Stick, built for people who actually move.",
+   "cta": "Shop the Clean Deodorant Stick",
+   "subject": "Sarah's story: from marathon runner to founder",
+   "preheader": "Why I spent a year making a deodorant that works.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Clean Deodorant Stick"
+   ],
+   "body": [
+    "Hi there,",
+    "I'm Sarah. For years, I'd finish a run and my natural deodorant had already quit. I was tired of choosing between clean ingredients and real protection.",
+    "So I put $12,000 of my own savings on the line. I worked with chemists. I tested every formula on my own hardest training days. When the Clean Deodorant Stick finally worked, I knew it was real.",
+    "This isn't just another natural deodorant. It's the one I needed when I was logging miles. It's for anyone who's been let down before.",
+    "Try it for yourself.",
+    "Sarah"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "theme": "Built for the Long Run",
+   "angle": "Made by an athlete for people who move, featuring the Pit Kit Starter Pack for a confident switch.",
+   "tag": "proof",
+   "layout": "product-spotlight",
+   "image": null,
+   "sample": "/a/img_u4cmzg384pv4znmrmk",
+   "kicker": "For People Who Move",
+   "headline": "Built for the Long Run",
+   "sub": "Made by an athlete for your active life. The Pit Kit Starter Pack is your shortcut to switching with confidence.",
+   "story": "Switching deodorants can feel uncertain, especially when you need it to work. The Pit Kit bundles three steps: reset with the Armpit Detox Mask, protect with the Clean Deodorant Stick, and refresh anywhere with the Whole Body Deodorant Spray.",
+   "cta": "Get the Pit Kit Starter Pack",
+   "subject": "Your 3-step switch to deodorant that works",
+   "preheader": "The starter pack for an active, fresh start.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Pit Kit Starter Pack"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "theme": "What's Inside (And What's Not)",
+   "angle": "Every ingredient in the Clean Deodorant Stick, explained. Aluminum-free, paraben-free, and zero residue.",
+   "tag": "product",
+   "layout": "edu-infographic",
+   "image": null,
+   "sample": "/a/img_yywbcf3emxrepnycci",
+   "kicker": "Clean Ingredients",
+   "headline": "What's Inside (And What's Not)",
+   "sub": "Every ingredient in the Clean Deodorant Stick, explained. Aluminum-free, paraben-free, and zero residue.",
+   "story": "You should know what you're putting on your skin. Our formula is built with skin-loving ingredients and advanced odor-fighting technology, without the stuff your body doesn't need.",
+   "cta": "See the Ingredients",
+   "subject": "A clean look inside our deodorant",
+   "preheader": "Aluminum-free, paraben-free, and made to move with you.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Clean Deodorant Stick"
+   ],
+   "steps": [
+    {
+     "title": "Aluminum-Free",
+     "body": "We never use aluminum, so it supports healthy, natural perspiration."
+    },
+    {
+     "title": "Paraben-Free",
+     "body": "Our formula is free from parabens and sulfates, promoting a healthy skin microbiome."
+    },
+    {
+     "title": "Zero Residue",
+     "body": "The Clean Deodorant Stick glides on smooth and doesn't leave a chalky mess on your skin or clothes."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "theme": "The Gift of Freshness",
+   "angle": "The perfect gift for her: the Custom Deodorant Set, a thoughtful present for an active new year.",
+   "tag": "moment",
+   "layout": "gift-guide",
+   "image": null,
+   "sample": "/a/img_mw547q5dpdtep79tjs",
+   "kicker": "The Perfect Present",
+   "headline": "The Gift of Freshness",
+   "sub": "Give the thoughtful present for an active new year. A Custom Deodorant Set lets her choose her favorite scents.",
+   "story": "This holiday, give a gift that supports her goals. Whether she's hitting the gym, the trail, or just a busy day, a clean deodorant that works is a gift she'll use every day.",
+   "cta": "Shop Custom Deodorant Sets",
+   "subject": "The gift for her active new year",
+   "preheader": "A thoughtful present she'll actually use.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Custom Deodorant Set"
+   ],
+   "gifts": [
+    {
+     "for": "The New Year Goal-Setter",
+     "title": "The Fresh Start Set",
+     "body": "For the friend resolving to move more. The Pit Kit Starter Pack helps her switch with confidence for her new routine.",
+     "product": "Pit Kit Starter Pack"
+    },
+    {
+     "for": "The Scent Explorer",
+     "title": "The Discovery Set",
+     "body": "Let her find her new favorite. A Custom Deodorant Set with different scents makes trying something new easy and fun.",
+     "product": "Custom Deodorant Set"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "theme": "Sweat-Tested, Athlete-Approved",
+   "angle": "What happens to the Whole Body Deodorant Spray on a hard training day. Real protection for real movement.",
+   "tag": "product",
+   "layout": "product-spotlight",
+   "image": null,
+   "sample": "/a/img_hbf6v3cp79kxqwc8aq",
+   "kicker": "Real Protection",
+   "headline": "Sweat-Tested, Athlete-Approved",
+   "sub": "What happens to the Whole Body Deodorant Spray on a hard training day. Real protection for real movement.",
+   "story": "A full day of movement deserves full-body backup. The Whole Body Deodorant Spray delivers science-powered, all-over odor protection for every hot zone, without aluminum or baking soda.",
+   "cta": "Try the Whole Body Deodorant",
+   "subject": "Deodorant for your hardest training days",
+   "preheader": "All-over freshness that lasts through your workout.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Whole Body Deodorant"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "theme": "Real Stories from Skeptics",
+   "angle": "Hear from customers who tried everything, like Kayjay and Shay, and finally found their answer with Curie.",
+   "tag": "proof",
+   "layout": "reviews",
+   "image": null,
+   "sample": "/a/img_xqmtwaafjhj5h7fi5h",
+   "kicker": "Real Stories",
+   "headline": "From Skeptics to Believers",
+   "sub": "Hear from people who tried everything and finally found their answer.",
+   "story": "Kayjay and Shay were just like you. They tried countless natural deodorants, dealt with rashes, and felt let down. Here\u2019s what changed for them.",
+   "cta": "Shop The Solution",
+   "subject": "\"After years of trying... Curie is the only one that works.\"",
+   "preheader": "Kayjay and Shay share their stories. See why they switched for good.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Clean Deodorant Stick",
+    "Whole Body Deodorant"
+   ],
+   "steps": [],
+   "gifts": [],
+   "compare": [],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  },
+  {
+   "date": "2026-12-13",
+   "theme": "Your New Year Reset",
+   "angle": "Start the year with one simple habit: the Pit Kit Starter Pack to reset your routine and feel your best.",
+   "tag": "moment",
+   "layout": "seasonal",
+   "image": null,
+   "sample": "/a/img_2tjig64e3hbracy3zr",
+   "kicker": "New Year, Fresh Start",
+   "headline": "Your 2027 Reset Starts Here",
+   "sub": "One simple habit to feel your best from the first day of the year.",
+   "story": "A new year means a fresh routine. Start with the Pit Kit Starter Pack: three steps to reset your underarms and lock in all-day freshness.",
+   "cta": "Get The Starter Pack",
+   "subject": "The one habit to nail for your New Year reset",
+   "preheader": "Three steps. One kit. Zero excuses for 2027.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Pit Kit Starter Pack"
+   ],
+   "steps": [
+    {
+     "title": "Step 1: Reset",
+     "body": "Use the Armpit Detox Mask to clear out old buildup and prep your skin."
+    },
+    {
+     "title": "Step 2: Protect",
+     "body": "Apply the Clean Deodorant Stick for sweat-tested, all-day odor control."
+    },
+    {
+     "title": "Step 3: Refresh",
+     "body": "Finish with the Whole Body Deodorant Spray for full-coverage freshness."
+    }
+   ],
+   "gifts": [],
+   "compare": [],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  },
+  {
+   "date": "2026-12-15",
+   "theme": "Order by Today for Christmas",
+   "angle": "Last call for Christmas delivery. Get the Clean Deodorant Stick or a gift set under the tree in time.",
+   "tag": "ship",
+   "layout": "urgency",
+   "image": null,
+   "sample": "/a/img_tyfabnw8cwfn2kkgte",
+   "kicker": "Last Call",
+   "headline": "Order by Today for Christmas",
+   "sub": "Final chance to get the Clean Deodorant Stick or a gift set under the tree in time.",
+   "story": "Don't let your gift-giving plans sweat. Place your order now to ensure delivery by Christmas.",
+   "cta": "Shop Last-Minute Gifts",
+   "subject": "Last call for Christmas delivery \ud83c\udf81",
+   "preheader": "Get your order in now to ensure it arrives by the 25th.",
+   "promo": true,
+   "deadline": "Order by today for Christmas delivery.",
+   "products": [
+    "Clean Deodorant Stick",
+    "Pit Kit Starter Pack",
+    "Custom Deodorant Set"
+   ],
+   "steps": [],
+   "gifts": [
+    {
+     "for": "The Active Friend",
+     "title": "The Confidence Kit",
+     "body": "The Pit Kit Starter Pack. A complete reset for someone starting their clean routine.",
+     "product": "Pit Kit Starter Pack"
+    },
+    {
+     "for": "The Simple Switch",
+     "title": "The Classic Fresh",
+     "body": "The Clean Deodorant Stick. Our bestseller, loved by over 70,000 people.",
+     "product": "Clean Deodorant Stick"
+    }
+   ],
+   "compare": [],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  },
+  {
+   "date": "2026-12-17",
+   "theme": "Myth vs. Fact: Natural Deodorant",
+   "angle": "Clearing up common misconceptions, like it causing rashes or not working, with facts from our formula.",
+   "tag": "proof",
+   "layout": "myth-faq",
+   "image": null,
+   "sample": "/a/img_vai7jgqnwnkfva4fra",
+   "kicker": "Myth vs. Fact",
+   "headline": "The Truth About Natural Deodorant",
+   "sub": "Clearing up common misconceptions so you can switch with confidence.",
+   "story": "We hear the doubts all the time. Let's separate the myths from the facts about our formula.",
+   "cta": "See The Facts",
+   "subject": "Let's clear the air on natural deodorant",
+   "preheader": "Myth: It causes rashes. Fact: Our formula is baking soda-free.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Clean Deodorant Stick"
+   ],
+   "steps": [],
+   "gifts": [],
+   "compare": [],
+   "myths": [
+    {
+     "myth": "Natural deodorant causes rashes.",
+     "fact": "Curie is baking soda-free and aluminum-free, made to be gentle on sensitive skin."
+    },
+    {
+     "myth": "It won't last through a workout.",
+     "fact": "Our formula is sweat-tested by athletes and built for people who move."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "What if it doesn't work for me?",
+     "a": "We offer a 30-day money-back guarantee. Love it or your money back."
+    }
+   ],
+   "body": []
+  },
+  {
+   "date": "2026-12-19",
+   "theme": "Why People Reorder",
+   "angle": "A spotlight on the bestseller: the Clean Deodorant Stick, and why over 70,000 people give it 5 stars.",
+   "tag": "product",
+   "layout": "bestseller",
+   "image": null,
+   "sample": "/a/img_j33khpgsgi7tzbnf75",
+   "kicker": "Why It Works",
+   "headline": "The Stick People Keep Buying",
+   "sub": "A spotlight on the Clean Deodorant Stick and why over 70,000 people give it 5 stars.",
+   "story": "Some products are one-time tries. Others become daily essentials. Here's why our bestseller earns its spot in so many routines.",
+   "cta": "Shop The Bestseller",
+   "subject": "Why over 70,000 people reorder this stick",
+   "preheader": "Discover the secret behind our most-loved product.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Clean Deodorant Stick"
+   ],
+   "steps": [],
+   "gifts": [],
+   "compare": [
+    {
+     "them": "Deodorants that let you down mid-day.",
+     "us": "Sweat-tested protection that keeps pace with your life."
+    },
+    {
+     "them": "Formulas with aluminum or harsh chemicals.",
+     "us": "Clean, aluminum-free ingredients backed by science."
+    }
+   ],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  },
+  {
+   "date": "2026-12-21",
+   "theme": "Last-Minute Gifts That Arrive",
+   "angle": "A gift that still gets there: the Whole Body Deodorant or a Body Wash Bar, shipped fast for the holidays.",
+   "tag": "ship",
+   "layout": "urgency",
+   "image": null,
+   "sample": "/a/img_uyhfbubur6hxc5inmb",
+   "kicker": "Last Call",
+   "headline": "Last-Minute Gifts That Arrive",
+   "sub": "A thoughtful gift can still make it. Our Whole Body Deodorant and Body Wash Bar are ready to ship fast.",
+   "story": "You're not out of time. A gift from Curie is a gift of clean, active confidence. The Whole Body Deodorant is science-powered protection for every hot zone, and the Body Wash Bar leaves skin silky soft. Both are made for people who move.",
+   "cta": "Shop Fast-Ship Gifts",
+   "subject": "Still time for a gift that arrives",
+   "preheader": "Our Whole Body Deodorant ships fast for the holidays.",
+   "promo": true,
+   "deadline": "Order soon for best holiday delivery.",
+   "products": [
+    "Whole Body Deodorant",
+    "Body Wash Bar"
+   ],
+   "steps": [],
+   "gifts": [
+    {
+     "for": "Your Active Friend",
+     "title": "The Fresh Start",
+     "body": "The Whole Body Deodorant delivers all-over odor protection, no aluminum, no baking soda. It's the backup she needs for a full day of movement.",
+     "product": "Whole Body Deodorant"
+    },
+    {
+     "for": "A Luxurious Touch",
+     "title": "The Spa Shower",
+     "body": "The Body Wash Bar builds a lush, frothy lather with shea butter and coconut oil. It turns any shower into a tropical escape.",
+     "product": "Body Wash Bar"
+    }
+   ],
+   "compare": [],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  },
+  {
+   "date": "2026-12-23",
+   "theme": "The Perfect Pairing",
+   "angle": "How the Armpit Detox Mask and Clean Deodorant Stick work together for deeper, longer-lasting freshness.",
+   "tag": "product",
+   "layout": "pairing",
+   "image": null,
+   "sample": "/a/img_2aem339w5262whyerq",
+   "kicker": "Freshness Science",
+   "headline": "The Perfect Pairing",
+   "sub": "How the Armpit Detox Mask and Clean Deodorant Stick work together for deeper, longer-lasting freshness.",
+   "story": "Think of your underarms like your favorite running shoes. They work hard and need a reset. The Armpit Detox Mask clears out old residue so your deodorant can work better. Follow it with the Clean Deodorant Stick for protection that keeps pace.",
+   "cta": "See How They Work",
+   "subject": "The 1-2 punch for all-day freshness",
+   "preheader": "How our Armpit Detox Mask makes your deodorant work better.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Armpit Detox Mask",
+    "Clean Deodorant Stick"
+   ],
+   "steps": [
+    {
+     "title": "Step 1: Reset",
+     "body": "Use the Armpit Detox Mask once a week. Its science-backed purification clears pores and removes odor-causing bacteria buildup, giving you a clean slate."
+    },
+    {
+     "title": "Step 2: Protect",
+     "body": "Apply the Clean Deodorant Stick daily. This sweat-tested formula uses advanced odor-fighting technology for protection that actually keeps up with your life."
+    }
+   ],
+   "gifts": [],
+   "compare": [],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  },
+  {
+   "date": "2026-12-24",
+   "theme": "A Note from Sarah",
+   "angle": "A Christmas Eve thank you from the founder, and a reminder of the 30-day money-back guarantee.",
+   "tag": "moment",
+   "layout": "founder-pick",
+   "image": null,
+   "sample": "/a/img_k6skndk3ed3ershacz",
+   "kicker": "From Sarah",
+   "headline": "A Note from Sarah",
+   "sub": "Wishing you a peaceful holiday and a fresh start to the new year.",
+   "story": "",
+   "cta": "Shop Our Bestsellers",
+   "subject": "A quick note from me, Sarah",
+   "preheader": "Wishing you a happy holiday and a fresh new year.",
+   "promo": false,
+   "deadline": "",
+   "products": [],
+   "steps": [],
+   "gifts": [],
+   "compare": [],
+   "myths": [],
+   "faqs": [],
+   "body": [
+    "Hi there,",
+    "On this Christmas Eve, I just wanted to say thank you. When I started Curie as a sweaty marathon runner, I just wanted to make a clean deodorant that could keep up. Seeing this community of active people trusting us means everything.",
+    "Wherever you are tonight, I hope you're surrounded by warmth and good people. And if you're gearing up for a fresh start in the new year, remember our promise: if a Curie product isn't right for you, we offer a full refund within 30 days. No sweat.",
+    "Here's to moving into 2027 with confidence.",
+    "Sarah"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "theme": "Resolution-Ready Routine",
+   "angle": "Set your first goal of the new year: a simple, effective freshness routine with the Clean Deodorant Stick.",
+   "tag": "moment",
+   "layout": "seasonal",
+   "image": null,
+   "sample": "/a/img_zvwikafbqqumqp65js",
+   "kicker": "New Year, New Routine",
+   "headline": "Resolution-Ready Routine",
+   "sub": "Your first goal of the new year is simple: a reliable freshness routine that works as hard as you do.",
+   "story": "Forget complicated resolutions. Start with one thing you do every day. The Clean Deodorant Stick is sweat-tested by athletes and backed by science. It's aluminum-free, paraben-free, and made to protect through your workouts and your day.",
+   "cta": "Start Your Routine",
+   "subject": "Your first resolution: reliable freshness",
+   "preheader": "Set a simple, effective routine with our Clean Deodorant Stick.",
+   "promo": false,
+   "deadline": "",
+   "products": [
+    "Clean Deodorant Stick"
+   ],
+   "steps": [
+    {
+     "title": "Keep It Simple",
+     "body": "Apply the Clean Deodorant Stick each morning. Its skin-loving ingredients and zero-residue formula mean protection without the second guess."
+    },
+    {
+     "title": "Trust the Science",
+     "body": "This isn't just another natural deodorant. It was built by a runner after a year of testing, for people who sweat and need it to work."
+    },
+    {
+     "title": "Move With Confidence",
+     "body": "As one customer said, 'After years of trying to find a deodorant that actually works to prevent smell and sweat... Curie is the only one I have found to work.'"
+    }
+   ],
+   "gifts": [],
+   "compare": [],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  },
+  {
+   "date": "2026-12-31",
+   "theme": "Your First Move of the New Year",
+   "angle": "Start New Year's Eve right. Prep for tomorrow's fresh start with the science-backed Whole Body Deodorant.",
+   "tag": "moment",
+   "layout": "product-spotlight",
+   "image": null,
+   "sample": "/a/img_e6865z2cvkyvctcdpk",
+   "kicker": "Start Strong",
+   "headline": "Your First Move of the New Year",
+   "sub": "Start New Year's Eve right. Prep for tomorrow's fresh start with the science-backed Whole Body Deodorant.",
+   "story": "Tonight is for celebration. Tomorrow is for action. The Whole Body Deodorant is your first move toward a year of feeling fresh and confident, no matter where your activity takes you. It's aluminum-free, baking soda-free, and made for full-body coverage.",
+   "cta": "Get Ready for 2027",
+   "subject": "Your first move for a fresh new year",
+   "preheader": "Prep for tomorrow with our Whole Body Deodorant.",
+   "promo": true,
+   "deadline": "",
+   "products": [
+    "Whole Body Deodorant"
+   ],
+   "steps": [],
+   "gifts": [],
+   "compare": [
+    {
+     "them": "Starting the year with the same old routine.",
+     "us": "Starting with a clean slate. The Whole Body Deodorant uses science-powered odor protection for every inch of your active life."
+    }
+   ],
+   "myths": [],
+   "faqs": [],
+   "body": []
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ brand }} Special Package</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A private package made for {{ first }} and the {{ brand }} team.">
+<meta property="og:title" content="{{ brand }} Special Package">
+<meta property="og:description" content="{{ og_desc }}">
+<meta name="theme-color" content="{{ c.primary }}">
+<link rel="icon" href="{{ favicon }}">
+<link rel="apple-touch-icon" href="{{ favicon }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ fonts_href }}" rel="stylesheet">
+<script>try{if(/[?&]demo\b/.test(location.search)||window.self!==window.top)document.documentElement.classList.add("is-demo")}catch(e){document.documentElement.classList.add("is-demo")}</script>
+<style>
+:root{--bg:{{ c.background }};--surface:{{ c.surface }};--text:{{ c.text }};--primary:{{ c.primary }};--on-primary:{{ c.on_primary }};--accent:{{ c.accent }};--on-accent:{{ c.on_accent }};
+--font-h:'{{ f.heading }}',{{ f.heading_fallback }};--font-b:'{{ f.body }}',system-ui,sans-serif;--h-weight:{{ f.heading_weight }};--h-track:{{ f.heading_track }};--radius:{{ radius }};--muted:{{ muted }};--primary-ink:{{ primary_ink }};--panel-r:{{ panel_r }};{{ pop_vars }}color-scheme:{{ scheme }};accent-color:{{ c.primary }}}
+{{ css }}
+{{ band_css }}
+</style>
+</head>
+{% macro design(src, alt, cls="", lazy=false) %}{% if src %}<img class="{{ cls }}" src="{{ src }}" alt="{{ alt }}"{% if lazy %} loading="lazy"{% endif %}>{% else %}<div class="ph-design {{ cls }}" role="img" aria-label="{{ alt }} (design coming)"><span class="ph-logo">{{ brand }}</span><span class="ph-bar"></span><span class="ph-bar s"></span><span class="ph-img"></span><span class="ph-btn"></span></div>{% endif %}{% endmacro %}
+{% macro icon(n) %}<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{% if n == 'gift' %}<rect x="5" y="13" width="22" height="14" rx="2"/><path d="M3.5 9.5h25v4h-25z"/><path d="M16 9.5V27"/><path d="M16 9.5c-2.5-4.5-8-5-8-1.5 0 2 3 1.5 8 1.5zM16 9.5c2.5-4.5 8-5 8-1.5 0 2-3 1.5-8 1.5z"/>{% elif n == 'cycle' %}<path d="M25.5 13A10 10 0 0 0 8 9"/><path d="M8 4v5h5"/><path d="M6.5 19A10 10 0 0 0 24 23"/><path d="M24 28v-5h-5"/><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/>{% elif n == 'money' %}<path d="M12.2 5.2h7.6l-2 4.3h-3.6z"/><path d="M13.6 9.5C8.4 12.6 5.5 17.4 5.5 21.3c0 3.7 2.9 5.7 10.5 5.7s10.5-2 10.5-5.7c0-3.9-2.9-8.7-8.1-11.8"/><path d="M18.4 15.6c-.6-.9-1.5-1.3-2.5-1.3-1.4 0-2.4.7-2.4 1.8 0 2.6 5.2 1.4 5.2 4.1 0 1.1-1.1 1.9-2.7 1.9-1.1 0-2.1-.5-2.7-1.4M16 13v1.3M16 21.9v1.3"/>{% else %}<rect x="3.5" y="6" width="11" height="20" rx="2"/><rect x="17.5" y="6" width="11" height="20" rx="2"/><path d="M6.8 12.5l4.4 4.4M11.2 12.5l-4.4 4.4"/><path d="M20.5 15l2.3 2.3 3.7-4.6"/>{% endif %}</svg>{% endmacro %}
+{% macro art(n) %}<svg class="art" viewBox="0 0 160 92" aria-hidden="true">{% if n == 'ignored' %}<rect x="6" y="6" width="148" height="80" rx="8" class="a-paper"/><path d="M6 20h148" class="a-line"/><circle cx="16" cy="13" r="2.2" class="a-dot"/><circle cx="24" cy="13" r="2.2" class="a-dot"/><circle cx="32" cy="13" r="2.2" class="a-dot"/><rect x="44" y="30" width="72" height="46" rx="6" class="a-card"/><path d="M54 44h40M54 52h30" class="a-line"/><rect x="54" y="60" width="34" height="9" rx="4.5" class="a-soft"/><circle cx="114" cy="31" r="9" class="a-bad"/><path d="M110.5 27.5l7 7M117.5 27.5l-7 7" class="a-badx"/><path d="M132 62l6 16 3-6 6-2z" class="a-cursor"/>{% elif n == 'question' %}<rect x="14" y="8" width="96" height="44" rx="12" class="a-card"/><path d="M38 52l-6 12 16-12" class="a-card"/><text x="26" y="36" class="a-q">?</text><path d="M48 24h48M48 34h34" class="a-line"/><rect x="50" y="58" width="44" height="13" rx="6.5" class="a-soft"/><rect x="100" y="58" width="44" height="13" rx="6.5" class="a-pick"/><rect x="50" y="75" width="44" height="13" rx="6.5" class="a-soft"/><path d="M114 64.5l4 4 8-8" class="a-tick"/>{% else %}<rect x="8" y="16" width="92" height="62" rx="8" class="a-card"/><path d="M8 24l46 30 46-30" class="a-line2"/><rect x="34" y="58" width="40" height="13" rx="3" class="a-pick"/><text x="54" y="67.5" class="a-code">CODE</text><rect x="110" y="8" width="42" height="78" rx="9" class="a-paper"/><rect x="116" y="26" width="30" height="14" rx="6" class="a-soft"/><rect x="116" y="46" width="24" height="12" rx="6" class="a-pick"/><path d="M124 16h14" class="a-line"/>{% endif %}</svg>{% endmacro %}
+<body data-page="{{ page_id }}" data-scheme="{{ scheme }}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".18"/></filter>
+<symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-dash" viewBox="0 0 20 20"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.5 9.5v9l7-4.5z" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+{% if preview %}<div class="preview-bar"><b>Preview, only you see this bar.</b> Missing before sending: {{ missing|join(' · ') if missing else 'nothing' }}</div>{% endif %}
+
+<header class="strip{{ band_class }}">
+  <div class="lockup{% if lockup_class %} {{ lockup_class }}{% endif %}"{% if lockup_bg %} style="background:{{ lockup_bg }}"{% endif %} data-lockup="{{ lockup_mode or 'as-stored' }}"{% if logo_ink %} data-logo-ink="{{ logo_ink }}"{% endif %} aria-label="{{ brand }} and YOUR_AGENCY_NAME">{% if logo %}<img class="lg{% if lockup_plate %} has-plate{% endif %}"{% if logo_kind %} data-kind="{{ logo_kind }}"{% endif %}{% if plate_bg or lockup_filter %} style="{% if plate_bg %}background:{{ plate_bg }};{% endif %}{% if lockup_filter %}filter:{{ lockup_filter }};{% endif %}"{% endif %} src="{{ logo }}" alt="{{ brand }}">{% else %}<span class="lg-text">{{ brand }}</span>{% endif %}<span class="x" aria-hidden="true">×</span><img class="lg agency-logo" src="/static/agency-lockup.webp" alt="YOUR_AGENCY_NAME" width="340" height="89"></div>
+{# v264: the v252 equal-area lockup script was removed; templates/page.js.txt owns the one lockup sizing script #}
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero{{ band_class }}" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>{{ headline_h }}</h1>
+      {% if bullets.length %}<ul class="ticks">{% for b in bullets %}<li><svg><use href="#i-check"/></svg><span>{{ b }}</span></li>{% endfor %}</ul>{% endif %}
+      <p class="for">{{ for_h }}</p>
+      {% if loom_embed %}
+      <div class="vid-m">
+      <div class="video"><iframe src="{{ loom_embed }}" title="Walkthrough video for {{ first }}" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="dontskip" role="note"><p class="ds-h"><span class="ds-e" aria-hidden="true">⚠️</span> Don't skip the video above <span class="ds-e" aria-hidden="true">⚠️</span></p><p class="ds-s">It breaks down everything that's inside and how it works.</p></div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="package{{ ' pk-camps' if package_type == 'campaigns_only' }}" aria-label="A gift package for {{ brand }}: {{ 'products and the first two campaign emails' if package_type == 'campaigns_only' else 'products, a pop-up and the first welcome email' }}">
+      <div class="pk-stage">
+        {% if package_type == 'campaigns_only' %}
+        {{ design(package_c1, "Campaign email 1 for " + brand, "pk-card pk-email") }}
+        {{ design(package_c2, "Campaign email 2 for " + brand, "pk-card pk-email pk-email-r") }}
+        {% else %}
+        {{ design(package_popup or popup[0].image, "Pop-up step 1 for " + brand, "pk-card pk-popup") }}
+        {{ design(package_welcome or welcome[0].image, "The first email in " + brand + "'s welcome series", "pk-card pk-email") }}
+        {% endif %}
+        <div class="pk-products">{% for p in hero_products %}<img src="{{ p.image }}" alt="{{ p.title }}" class="{{ 'cut' if p.cutout else 'flat' }}">{% endfor %}</div>
+        <span class="pk-tissue" aria-hidden="true"></span>
+        <div class="pk-box" aria-hidden="true"><span class="pk-ribbon-v"></span></div>
+        <span class="pk-bow" aria-hidden="true"></span><span class="pk-knot" aria-hidden="true"></span>
+        <span class="pk-tag"><svg class="pk-string" viewBox="0 0 60 40" aria-hidden="true"><path d="M2 2 C20 6 30 24 56 30" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="pk-tag-card">for {{ first }}</span></span>
+      </div>
+      <div class="pk-inside"><h2 class="pk-q">What's inside?</h2><ul>{% for it in inside_items %}<li><span class="pk-chk"><svg><use href="#i-check"/></svg></span>{{ it }}</li>{% endfor %}</ul></div>
+    </div>
+  </div>
+</section>
+{% if loom_embed %}
+<!-- DESKTOP VIDEO (t353u/t354u): big centred TV-style screen below the hero, "Don't skip" strip attached under it. Hidden below 900px (mobile keeps the in-hero video). -->
+<section class="tv-zone" aria-label="Walkthrough video for {{ first }}">
+  <div class="wrap">
+    <div class="tv">
+      <div class="tv-bezel"><div class="tv-screen"><iframe src="{{ loom_embed }}" title="Walkthrough video for {{ first }}" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="dontskip" role="note"><p class="ds-h"><span class="ds-e" aria-hidden="true">⚠️</span> Don't skip the video above <span class="ds-e" aria-hidden="true">⚠️</span></p><p class="ds-s">It breaks down everything that's inside and how it works.</p></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- NOTE -->
+<div class="note-zone">
+  <div class="wrap">
+    <div class="note-wrap" data-seed="{{ page_id }}">
+      <span class="tape l"></span><span class="tape r"></span>
+      {% if snap %}<figure class="snap{{ ' them' if snap.them }}"><img src="{{ snap.src }}" alt="{{ snap.alt }}">{% if snap.caption %}<figcaption>{{ snap.caption }}</figcaption>{% endif %}</figure>{% endif %}
+      <div class="paper" id="paper">
+        <span class="hole" style="top:22%"></span><span class="hole" style="top:72%"></span>
+        <div class="hand" id="hand">
+{{ note_html|safe }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GIFT -->
+<section class="gift" id="gift">
+  <div class="wrap gift-grid">
+    <div class="head">
+      <h2>{{ headline_h }}</h2>
+      <p class="lede">{{ headline_sub }} Book a call or just reply to my email. Here's exactly how it works, step by step.</p>
+      <div class="options">
+        <a class="btn" href="#claim" data-track="cta_book">Book a call</a>
+        <a class="btn ghost" href="{{ reply_href }}" data-track="cta_reply">Or just reply to my email</a>
+      </div>
+    </div>
+    <ol class="steps">
+      {% for s in steps %}<li><span class="num">{{ loop.index }}</span><span class="who"><span class="actor a-{{ s.who|lower }}">{{ s.who }}</span><b>{{ s.title }}</b></span><p>{{ s.body_html|safe }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% if inc.popup %}
+<!-- POP-UP -->
+<section id="popup" class="contents">
+  <div class="wrap">
+    <h2 class="measure">Your new 4-step pop up</h2>
+    <p class="lede lede-stack"><span class="starts">Capitalize on your ad spend</span><span class="lede-line">Capture more emails with engaging pop-ups so you make money back from your traffic.</span></p>
+    <div class="popups">
+      {% for s in popup %}<figure>{{ design(s.image, "Pop-up step " + loop.index + ": " + s.title, "", true) }}<figcaption><b>{{ loop.index }}. {{ s.title }}</b>{{ H.popup[loop.index0].body|safe }}</figcaption></figure>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endif %}
+{% if inc.welcome %}
+<!-- WELCOME -->
+<section id="welcome">
+  <div class="wrap">
+    <h2 class="measure">Your 8 part welcome series</h2>
+    <p class="lede lede-stack"><span class="starts">Starts right after sign up</span><span class="lede-line">One email a day for 8 days. That's the window where a new subscriber is most likely to buy.</span></p>
+  </div>
+  <div class="wrap" style="margin-top:var(--s5)">
+    {% for e in welcome %}
+    <article class="email" id="email-{{ loop.index }}">
+      <div class="copy">
+        <span class="day">Email {{ loop.index }} · {{ e.when }}</span>
+        <h3>{{ e.name }}</h3>
+        <p class="role">{{ H.welcome[loop.index0].role|safe }}</p>
+        <ul>{% for w in e.why %}<li><svg><use href="#i-check"/></svg><span>{{ w }}</span></li>{% endfor %}</ul>
+        {% if e.remind %}<span class="remind">Reminds them of <code>{{ code }}</code>{% if pct %} · {{ pct }}% off{% endif %}</span>{% endif %}
+      </div>
+      <div class="stage">
+        <p class="email-tag"><span class="email-tag-num">Email {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span><span class="email-tag-meta">{{ e.when }} — {{ e.name }}</span></p>
+        <div class="design capped">{{ design(e.image, "Email " + loop.index + " design: " + e.name, "", true) }}<button class="btn ghost open" type="button" aria-expanded="false" style="background:var(--bg)">See more</button></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% endif %}
+{% if inc.campaigns %}
+<!-- CAMPAIGNS -->
+<section id="campaigns" class="contents{{ ' first-deliverable' if package_type == 'campaigns_only' }}">
+  <div class="wrap">
+    <h2 class="measure camp-h"><mark class="hl">15 free</mark> campaigns for {{ month_name }}</h2>
+    <p class="lede cadence-intro">Three campaigns a week, not once a month, not whenever you get to it. A real, consistent cadence that keeps {{ bn }} top of mind so your list actually makes you money.</p>
+    <div class="planner">
+      <div class="pl-head">
+        <div><span class="pl-kicker">Campaign calendar</span><h3 class="pl-month">{{ month_name }} <span>{{ year }}</span></h3></div>
+        <ul class="pl-legend" aria-label="Campaign types">{% for t in cal_tags %}<li><i class="tg tg-{{ t.key }}"></i>{{ t.label }}</li>{% endfor %}</ul>
+      </div>
+      <div class="pl-grid" role="grid" aria-label="{{ month_name }} campaign calendar">
+        <div class="pl-dow" role="row">{% for d in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}<span role="columnheader">{{ d }}</span>{% endfor %}</div>
+        {% for cell in cal_cells %}
+          {% if cell.camp %}
+          <button class="pl-day has camp" type="button" data-img="{{ cell.camp.image }}" data-title="{{ cell.camp.theme }}" data-date="{{ cell.camp.date_label }}"><span class="n">{{ cell.day }}</span><span class="thumb">{{ design(cell.camp.image, "", "", true) }}</span><span class="tt"><i class="tg tg-{{ cell.camp.tag }}"></i>{{ cell.camp.theme }}</span></button>
+          {% else %}<span class="pl-day{{ ' out' if not cell.day }}"><span class="n">{{ cell.day or '' }}</span></span>{% endif %}
+        {% endfor %}
+      </div>
+      <ol class="pl-list">
+        {% for w in cal_weeks %}<li class="pl-week"><span class="pl-wk">{{ w.label }}</span>
+          <ul>{% for cp in w.camps %}<li><button class="camp pl-row" type="button" data-img="{{ cp.image }}" data-title="{{ cp.theme }}" data-date="{{ cp.date_label }}"><span class="pl-date"><b>{{ cp.day }}</b>{{ cp.dow }}</span><span class="pl-txt"><span class="pl-tag"><i class="tg tg-{{ cp.tag }}"></i>{{ cp.tag_label }}</span><b>{{ cp.theme }}</b><span class="ang">{{ cp.angle }}</span></span><span class="thumb">{{ design(cp.image, "", "", true) }}</span></button></li>{% endfor %}</ul></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% endif %}
+<!-- CALCULATOR (t57 v230, t461u: one calculator for every package, same inputs, math and copy; built by src/roi.js) -->
+{{ roi_html }}
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="portrait">{% if sender.photo %}<img src="{{ sender.photo }}" alt="{{ sender.name }}">{% else %}<span>Photo of {{ sender.first_name }}</span>{% endif %}</div>
+    <div>
+      <h2>Hi, I'm {{ sender.first_name }}</h2>
+      <div class="offer"><b>{{ about_offer_h }}</b>
+        <p>We'll run your email and SMS retention engine to turn the traffic and customers you already paid for into more purchases, without spending more on ads.</p></div>
+      <div class="copy">
+        <h3>What I do</h3>
+        <p>I build email and SMS retention systems for ecommerce brands like {{ bn }}. You're already spending money to get customers. My job is to make you more money from every customer who has already bought from you, cut churn, and keep people coming back to your brand.</p>
+        <p>Honestly, my goal is pretty simple: make {{ bn }} something people talk about at the dinner table, in the car, and on the phone with friends.</p>
+        <h3>Why my approach is different</h3>
+        <p>I focus on what really matters, which is knowing your customers better than anyone. I want to show up in their inbox so differently that they wonder if you've been reading their mind.</p>
+        <p>Every email I design and write is custom to you and your customers. Nothing is pulled from a generic template.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close" id="claim">
+  <div class="wrap">
+    <h2 class="measure">{{ offer_h }}</h2>
+    <p class="sub">All the copy, strategy and technical setup, run for {{ bn }} {{ free_h }}. Book a call or just reply to my email.</p>
+    <div class="claim">
+      <div class="reply">
+        <h3>Just reply</h3>
+        <p>Reply to my email with a yes and I'll take it from there. That's it.</p>
+        <a class="btn ghost" href="{{ reply_href }}" data-track="cta_reply">Reply to {{ sender.first_name }}</a>
+      </div>
+      <div class="cal-embed" id="calendly">
+        {% if sender.calendly_url %}
+        <div class="calendly-inline-widget" data-url="{{ sender.calendly_url }}?hide_gdpr_banner=1&primary_color={{ primary_hex }}"></div>
+        <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        <a class="btn ghost cal-open" href="{{ sender.calendly_url }}" target="_blank" rel="noopener" data-track="cta_calendly_open">Open the calendar in a new tab</a>
+        {% else %}
+        <div class="cal-ph"><h3>Book a call</h3><p><b style="color:var(--ink)">{{ sender.calendly_title }}</b></p><p>{{ sender.calendly_blurb }}</p>
+          <a class="btn" href="mailto:{{ sender.email }}?subject={{ book_subject }}" data-track="cta_book_fallback">Ask for a time</a>
+          {% if preview %}<span class="ph-tag">Your Calendly embed replaces this panel once the link is set.</span>{% endif %}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><p class="thanks">Thanks for checking this out, {{ first }}.</p><p>Made by {{ sender.name }} at YOUR_AGENCY_NAME for {{ bn }}. This page is private to you.</p></div></footer>
+
+<div class="bar" id="bar" role="complementary"><span class="bar-txt"><span class="bar-q">Want us to run all of this for {{ bn }}?</span><span class="bar-pill">{{ bar_pill }}</span></span><a class="btn" href="#claim" data-track="cta_bar">Book a call</a></div>
+
+<div class="viewer-wrap" id="viewer" role="dialog" aria-modal="true" hidden><div class="viewer-panel"><header><div><b id="v-title"></b><span id="v-date"></span></div><button class="x" type="button" aria-label="Close" id="v-close"><svg><use href="#i-x"/></svg></button></header><div class="v-body" id="v-body"></div></div></div>
+
+<script>window.D100={page:"{{ page_id }}",brand:"{{ brand }}",track:"{{ track_url }}",preview:{{ 'true' if preview else 'false' }}};</script>
+<script>{{ js }}</script>
+</body>
+</html>

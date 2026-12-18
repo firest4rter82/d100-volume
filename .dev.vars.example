@@ -1,0 +1,4 @@
+ADMIN_PASSWORD=localtest
+SESSION_SECRET=change-me
+APP_HOST=localhost
+COOKIE_DOMAIN=
